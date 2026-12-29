@@ -314,7 +314,7 @@ Public Module QLFnLibrary
         Lineas.Add("  p_ql = INT((11447 / f) - 10.6 + 0.5)")
         Lineas.Add("  IF p_ql < 0 THEN p_ql = 0")
         Lineas.Add("  IF p_ql > 255 THEN p_ql = 255")
-        Lineas.Add("  d_ql = INT((d * 1000000 / 72) + 0.5)")
+        Lineas.Add("  d_ql = INT((d * 3000) + 0.5)")
         Lineas.Add("  BEEP d_ql, p_ql")
         Lineas.Add("  REPeat espera")
         Lineas.Add("    IF NOT BEEPING THEN EXIT espera")
@@ -336,7 +336,7 @@ Public Module QLFnLibrary
         MontarRem(Lineas, Lin, lon, $" GENERADO POR ZX2SB {Constantes.VER_PROG} by javu61 ({Now.ToString})")
         MontarRem(Lineas, Lin, lon, StrDup(lon, "*"))
         MontarRem(Lineas, Lin, lon, " Si el resultado no es correcto, por favor contacta")
-        MontarRem(Lineas, Lin, lon, " javu61@hotmail.com, intentaré solucionarlo")
+        MontarRem(Lineas, Lin, lon, " con javu61@hotmail.com, intentare solucionarlo")
         MontarRem(Lineas, Lin, lon, StrDup(lon, "*"))
         AddLinea(Lineas, Lin, 1, Constantes.GQL_INIT)
 
@@ -359,8 +359,8 @@ Public Module QLFnLibrary
         Lineas.Add("PRINT " & Constantes.C_COMILLAS & " #       #   #     #             # #     #" & Constantes.C_COMILLAS)
         Lineas.Add("PRINT " & Constantes.C_COMILLAS & "######  #     #    #####    #####  ###### " & Constantes.C_COMILLAS)
         Lineas.Add("PRINT:PRINT " & Constantes.C_COMILLAS & "ZX2SB v" & Constantes.VER_PROG & Constantes.C_COMILLAS & ":PRINT " & Constantes.C_COMILLAS & "by javu61@hotmail.com" & Constantes.C_COMILLAS)
-        Lineas.Add("PAUSE 75:WINDOW 405,250,52,3:BORDER 5,0,1:PAPER 0:CLS")
-        Lineas.Add("SCALE 250,0,0")
+        Lineas.Add("PAUSE 75:WINDOW 405,250,52,3:SCALE 250,0,0")
+        Lineas.Add("BORDER 5,0,1:PAPER 0:CLS")
         Return Lineas
     End Function
 

@@ -33,17 +33,16 @@ Public Module Constantes
     Public Const GEN_TOKENS As String = ".csv"                        ' Para exportación
     Public Const CADENAVACIA As String = ""                           ' Cadena vacía
 
-    Public Const VER_PROG As String = "0.0a"                          ' Versión del programa Alfa (ASCII)
-    'Public Const VER_PROG As String = "0.0b"                         ' Versión del programa Beta
-    Public Const Marca_AST As String = ChrW(&H2192)                  ' Marca para imprimir el AST  
-    Public Const Marca_Warning As String = ChrW(&H21D2)              ' Marca para imprimir los Warnings 
-    Public Const Marca_SRC = "-- SRC: "                              ' MArca de la línea original del fuente
-    Public Const Sep_Comentario = ";"                                ' Separador inicial del comentario
-    Public Const Marca_Comentario = " " & Sep_Comentario & " -- "    ' Marcas para los comentarios
-    Public Const Separacion_Comentario = 60                          ' Cuanto se separan los comentarios de los tokens
-    Public Const Marca_Gen = ChrW(&H21D2)                            ' Marca para el programa generado ⇒
-    Public Const Marca_Error = "^ "                                  ' Marca de la posición del error
-    Public Const Marca_Token = "TK_"                                 ' Como se inician los nombres de Tokens que son palabras reservadas
+    Public Const VER_PROG As String = "0.0a"                          ' Versión del programa
+    Public Const Marca_AST As String = ChrW(&H2192)                   ' Marca para imprimir el AST  
+    Public Const Marca_Warning As String = ChrW(&H21D2)               ' Marca para imprimir los Warnings 
+    Public Const Marca_SRC = "-- SRC: "                               ' MArca de la línea original del fuente
+    Public Const Sep_Comentario = ";"                                 ' Separador inicial del comentario
+    Public Const Marca_Comentario = " " & Sep_Comentario & " -- "     ' Marcas para los comentarios
+    Public Const Separacion_Comentario = 60                           ' Cuanto se separan los comentarios de los tokens
+    Public Const Marca_Gen = ChrW(&H21D2)                             ' Marca para el programa generado ⇒
+    Public Const Marca_Error = "^ "                                   ' Marca de la posición del error
+    Public Const Marca_Token = "TK_"                                  ' Como se inician los nombres de Tokens que son palabras reservadas
 
     Public Const LOG_EXTENSION As String = ".log"
 

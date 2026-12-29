@@ -446,10 +446,10 @@
 [JSemantic.2] 088: 9000 DATA "madrid","madrid","cuenca","cuenca","toledo","madrid","cuenca","toledo","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca"
 [JSemantic] [DIRECTOR] Ejecutando Generador
 [JGeneratorSB] ⇒    1 REM **************************************************************
-[JGeneratorSB] ⇒    2 REM * GENERADO POR ZX2SB 0.0α by javu61 (29/12/2026 12:39:03)    *
+[JGeneratorSB] ⇒    2 REM * GENERADO POR ZX2SB 0.0a by javu61 (29/12/2026 20:47:39)    *
 [JGeneratorSB] ⇒    3 REM **************************************************************
 [JGeneratorSB] ⇒    4 REM * Si el resultado no es correcto, por favor contacta         *
-[JGeneratorSB] ⇒    5 REM * javu61@hotmail.com, intentaré solucionarlo                 *
+[JGeneratorSB] ⇒    5 REM * con javu61@hotmail.com, intentare solucionarlo             *
 [JGeneratorSB] ⇒    6 REM **************************************************************
 [JGeneratorSB] ⇒    7 ZX2SB_INIT
 [JGeneratorSB] ⇒    81 ::
@@ -518,7 +518,7 @@
 [JGeneratorSB] ⇒    100200 REM 
 [JGeneratorSB] ⇒    100500 INK 5
 [JGeneratorSB] ⇒    100501 PAPER 0
-[JGeneratorSB] ⇒    100502 ZX2SB_BEEP C(0.2) C(0) S(2)
+[JGeneratorSB] ⇒    100502 ZX2SB_BEEP 0.2,0
 [JGeneratorSB] ⇒    100503 ZX_CLS
 [JGeneratorSB] ⇒    101000 ZX_CLS
 [JGeneratorSB] ⇒    101001 ZX_AT 15,3
@@ -529,9 +529,9 @@
 [JGeneratorSB] ⇒    101006 ZX_PuntoyComa
 [JGeneratorSB] ⇒    101007 ZX_PRINT " pesetas."
 [JGeneratorSB] ⇒    101008 ZX_NewLine
-[JGeneratorSB] ⇒    101009 ZX2SB_BEEP C(0.3) C(0) S(2)
-[JGeneratorSB] ⇒    101500 INPUT 17001,P,C("Cuanto apuestas esta vez? ")
-[JGeneratorSB] ⇒    101501 INPUT 17000,N,V(apuesta)
+[JGeneratorSB] ⇒    101009 ZX2SB_BEEP 0.3,0
+[JGeneratorSB] ⇒    101500 INPUT "Cuanto apuestas esta vez? "
+[JGeneratorSB] ⇒    101501 INPUT apuesta
 [JGeneratorSB] ⇒    102000 IF apuesta>dinero THEN
 [JGeneratorSB] ⇒    102001 GOTO 101000
 [JGeneratorSB] ⇒    102002 End If
@@ -542,26 +542,26 @@
 [JGeneratorSB] ⇒    105001 ZX_PuntoyComa
 [JGeneratorSB] ⇒    105002 ZX_PRINT "Veamos que suerte tienes               "
 [JGeneratorSB] ⇒    105003 ZX_NewLine
-[JGeneratorSB] ⇒    105004 ZX2SB_BEEP C(0.2) C(5) S(2)
+[JGeneratorSB] ⇒    105004 ZX2SB_BEEP 0.2,5
 [JGeneratorSB] ⇒    105500 PAUSE 100
 [JGeneratorSB] ⇒    105700 REM 
 [JGeneratorSB] ⇒    105800 REM * voy a buscar nombre *
 [JGeneratorSB] ⇒    106000 GOSUB 600000
-[JGeneratorSB] ⇒    106500 PLOT C(10) C(120) S(2)
-[JGeneratorSB] ⇒    106501 DRAW C(0) C(20) S(2)
-[JGeneratorSB] ⇒    106502 DRAW C(60) C(0) S(2)
-[JGeneratorSB] ⇒    106503 DRAW C(0) C(20) U(UNARY_MINUS) S(2)
-[JGeneratorSB] ⇒    106504 DRAW C(60) U(UNARY_MINUS) C(0) S(2)
-[JGeneratorSB] ⇒    107000 PLOT C(90) C(120) S(2)
-[JGeneratorSB] ⇒    107001 DRAW C(0) C(20) S(2)
-[JGeneratorSB] ⇒    107002 DRAW C(60) C(0) S(2)
-[JGeneratorSB] ⇒    107003 DRAW C(0) C(20) U(UNARY_MINUS) S(2)
-[JGeneratorSB] ⇒    107004 DRAW C(60) U(UNARY_MINUS) C(0) S(2)
-[JGeneratorSB] ⇒    107500 PLOT C(170) C(120) S(2)
-[JGeneratorSB] ⇒    107501 DRAW C(0) C(20) S(2)
-[JGeneratorSB] ⇒    107502 DRAW C(60) C(0) S(2)
-[JGeneratorSB] ⇒    107503 DRAW C(0) C(20) U(UNARY_MINUS) S(2)
-[JGeneratorSB] ⇒    107504 DRAW C(60) U(UNARY_MINUS) C(0) S(2)
+[JGeneratorSB] ⇒    106500 ZX_PLOT 10,120
+[JGeneratorSB] ⇒    106501 ZX_DRAW 0,20
+[JGeneratorSB] ⇒    106502 ZX_DRAW 60,0
+[JGeneratorSB] ⇒    106503 ZX_DRAW 0,-20
+[JGeneratorSB] ⇒    106504 ZX_DRAW -60,0
+[JGeneratorSB] ⇒    107000 ZX_PLOT 90,120
+[JGeneratorSB] ⇒    107001 ZX_DRAW 0,20
+[JGeneratorSB] ⇒    107002 ZX_DRAW 60,0
+[JGeneratorSB] ⇒    107003 ZX_DRAW 0,-20
+[JGeneratorSB] ⇒    107004 ZX_DRAW -60,0
+[JGeneratorSB] ⇒    107500 ZX_PLOT 170,120
+[JGeneratorSB] ⇒    107501 ZX_DRAW 0,20
+[JGeneratorSB] ⇒    107502 ZX_DRAW 60,0
+[JGeneratorSB] ⇒    107503 ZX_DRAW 0,-20
+[JGeneratorSB] ⇒    107504 ZX_DRAW -60,0
 [JGeneratorSB] ⇒    108000 ZX_AT 5,2
 [JGeneratorSB] ⇒    108001 ZX_PuntoyComa
 [JGeneratorSB] ⇒    108002 ZX_PRINT c$
@@ -585,7 +585,7 @@
 [JGeneratorSB] ⇒    112001 ZX_PuntoyComa
 [JGeneratorSB] ⇒    112002 ZX_PRINT "Enhorabuena, solo fallaste una!         "
 [JGeneratorSB] ⇒    112003 ZX_NewLine
-[JGeneratorSB] ⇒    112004 ZX2SB_BEEP C(0.2) C(0) S(2)
+[JGeneratorSB] ⇒    112004 ZX2SB_BEEP 0.2,0
 [JGeneratorSB] ⇒    112500 PAUSE 100
 [JGeneratorSB] ⇒    113000 apuesta=apuesta*3
 [JGeneratorSB] ⇒    114000 dinero=dinero+apuesta
@@ -594,7 +594,7 @@
 [JGeneratorSB] ⇒    150001 ZX_PuntoyComa
 [JGeneratorSB] ⇒    150002 ZX_PRINT "Maravilloso, diste en la diana!          "
 [JGeneratorSB] ⇒    150003 ZX_NewLine
-[JGeneratorSB] ⇒    150004 ZX2SB_BEEP C(0.2) C(5) S(2)
+[JGeneratorSB] ⇒    150004 ZX2SB_BEEP 0.2,5
 [JGeneratorSB] ⇒    150500 PAUSE 100
 [JGeneratorSB] ⇒    151000 apuesta=apuesta*10
 [JGeneratorSB] ⇒    151001 GOTO 114000
@@ -602,7 +602,7 @@
 [JGeneratorSB] ⇒    200001 ZX_PuntoyComa
 [JGeneratorSB] ⇒    200002 ZX_PRINT "Lo siento,no hubo suerte,repite"
 [JGeneratorSB] ⇒    200003 ZX_NewLine
-[JGeneratorSB] ⇒    200004 ZX2SB_BEEP C(0.3) C(0) S(2)
+[JGeneratorSB] ⇒    200004 ZX2SB_BEEP 0.3,0
 [JGeneratorSB] ⇒    200500 PAUSE 150
 [JGeneratorSB] ⇒    201000 dinero=dinero-apuesta
 [JGeneratorSB] ⇒    202000 IF dinero=0 THEN
@@ -618,23 +618,23 @@
 [JGeneratorSB] ⇒    212002 ZX_PRINT "Te quedaste sin nada"
 [JGeneratorSB] ⇒    212003 ZX_NewLine
 [JGeneratorSB] ⇒    212100 FOR M=1 TO 20
-[JGeneratorSB] ⇒    212200 ZX2SB_BEEP C(0.2) C(2) S(2)
+[JGeneratorSB] ⇒    212200 ZX2SB_BEEP 0.2,2
 [JGeneratorSB] ⇒    212300 END FOR m
 [JGeneratorSB] ⇒    213000 GOTO 30000
 [JGeneratorSB] ⇒    600000 REM 
 [JGeneratorSB] ⇒    600100 REM *** Buscar nombres ***
 [JGeneratorSB] ⇒    600200 REM 
-[JGeneratorSB] ⇒    601000 RESTORE 7000
+[JGeneratorSB] ⇒    601000 RESTORE 700000
 [JGeneratorSB] ⇒    602000 a=INT(RND*28)+1
 [JGeneratorSB] ⇒    603000 FOR N=1 TO a
 [JGeneratorSB] ⇒    604000 READ c$
 [JGeneratorSB] ⇒    604001 END FOR n
-[JGeneratorSB] ⇒    605000 RESTORE 8000
+[JGeneratorSB] ⇒    605000 RESTORE 800000
 [JGeneratorSB] ⇒    606000 a=INT(RND*28)+1
 [JGeneratorSB] ⇒    607000 FOR N=1 TO a
 [JGeneratorSB] ⇒    608000 READ p$
 [JGeneratorSB] ⇒    608001 END FOR n
-[JGeneratorSB] ⇒    609000 RESTORE 9000
+[JGeneratorSB] ⇒    609000 RESTORE 900000
 [JGeneratorSB] ⇒    610000 a=INT(RND*28)+1
 [JGeneratorSB] ⇒    611000 FOR N=1 TO a
 [JGeneratorSB] ⇒    612000 READ k$
@@ -643,9 +643,9 @@
 [JGeneratorSB] ⇒    650000 REM 
 [JGeneratorSB] ⇒    650100 REM aqui van los datas
 [JGeneratorSB] ⇒    650200 REM 
-[JGeneratorSB] ⇒    700000 DATA "cuenca"
-[JGeneratorSB] ⇒    800000 DATA "cuenca"
-[JGeneratorSB] ⇒    900000 DATA "cuenca"
+[JGeneratorSB] ⇒    700000 DATA "madrid" ,"madrid" ,"cuenca" ,"cuenca" ,"toledo" ,"madrid" ,"cuenca" ,"toledo" ,"madrid" ,"toledo" ,"cuenca" ,"madrid" ,"toledo" ,"cuenca" ,"madrid" ,"toledo" ,"cuenca" ,"madrid" ,"toledo" ,"cuenca" ,"madrid" ,"toledo" ,"cuenca" ,"madrid" ,"toledo" ,"cuenca" ,"madrid" ,"toledo" ,"cuenca"
+[JGeneratorSB] ⇒    800000 DATA "madrid" ,"madrid" ,"cuenca" ,"cuenca" ,"toledo" ,"madrid" ,"cuenca" ,"toledo" ,"madrid" ,"toledo" ,"cuenca" ,"madrid" ,"toledo" ,"cuenca" ,"madrid" ,"toledo" ,"cuenca" ,"madrid" ,"toledo" ,"cuenca" ,"madrid" ,"toledo" ,"cuenca" ,"madrid" ,"toledo" ,"cuenca" ,"madrid" ,"toledo" ,"cuenca"
+[JGeneratorSB] ⇒    900000 DATA "madrid" ,"madrid" ,"cuenca" ,"cuenca" ,"toledo" ,"madrid" ,"cuenca" ,"toledo" ,"madrid" ,"toledo" ,"cuenca" ,"madrid" ,"toledo" ,"cuenca" ,"madrid" ,"toledo" ,"cuenca" ,"madrid" ,"toledo" ,"cuenca" ,"madrid" ,"toledo" ,"cuenca" ,"madrid" ,"toledo" ,"cuenca" ,"madrid" ,"toledo" ,"cuenca"
 [JGeneratorSB] ⇒    9000 ::
 [JGeneratorSB] ⇒    9010 REM =========================================
 [JGeneratorSB] ⇒    9020 REM ===== FUNCIONES AUXILIARES ZX BASIC =====
@@ -660,83 +660,104 @@
 [JGeneratorSB] ⇒    9110 PRINT "  #       # #      #             # #     #"
 [JGeneratorSB] ⇒    9120 PRINT " #       #   #     #             # #     #"
 [JGeneratorSB] ⇒    9130 PRINT "######  #     #    #####    #####  ###### "
-[JGeneratorSB] ⇒    9140 PRINT:PRINT "ZX2SB v0.0α":PRINT "by javu61@hotmail.com"
-[JGeneratorSB] ⇒    9150 PAUSE 75:WINDOW 405,250,52,3:BORDER 5,0,1:PAPER 0:CLS
-[JGeneratorSB] ⇒    9160 End DEFine ZX2SB_INIT
-[JGeneratorSB] ⇒    9180 ::
+[JGeneratorSB] ⇒    9140 PRINT:PRINT "ZX2SB v0.0a":PRINT "by javu61@hotmail.com"
+[JGeneratorSB] ⇒    9150 PAUSE 75:WINDOW 405,250,52,3:SCALE 250,0,0
+[JGeneratorSB] ⇒    9160 BORDER 5,0,1:PAPER 0:CLS
+[JGeneratorSB] ⇒    9170 End DEFine ZX2SB_INIT
 [JGeneratorSB] ⇒    9190 ::
-[JGeneratorSB] ⇒    9200 REM =========================================
-[JGeneratorSB] ⇒    9210 REM ===== ZX SCREEN EMULATION (Fase 1) ======
-[JGeneratorSB] ⇒    9220 REM =========================================
-[JGeneratorSB] ⇒    9230 ::
-[JGeneratorSB] ⇒    9240 DEFine PROC ZX_PRINT(a$)
-[JGeneratorSB] ⇒    9250   PRINT a$;
-[JGeneratorSB] ⇒    9260 END DEFine ZX_PRINT
-[JGeneratorSB] ⇒    9270 ::
-[JGeneratorSB] ⇒    9280 DEFine PROC ZX_PuntoyComa
-[JGeneratorSB] ⇒    9290   REM Separador ; - Fase 1: ZX_PRINT ya suprime newline
-[JGeneratorSB] ⇒    9300 END DEFine ZX_PuntoyComa
-[JGeneratorSB] ⇒    9310 ::
-[JGeneratorSB] ⇒    9320 DEFine PROC ZX_Coma
-[JGeneratorSB] ⇒    9330   PRINT ",";
-[JGeneratorSB] ⇒    9340 END DEFine ZX_Coma
-[JGeneratorSB] ⇒    9350 ::
-[JGeneratorSB] ⇒    9360 DEFine PROC ZX_NewLine
-[JGeneratorSB] ⇒    9370   PRINT
-[JGeneratorSB] ⇒    9380 END DEFine ZX_NewLine
-[JGeneratorSB] ⇒    9390 ::
-[JGeneratorSB] ⇒    9400 DEFine PROC ZX_TAB(col)
-[JGeneratorSB] ⇒    9410   PRINT TAB(col);
-[JGeneratorSB] ⇒    9420 END DEFine ZX_TAB
-[JGeneratorSB] ⇒    9430 ::
-[JGeneratorSB] ⇒    9440 DEFine PROC ZX_AT(x,y)
-[JGeneratorSB] ⇒    9450   AT x,y
-[JGeneratorSB] ⇒    9460 END DEFine ZX_AT
-[JGeneratorSB] ⇒    9470 ::
-[JGeneratorSB] ⇒    9480 DEFine PROC ZX_CLS
-[JGeneratorSB] ⇒    9490   CLS
-[JGeneratorSB] ⇒    9500 END DEFine ZX_CLS
-[JGeneratorSB] ⇒    9510 ::
-[JGeneratorSB] ⇒    9520 DEFine PROC ZX_INK(n)
-[JGeneratorSB] ⇒    9530   INK n
-[JGeneratorSB] ⇒    9540 END DEFine ZX_INK
-[JGeneratorSB] ⇒    9550 ::
-[JGeneratorSB] ⇒    9560 DEFine PROC ZX_PAPER(n)
-[JGeneratorSB] ⇒    9570   PAPER n
-[JGeneratorSB] ⇒    9580 END DEFine ZX_PAPER
-[JGeneratorSB] ⇒    9590 ::
-[JGeneratorSB] ⇒    9600 DEFine PROC ZX_BORDER(n)
-[JGeneratorSB] ⇒    9610   BORDER n
-[JGeneratorSB] ⇒    9620 END DEFine ZX_BORDER
-[JGeneratorSB] ⇒    9630 ::
-[JGeneratorSB] ⇒    9640 DEFine PROC ZX_BRIGHT(n)
-[JGeneratorSB] ⇒    9650   REM BRIGHT no soportado en QL - Fase 1
-[JGeneratorSB] ⇒    9660 END DEFine ZX_BRIGHT
-[JGeneratorSB] ⇒    9670 ::
-[JGeneratorSB] ⇒    9680 DEFine PROC ZX_FLASH(n)
-[JGeneratorSB] ⇒    9690   REM FLASH no soportado en QL - Fase 1
-[JGeneratorSB] ⇒    9700 END DEFine ZX_FLASH
-[JGeneratorSB] ⇒    9710 ::
-[JGeneratorSB] ⇒    9720 DEFine PROC ZX_INVERSE(n)
-[JGeneratorSB] ⇒    9730   REM INVERSE no soportado en QL - Fase 1
-[JGeneratorSB] ⇒    9740 END DEFine ZX_INVERSE
-[JGeneratorSB] ⇒    9750 ::
-[JGeneratorSB] ⇒    9760 DEFine PROC ZX_OVER(n)
-[JGeneratorSB] ⇒    9770   REM OVER no soportado en QL - Fase 1
-[JGeneratorSB] ⇒    9780 END DEFine ZX_OVER
-[JGeneratorSB] ⇒    9790 ::
-[JGeneratorSB] ⇒    9810 ::
-[JGeneratorSB] ⇒    9820 DEFine PROC ZX2SB_BEEP
-[JGeneratorSB] ⇒    9830   PRINT "Función ZX_BASIC ZX2SB_BEEP no soportada en el QL"
-[JGeneratorSB] ⇒    9840   Stop
-[JGeneratorSB] ⇒    9850 End DEFine ZX2SB_BEEP
-[JGeneratorSB] ⇒    9870 ::
+[JGeneratorSB] ⇒    9200 ::
+[JGeneratorSB] ⇒    9210 REM =========================================
+[JGeneratorSB] ⇒    9220 REM ===== ZX SCREEN EMULATION (Fase 1) ======
+[JGeneratorSB] ⇒    9230 REM =========================================
+[JGeneratorSB] ⇒    9240 ::
+[JGeneratorSB] ⇒    9250 DEFine PROC ZX_PRINT(a$)
+[JGeneratorSB] ⇒    9260   PRINT a$;
+[JGeneratorSB] ⇒    9270 END DEFine ZX_PRINT
+[JGeneratorSB] ⇒    9280 ::
+[JGeneratorSB] ⇒    9290 DEFine PROC ZX_PuntoyComa
+[JGeneratorSB] ⇒    9300   REM Separador ; - Fase 1: ZX_PRINT ya suprime newline
+[JGeneratorSB] ⇒    9310 END DEFine ZX_PuntoyComa
+[JGeneratorSB] ⇒    9320 ::
+[JGeneratorSB] ⇒    9330 DEFine PROC ZX_Coma
+[JGeneratorSB] ⇒    9340   PRINT ",";
+[JGeneratorSB] ⇒    9350 END DEFine ZX_Coma
+[JGeneratorSB] ⇒    9360 ::
+[JGeneratorSB] ⇒    9370 DEFine PROC ZX_NewLine
+[JGeneratorSB] ⇒    9380   PRINT
+[JGeneratorSB] ⇒    9390 END DEFine ZX_NewLine
+[JGeneratorSB] ⇒    9400 ::
+[JGeneratorSB] ⇒    9410 DEFine PROC ZX_TAB(col)
+[JGeneratorSB] ⇒    9420   PRINT TAB(col);
+[JGeneratorSB] ⇒    9430 END DEFine ZX_TAB
+[JGeneratorSB] ⇒    9440 ::
+[JGeneratorSB] ⇒    9450 DEFine PROC ZX_AT(x,y)
+[JGeneratorSB] ⇒    9460   AT x,y
+[JGeneratorSB] ⇒    9470 END DEFine ZX_AT
+[JGeneratorSB] ⇒    9480 ::
+[JGeneratorSB] ⇒    9490 DEFine PROC ZX_CLS
+[JGeneratorSB] ⇒    9500   CLS
+[JGeneratorSB] ⇒    9510 END DEFine ZX_CLS
+[JGeneratorSB] ⇒    9520 ::
+[JGeneratorSB] ⇒    9530 DEFine PROC ZX_INK(n)
+[JGeneratorSB] ⇒    9540   INK n
+[JGeneratorSB] ⇒    9550 END DEFine ZX_INK
+[JGeneratorSB] ⇒    9560 ::
+[JGeneratorSB] ⇒    9570 DEFine PROC ZX_PAPER(n)
+[JGeneratorSB] ⇒    9580   PAPER n
+[JGeneratorSB] ⇒    9590 END DEFine ZX_PAPER
+[JGeneratorSB] ⇒    9600 ::
+[JGeneratorSB] ⇒    9610 DEFine PROC ZX_BORDER(n)
+[JGeneratorSB] ⇒    9620   BORDER n
+[JGeneratorSB] ⇒    9630 END DEFine ZX_BORDER
+[JGeneratorSB] ⇒    9640 ::
+[JGeneratorSB] ⇒    9650 DEFine PROC ZX_BRIGHT(n)
+[JGeneratorSB] ⇒    9660   REM BRIGHT no soportado en QL - Fase 1
+[JGeneratorSB] ⇒    9670 END DEFine ZX_BRIGHT
+[JGeneratorSB] ⇒    9680 ::
+[JGeneratorSB] ⇒    9690 DEFine PROC ZX_FLASH(n)
+[JGeneratorSB] ⇒    9700   REM FLASH no soportado en QL - Fase 1
+[JGeneratorSB] ⇒    9710 END DEFine ZX_FLASH
+[JGeneratorSB] ⇒    9720 ::
+[JGeneratorSB] ⇒    9730 DEFine PROC ZX_INVERSE(n)
+[JGeneratorSB] ⇒    9740   REM INVERSE no soportado en QL - Fase 1
+[JGeneratorSB] ⇒    9750 END DEFine ZX_INVERSE
+[JGeneratorSB] ⇒    9760 ::
+[JGeneratorSB] ⇒    9770 DEFine PROC ZX_OVER(n)
+[JGeneratorSB] ⇒    9780   REM OVER no soportado en QL - Fase 1
+[JGeneratorSB] ⇒    9790 END DEFine ZX_OVER
+[JGeneratorSB] ⇒    9800 ::
+[JGeneratorSB] ⇒    9810 DEFine PROC ZX_PLOT(x,y)
+[JGeneratorSB] ⇒    9820   PLOT x,y
+[JGeneratorSB] ⇒    9830 END DEFine ZX_PLOT
+[JGeneratorSB] ⇒    9840 ::
+[JGeneratorSB] ⇒    9850 DEFine PROC ZX_DRAW(dx,dy)
+[JGeneratorSB] ⇒    9860   LINE_R dx,dy
+[JGeneratorSB] ⇒    9870 END DEFine ZX_DRAW
+[JGeneratorSB] ⇒    9880 ::
+[JGeneratorSB] ⇒    9890 DEFine PROC ZX_CIRCLE(x,y,r)
+[JGeneratorSB] ⇒    9900   ARC x,y,r,0,360
+[JGeneratorSB] ⇒    9910 END DEFine ZX_CIRCLE
+[JGeneratorSB] ⇒    9920 ::
+[JGeneratorSB] ⇒    9940 ::
+[JGeneratorSB] ⇒    9950 DEFine PROC ZX2SB_BEEP(d,p)
+[JGeneratorSB] ⇒    9960   LOCal f, d_ql, p_ql
+[JGeneratorSB] ⇒    9970   f = 261.63 * (2 ^ (p / 12))
+[JGeneratorSB] ⇒    9980   p_ql = INT((11447 / f) - 10.6 + 0.5)
+[JGeneratorSB] ⇒    9990   IF p_ql < 0 THEN p_ql = 0
+[JGeneratorSB] ⇒    10000   IF p_ql > 255 THEN p_ql = 255
+[JGeneratorSB] ⇒    10010   d_ql = INT((d * 3000) + 0.5)
+[JGeneratorSB] ⇒    10020   BEEP d_ql, p_ql
+[JGeneratorSB] ⇒    10030   REPeat espera
+[JGeneratorSB] ⇒    10040     IF NOT BEEPING THEN EXIT espera
+[JGeneratorSB] ⇒    10050   END REPeat espera
+[JGeneratorSB] ⇒    10060 End DEFine ZX2SB_BEEP
+[JGeneratorSB] ⇒    10080 ::
 [JGeneratorSB] [DIRECTOR] Ejecutando Renumerador
 [JRenum.1] 002: 1 REM **************************************************************
-[JRenum.1] 003: 2 REM * GENERADO POR ZX2SB 0.0α by javu61 (29/12/2026 12:39:03)    *
+[JRenum.1] 003: 2 REM * GENERADO POR ZX2SB 0.0a by javu61 (29/12/2026 20:47:39)    *
 [JRenum.1] 004: 3 REM **************************************************************
 [JRenum.1] 005: 4 REM * Si el resultado no es correcto, por favor contacta         *
-[JRenum.1] 006: 5 REM * javu61@hotmail.com, intentaré solucionarlo                 *
+[JRenum.1] 006: 5 REM * con javu61@hotmail.com, intentare solucionarlo             *
 [JRenum.1] 007: 6 REM **************************************************************
 [JRenum.1] 008: 7 ZX2SB_INIT
 [JRenum.1] 009: 81 ::
@@ -805,7 +826,7 @@
 [JRenum.1] 072: 100200 REM 
 [JRenum.1] 073: 100500 INK 5
 [JRenum.1] 074: 100501 PAPER 0
-[JRenum.1] 075: 100502 ZX2SB_BEEP C(0.2) C(0) S(2)
+[JRenum.1] 075: 100502 ZX2SB_BEEP 0.2,0
 [JRenum.1] 076: 100503 ZX_CLS
 [JRenum.1] 077: 101000 ZX_CLS
 [JRenum.1] 078: 101001 ZX_AT 15,3
@@ -816,9 +837,9 @@
 [JRenum.1] 083: 101006 ZX_PuntoyComa
 [JRenum.1] 084: 101007 ZX_PRINT " pesetas."
 [JRenum.1] 085: 101008 ZX_NewLine
-[JRenum.1] 086: 101009 ZX2SB_BEEP C(0.3) C(0) S(2)
-[JRenum.1] 087: 101500 INPUT 17001,P,C("Cuanto apuestas esta vez? ")
-[JRenum.1] 088: 101501 INPUT 17000,N,V(apuesta)
+[JRenum.1] 086: 101009 ZX2SB_BEEP 0.3,0
+[JRenum.1] 087: 101500 INPUT "Cuanto apuestas esta vez? "
+[JRenum.1] 088: 101501 INPUT apuesta
 [JRenum.1] 089: 102000 IF apuesta>dinero THEN
 [JRenum.1] 090: 102001 GOTO 101000
 [JRenum.1] 091: 102002 End If
@@ -829,26 +850,26 @@
 [JRenum.1] 096: 105001 ZX_PuntoyComa
 [JRenum.1] 097: 105002 ZX_PRINT "Veamos que suerte tienes               "
 [JRenum.1] 098: 105003 ZX_NewLine
-[JRenum.1] 099: 105004 ZX2SB_BEEP C(0.2) C(5) S(2)
+[JRenum.1] 099: 105004 ZX2SB_BEEP 0.2,5
 [JRenum.1] 100: 105500 PAUSE 100
 [JRenum.1] 101: 105700 REM 
 [JRenum.1] 102: 105800 REM * voy a buscar nombre *
 [JRenum.1] 103: 106000 GOSUB 600000
-[JRenum.1] 104: 106500 PLOT C(10) C(120) S(2)
-[JRenum.1] 105: 106501 DRAW C(0) C(20) S(2)
-[JRenum.1] 106: 106502 DRAW C(60) C(0) S(2)
-[JRenum.1] 107: 106503 DRAW C(0) C(20) U(UNARY_MINUS) S(2)
-[JRenum.1] 108: 106504 DRAW C(60) U(UNARY_MINUS) C(0) S(2)
-[JRenum.1] 109: 107000 PLOT C(90) C(120) S(2)
-[JRenum.1] 110: 107001 DRAW C(0) C(20) S(2)
-[JRenum.1] 111: 107002 DRAW C(60) C(0) S(2)
-[JRenum.1] 112: 107003 DRAW C(0) C(20) U(UNARY_MINUS) S(2)
-[JRenum.1] 113: 107004 DRAW C(60) U(UNARY_MINUS) C(0) S(2)
-[JRenum.1] 114: 107500 PLOT C(170) C(120) S(2)
-[JRenum.1] 115: 107501 DRAW C(0) C(20) S(2)
-[JRenum.1] 116: 107502 DRAW C(60) C(0) S(2)
-[JRenum.1] 117: 107503 DRAW C(0) C(20) U(UNARY_MINUS) S(2)
-[JRenum.1] 118: 107504 DRAW C(60) U(UNARY_MINUS) C(0) S(2)
+[JRenum.1] 104: 106500 ZX_PLOT 10,120
+[JRenum.1] 105: 106501 ZX_DRAW 0,20
+[JRenum.1] 106: 106502 ZX_DRAW 60,0
+[JRenum.1] 107: 106503 ZX_DRAW 0,-20
+[JRenum.1] 108: 106504 ZX_DRAW -60,0
+[JRenum.1] 109: 107000 ZX_PLOT 90,120
+[JRenum.1] 110: 107001 ZX_DRAW 0,20
+[JRenum.1] 111: 107002 ZX_DRAW 60,0
+[JRenum.1] 112: 107003 ZX_DRAW 0,-20
+[JRenum.1] 113: 107004 ZX_DRAW -60,0
+[JRenum.1] 114: 107500 ZX_PLOT 170,120
+[JRenum.1] 115: 107501 ZX_DRAW 0,20
+[JRenum.1] 116: 107502 ZX_DRAW 60,0
+[JRenum.1] 117: 107503 ZX_DRAW 0,-20
+[JRenum.1] 118: 107504 ZX_DRAW -60,0
 [JRenum.1] 119: 108000 ZX_AT 5,2
 [JRenum.1] 120: 108001 ZX_PuntoyComa
 [JRenum.1] 121: 108002 ZX_PRINT c$
@@ -872,7 +893,7 @@
 [JRenum.1] 139: 112001 ZX_PuntoyComa
 [JRenum.1] 140: 112002 ZX_PRINT "Enhorabuena, solo fallaste una!         "
 [JRenum.1] 141: 112003 ZX_NewLine
-[JRenum.1] 142: 112004 ZX2SB_BEEP C(0.2) C(0) S(2)
+[JRenum.1] 142: 112004 ZX2SB_BEEP 0.2,0
 [JRenum.1] 143: 112500 PAUSE 100
 [JRenum.1] 144: 113000 apuesta=apuesta*3
 [JRenum.1] 145: 114000 dinero=dinero+apuesta
@@ -881,7 +902,7 @@
 [JRenum.1] 148: 150001 ZX_PuntoyComa
 [JRenum.1] 149: 150002 ZX_PRINT "Maravilloso, diste en la diana!          "
 [JRenum.1] 150: 150003 ZX_NewLine
-[JRenum.1] 151: 150004 ZX2SB_BEEP C(0.2) C(5) S(2)
+[JRenum.1] 151: 150004 ZX2SB_BEEP 0.2,5
 [JRenum.1] 152: 150500 PAUSE 100
 [JRenum.1] 153: 151000 apuesta=apuesta*10
 [JRenum.1] 154: 151001 GOTO 114000
@@ -889,7 +910,7 @@
 [JRenum.1] 156: 200001 ZX_PuntoyComa
 [JRenum.1] 157: 200002 ZX_PRINT "Lo siento,no hubo suerte,repite"
 [JRenum.1] 158: 200003 ZX_NewLine
-[JRenum.1] 159: 200004 ZX2SB_BEEP C(0.3) C(0) S(2)
+[JRenum.1] 159: 200004 ZX2SB_BEEP 0.3,0
 [JRenum.1] 160: 200500 PAUSE 150
 [JRenum.1] 161: 201000 dinero=dinero-apuesta
 [JRenum.1] 162: 202000 IF dinero=0 THEN
@@ -905,23 +926,23 @@
 [JRenum.1] 172: 212002 ZX_PRINT "Te quedaste sin nada"
 [JRenum.1] 173: 212003 ZX_NewLine
 [JRenum.1] 174: 212100 FOR M=1 TO 20
-[JRenum.1] 175: 212200 ZX2SB_BEEP C(0.2) C(2) S(2)
+[JRenum.1] 175: 212200 ZX2SB_BEEP 0.2,2
 [JRenum.1] 176: 212300 END FOR m
 [JRenum.1] 177: 213000 GOTO 30000
 [JRenum.1] 178: 600000 REM 
 [JRenum.1] 179: 600100 REM *** Buscar nombres ***
 [JRenum.1] 180: 600200 REM 
-[JRenum.1] 181: 601000 RESTORE 7000
+[JRenum.1] 181: 601000 RESTORE 700000
 [JRenum.1] 182: 602000 a=INT(RND*28)+1
 [JRenum.1] 183: 603000 FOR N=1 TO a
 [JRenum.1] 184: 604000 READ c$
 [JRenum.1] 185: 604001 END FOR n
-[JRenum.1] 186: 605000 RESTORE 8000
+[JRenum.1] 186: 605000 RESTORE 800000
 [JRenum.1] 187: 606000 a=INT(RND*28)+1
 [JRenum.1] 188: 607000 FOR N=1 TO a
 [JRenum.1] 189: 608000 READ p$
 [JRenum.1] 190: 608001 END FOR n
-[JRenum.1] 191: 609000 RESTORE 9000
+[JRenum.1] 191: 609000 RESTORE 900000
 [JRenum.1] 192: 610000 a=INT(RND*28)+1
 [JRenum.1] 193: 611000 FOR N=1 TO a
 [JRenum.1] 194: 612000 READ k$
@@ -930,9 +951,9 @@
 [JRenum.1] 197: 650000 REM 
 [JRenum.1] 198: 650100 REM aqui van los datas
 [JRenum.1] 199: 650200 REM 
-[JRenum.1] 200: 700000 DATA "cuenca"
-[JRenum.1] 201: 800000 DATA "cuenca"
-[JRenum.1] 202: 900000 DATA "cuenca"
+[JRenum.1] 200: 700000 DATA "madrid" ,"madrid" ,"cuenca" ,"cuenca" ,"toledo" ,"madrid" ,"cuenca" ,"toledo" ,"madrid" ,"toledo" ,"cuenca" ,"madrid" ,"toledo" ,"cuenca" ,"madrid" ,"toledo" ,"cuenca" ,"madrid" ,"toledo" ,"cuenca" ,"madrid" ,"toledo" ,"cuenca" ,"madrid" ,"toledo" ,"cuenca" ,"madrid" ,"toledo" ,"cuenca"
+[JRenum.1] 201: 800000 DATA "madrid" ,"madrid" ,"cuenca" ,"cuenca" ,"toledo" ,"madrid" ,"cuenca" ,"toledo" ,"madrid" ,"toledo" ,"cuenca" ,"madrid" ,"toledo" ,"cuenca" ,"madrid" ,"toledo" ,"cuenca" ,"madrid" ,"toledo" ,"cuenca" ,"madrid" ,"toledo" ,"cuenca" ,"madrid" ,"toledo" ,"cuenca" ,"madrid" ,"toledo" ,"cuenca"
+[JRenum.1] 202: 900000 DATA "madrid" ,"madrid" ,"cuenca" ,"cuenca" ,"toledo" ,"madrid" ,"cuenca" ,"toledo" ,"madrid" ,"toledo" ,"cuenca" ,"madrid" ,"toledo" ,"cuenca" ,"madrid" ,"toledo" ,"cuenca" ,"madrid" ,"toledo" ,"cuenca" ,"madrid" ,"toledo" ,"cuenca" ,"madrid" ,"toledo" ,"cuenca" ,"madrid" ,"toledo" ,"cuenca"
 [JRenum.1] 203: 9000 ::
 [JRenum.1] 204: 9010 REM =========================================
 [JRenum.1] 205: 9020 REM ===== FUNCIONES AUXILIARES ZX BASIC =====
@@ -947,76 +968,97 @@
 [JRenum.1] 214: 9110 PRINT "  #       # #      #             # #     #"
 [JRenum.1] 215: 9120 PRINT " #       #   #     #             # #     #"
 [JRenum.1] 216: 9130 PRINT "######  #     #    #####    #####  ###### "
-[JRenum.1] 217: 9140 PRINT:PRINT "ZX2SB v0.0α":PRINT "by javu61@hotmail.com"
-[JRenum.1] 218: 9150 PAUSE 75:WINDOW 405,250,52,3:BORDER 5,0,1:PAPER 0:CLS
-[JRenum.1] 219: 9160 End DEFine ZX2SB_INIT
-[JRenum.1] 220: 9180 ::
+[JRenum.1] 217: 9140 PRINT:PRINT "ZX2SB v0.0a":PRINT "by javu61@hotmail.com"
+[JRenum.1] 218: 9150 PAUSE 75:WINDOW 405,250,52,3:SCALE 250,0,0
+[JRenum.1] 219: 9160 BORDER 5,0,1:PAPER 0:CLS
+[JRenum.1] 220: 9170 End DEFine ZX2SB_INIT
 [JRenum.1] 221: 9190 ::
-[JRenum.1] 222: 9200 REM =========================================
-[JRenum.1] 223: 9210 REM ===== ZX SCREEN EMULATION (Fase 1) ======
-[JRenum.1] 224: 9220 REM =========================================
-[JRenum.1] 225: 9230 ::
-[JRenum.1] 226: 9240 DEFine PROC ZX_PRINT(a$)
-[JRenum.1] 227: 9250   PRINT a$;
-[JRenum.1] 228: 9260 END DEFine ZX_PRINT
-[JRenum.1] 229: 9270 ::
-[JRenum.1] 230: 9280 DEFine PROC ZX_PuntoyComa
-[JRenum.1] 231: 9290   REM Separador ; - Fase 1: ZX_PRINT ya suprime newline
-[JRenum.1] 232: 9300 END DEFine ZX_PuntoyComa
-[JRenum.1] 233: 9310 ::
-[JRenum.1] 234: 9320 DEFine PROC ZX_Coma
-[JRenum.1] 235: 9330   PRINT ",";
-[JRenum.1] 236: 9340 END DEFine ZX_Coma
-[JRenum.1] 237: 9350 ::
-[JRenum.1] 238: 9360 DEFine PROC ZX_NewLine
-[JRenum.1] 239: 9370   PRINT
-[JRenum.1] 240: 9380 END DEFine ZX_NewLine
-[JRenum.1] 241: 9390 ::
-[JRenum.1] 242: 9400 DEFine PROC ZX_TAB(col)
-[JRenum.1] 243: 9410   PRINT TAB(col);
-[JRenum.1] 244: 9420 END DEFine ZX_TAB
-[JRenum.1] 245: 9430 ::
-[JRenum.1] 246: 9440 DEFine PROC ZX_AT(x,y)
-[JRenum.1] 247: 9450   AT x,y
-[JRenum.1] 248: 9460 END DEFine ZX_AT
-[JRenum.1] 249: 9470 ::
-[JRenum.1] 250: 9480 DEFine PROC ZX_CLS
-[JRenum.1] 251: 9490   CLS
-[JRenum.1] 252: 9500 END DEFine ZX_CLS
-[JRenum.1] 253: 9510 ::
-[JRenum.1] 254: 9520 DEFine PROC ZX_INK(n)
-[JRenum.1] 255: 9530   INK n
-[JRenum.1] 256: 9540 END DEFine ZX_INK
-[JRenum.1] 257: 9550 ::
-[JRenum.1] 258: 9560 DEFine PROC ZX_PAPER(n)
-[JRenum.1] 259: 9570   PAPER n
-[JRenum.1] 260: 9580 END DEFine ZX_PAPER
-[JRenum.1] 261: 9590 ::
-[JRenum.1] 262: 9600 DEFine PROC ZX_BORDER(n)
-[JRenum.1] 263: 9610   BORDER n
-[JRenum.1] 264: 9620 END DEFine ZX_BORDER
-[JRenum.1] 265: 9630 ::
-[JRenum.1] 266: 9640 DEFine PROC ZX_BRIGHT(n)
-[JRenum.1] 267: 9650   REM BRIGHT no soportado en QL - Fase 1
-[JRenum.1] 268: 9660 END DEFine ZX_BRIGHT
-[JRenum.1] 269: 9670 ::
-[JRenum.1] 270: 9680 DEFine PROC ZX_FLASH(n)
-[JRenum.1] 271: 9690   REM FLASH no soportado en QL - Fase 1
-[JRenum.1] 272: 9700 END DEFine ZX_FLASH
-[JRenum.1] 273: 9710 ::
-[JRenum.1] 274: 9720 DEFine PROC ZX_INVERSE(n)
-[JRenum.1] 275: 9730   REM INVERSE no soportado en QL - Fase 1
-[JRenum.1] 276: 9740 END DEFine ZX_INVERSE
-[JRenum.1] 277: 9750 ::
-[JRenum.1] 278: 9760 DEFine PROC ZX_OVER(n)
-[JRenum.1] 279: 9770   REM OVER no soportado en QL - Fase 1
-[JRenum.1] 280: 9780 END DEFine ZX_OVER
-[JRenum.1] 281: 9790 ::
-[JRenum.1] 282: 9810 ::
-[JRenum.1] 283: 9820 DEFine PROC ZX2SB_BEEP
-[JRenum.1] 284: 9830   PRINT "Función ZX_BASIC ZX2SB_BEEP no soportada en el QL"
-[JRenum.1] 285: 9840   Stop
-[JRenum.1] 286: 9850 End DEFine ZX2SB_BEEP
-[JRenum.1] 287: 9870 ::
+[JRenum.1] 222: 9200 ::
+[JRenum.1] 223: 9210 REM =========================================
+[JRenum.1] 224: 9220 REM ===== ZX SCREEN EMULATION (Fase 1) ======
+[JRenum.1] 225: 9230 REM =========================================
+[JRenum.1] 226: 9240 ::
+[JRenum.1] 227: 9250 DEFine PROC ZX_PRINT(a$)
+[JRenum.1] 228: 9260   PRINT a$;
+[JRenum.1] 229: 9270 END DEFine ZX_PRINT
+[JRenum.1] 230: 9280 ::
+[JRenum.1] 231: 9290 DEFine PROC ZX_PuntoyComa
+[JRenum.1] 232: 9300   REM Separador ; - Fase 1: ZX_PRINT ya suprime newline
+[JRenum.1] 233: 9310 END DEFine ZX_PuntoyComa
+[JRenum.1] 234: 9320 ::
+[JRenum.1] 235: 9330 DEFine PROC ZX_Coma
+[JRenum.1] 236: 9340   PRINT ",";
+[JRenum.1] 237: 9350 END DEFine ZX_Coma
+[JRenum.1] 238: 9360 ::
+[JRenum.1] 239: 9370 DEFine PROC ZX_NewLine
+[JRenum.1] 240: 9380   PRINT
+[JRenum.1] 241: 9390 END DEFine ZX_NewLine
+[JRenum.1] 242: 9400 ::
+[JRenum.1] 243: 9410 DEFine PROC ZX_TAB(col)
+[JRenum.1] 244: 9420   PRINT TAB(col);
+[JRenum.1] 245: 9430 END DEFine ZX_TAB
+[JRenum.1] 246: 9440 ::
+[JRenum.1] 247: 9450 DEFine PROC ZX_AT(x,y)
+[JRenum.1] 248: 9460   AT x,y
+[JRenum.1] 249: 9470 END DEFine ZX_AT
+[JRenum.1] 250: 9480 ::
+[JRenum.1] 251: 9490 DEFine PROC ZX_CLS
+[JRenum.1] 252: 9500   CLS
+[JRenum.1] 253: 9510 END DEFine ZX_CLS
+[JRenum.1] 254: 9520 ::
+[JRenum.1] 255: 9530 DEFine PROC ZX_INK(n)
+[JRenum.1] 256: 9540   INK n
+[JRenum.1] 257: 9550 END DEFine ZX_INK
+[JRenum.1] 258: 9560 ::
+[JRenum.1] 259: 9570 DEFine PROC ZX_PAPER(n)
+[JRenum.1] 260: 9580   PAPER n
+[JRenum.1] 261: 9590 END DEFine ZX_PAPER
+[JRenum.1] 262: 9600 ::
+[JRenum.1] 263: 9610 DEFine PROC ZX_BORDER(n)
+[JRenum.1] 264: 9620   BORDER n
+[JRenum.1] 265: 9630 END DEFine ZX_BORDER
+[JRenum.1] 266: 9640 ::
+[JRenum.1] 267: 9650 DEFine PROC ZX_BRIGHT(n)
+[JRenum.1] 268: 9660   REM BRIGHT no soportado en QL - Fase 1
+[JRenum.1] 269: 9670 END DEFine ZX_BRIGHT
+[JRenum.1] 270: 9680 ::
+[JRenum.1] 271: 9690 DEFine PROC ZX_FLASH(n)
+[JRenum.1] 272: 9700   REM FLASH no soportado en QL - Fase 1
+[JRenum.1] 273: 9710 END DEFine ZX_FLASH
+[JRenum.1] 274: 9720 ::
+[JRenum.1] 275: 9730 DEFine PROC ZX_INVERSE(n)
+[JRenum.1] 276: 9740   REM INVERSE no soportado en QL - Fase 1
+[JRenum.1] 277: 9750 END DEFine ZX_INVERSE
+[JRenum.1] 278: 9760 ::
+[JRenum.1] 279: 9770 DEFine PROC ZX_OVER(n)
+[JRenum.1] 280: 9780   REM OVER no soportado en QL - Fase 1
+[JRenum.1] 281: 9790 END DEFine ZX_OVER
+[JRenum.1] 282: 9800 ::
+[JRenum.1] 283: 9810 DEFine PROC ZX_PLOT(x,y)
+[JRenum.1] 284: 9820   PLOT x,y
+[JRenum.1] 285: 9830 END DEFine ZX_PLOT
+[JRenum.1] 286: 9840 ::
+[JRenum.1] 287: 9850 DEFine PROC ZX_DRAW(dx,dy)
+[JRenum.1] 288: 9860   LINE_R dx,dy
+[JRenum.1] 289: 9870 END DEFine ZX_DRAW
+[JRenum.1] 290: 9880 ::
+[JRenum.1] 291: 9890 DEFine PROC ZX_CIRCLE(x,y,r)
+[JRenum.1] 292: 9900   ARC x,y,r,0,360
+[JRenum.1] 293: 9910 END DEFine ZX_CIRCLE
+[JRenum.1] 294: 9920 ::
+[JRenum.1] 295: 9940 ::
+[JRenum.1] 296: 9950 DEFine PROC ZX2SB_BEEP(d,p)
+[JRenum.1] 297: 9960   LOCal f, d_ql, p_ql
+[JRenum.1] 298: 9970   f = 261.63 * (2 ^ (p / 12))
+[JRenum.1] 299: 9980   p_ql = INT((11447 / f) - 10.6 + 0.5)
+[JRenum.1] 300: 9990   IF p_ql < 0 THEN p_ql = 0
+[JRenum.1] 301: 10000   IF p_ql > 255 THEN p_ql = 255
+[JRenum.1] 302: 10010   d_ql = INT((d * 3000) + 0.5)
+[JRenum.1] 303: 10020   BEEP d_ql, p_ql
+[JRenum.1] 304: 10030   REPeat espera
+[JRenum.1] 305: 10040     IF NOT BEEPING THEN EXIT espera
+[JRenum.1] 306: 10050   END REPeat espera
+[JRenum.1] 307: 10060 End DEFine ZX2SB_BEEP
+[JRenum.1] 308: 10080 ::
 [JRenum]  
 [JRenum] Finalizado correctamente
