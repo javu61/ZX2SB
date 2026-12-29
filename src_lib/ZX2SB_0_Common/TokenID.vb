@@ -122,7 +122,7 @@ Public Enum TokenID As Integer
     TK_GOSUB = TokenFamily.TF_GENERAL + TokenTipo.TT_SENTENCIA + TokenAridad.TA_NOA + 28
     TK_GOTO = TokenFamily.TF_GENERAL + TokenTipo.TT_SENTENCIA + TokenAridad.TA_NOA + 29
     TK_IF = TokenFamily.TF_BLOQUES + TokenTipo.TT_SENTENCIA + TokenAridad.TA_NOA + 30
-    TK_INPUT = TokenFamily.TF_GENERAL + TokenTipo.TT_SENTENCIA + TokenAridad.TA_NOA + 31
+    TK_INPUT = TokenFamily.TF_BLOQUES + TokenTipo.TT_SENTENCIA + TokenAridad.TA_NOA + 31
     TK_LET = TokenFamily.TF_BLOQUES + TokenTipo.TT_SENTENCIA + TokenAridad.TA_NOA + 32
     TK_NEXT = TokenFamily.TF_BLOQUES + TokenTipo.TT_SENTENCIA + TokenAridad.TA_NOA + 33
     TK_PAUSE = TokenFamily.TF_GENERAL + TokenTipo.TT_SENTENCIA + TokenAridad.TA_NOA + 34

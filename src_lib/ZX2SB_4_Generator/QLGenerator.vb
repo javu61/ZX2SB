@@ -293,6 +293,9 @@ Public Module QLGenerator
             Case TokenID.TK_PRINT
                 Generar_PRINT(tk)
 
+            Case TokenID.TK_INPUT
+                Generar_INPUT(tk)
+
             Case TokenID.TK_IF
                 Generar_IF(tk)
 
@@ -670,6 +673,50 @@ Public Module QLGenerator
             Case PrintSeparator.N
                 EmitirLinea("ZX_NewLine", False)
         End Select
+
+    End Sub
+
+    ' =========================================================
+    ' Emisión de INPUT (ZX → SuperBASIC QL)
+    ' El Parser divide INPUT en items: prompt (string) + variable
+    ' Si el item es un string → es el prompt → generar ZX_PRINT
+    ' Si el item es una variable → generar INPUT
+    ' =========================================================
+    Private Sub Generar_INPUT(tk As Token)
+
+        Dim item As New PrintItem(tk)
+        item.FromToken(tk)
+
+        ' Registrar FN si las hay en la expresión
+        If item.prExpr1 IsNot Nothing Then
+            For Each node In item.prExpr1
+                Select Case Token.GetFamilyFromID(node.TokenID)
+                    Case TokenFamily.TF_GENERAFN, TokenFamily.TF_NOSOPORTADO
+                        Dim tkaux As New Token(node.TokenID)
+                        RegistrarFN(tkaux)
+                End Select
+            Next
+        End If
+
+        Dim expr As String = RPN.RPNToInfix(item.prExpr1)
+
+        ' Si el item es un string literal → es el prompt → generar ZX_PRINT
+        If item.prID = TokenID.TES_STRING Then
+            EmitirLinea($"ZX_PRINT {expr}", False)
+
+            ' Separador
+            Select Case item.prSeparator
+                Case PrintSeparator.P
+                    EmitirLinea("ZX_PuntoyComa", False)
+                Case PrintSeparator.C
+                    EmitirLinea("ZX_Coma", False)
+                Case PrintSeparator.N
+                    EmitirLinea("ZX_NewLine", False)
+            End Select
+        Else
+            ' Es la variable de input → generar INPUT
+            EmitirLinea($"INPUT {expr}", False)
+        End If
 
     End Sub
 
