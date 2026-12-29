@@ -4,6 +4,12 @@ Transpilador de ZX BASIC (Spectrum) a SuperBASIC (QL).
 
 ---
 
+## Tareas pendientes
+
+- [ ] **Nombre de fichero de salida**: debe ser `NOMBRE_sb` (ej: `hello_sb`), no `NOMBRE._sb` (ej: `hello._sb`). Revisar la construcción del nombre en el Renumerador/Director.
+
+---
+
 ## Fase actual: 1 — Separación en funciones `ZX_`
 
 ### Objetivo de la Fase 1
