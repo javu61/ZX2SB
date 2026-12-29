@@ -534,10 +534,10 @@ Public Module QLFnLibrary
         ' Gráficos ZX → QL (Fase 1)
         ' ====================================================
 
-        ' ZX_PLOT: Dibuja un punto (mapea a PLOT nativo QL)
+        ' ZX_PLOT: Dibuja un punto (mapea a POINT nativo QL)
         lines.Add($"{ln} DEFine PROC ZX_PLOT(x,y)")
         ln += 10
-        lines.Add($"{ln}   PLOT x,y")
+        lines.Add($"{ln}   POINT x,y")
         ln += 10
         lines.Add($"{ln} END DEFine ZX_PLOT")
         ln += 10
