@@ -547,7 +547,7 @@ Public Module QLFnLibrary
         ' ZX_DRAW: Dibuja línea relativa desde posición actual (mapea a LINE_R)
         lines.Add($"{ln} DEFine PROC ZX_DRAW(dx,dy)")
         ln += 10
-        lines.Add($"{ln}   LINE_R dx,dy")
+        lines.Add($"{ln}   LINE_R TO dx,dy")
         ln += 10
         lines.Add($"{ln} END DEFine ZX_DRAW")
         ln += 10
