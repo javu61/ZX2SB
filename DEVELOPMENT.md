@@ -6,7 +6,7 @@ Transpilador de ZX BASIC (Spectrum) a SuperBASIC (QL).
 
 ## Tareas pendientes
 
-- [ ] **Nombre de fichero de salida**: debe ser `NOMBRE_sb` (ej: `hello_sb`), no `NOMBRE._sb` (ej: `hello._sb`). Revisar la construcción del nombre en el Renumerador/Director.
+- [x] **Nombre de fichero de salida**: `NOMBRE_sb` (ej: `hello_sb`) — corregido en PR #7
 
 ---
 
@@ -84,4 +84,3 @@ Interceptar todos los comandos de pantalla del ZX BASIC y redirigirlos a procedi
 | `src_lib/ZX2SB_4_Generator/QLGenerator.vb` | `Generar_PRINT`, `EmitirDirectivaPRINT`, `SentenciaSimpleQL`, `EmitirFuncionesAuxiliares` |
 | `DEVELOPMENT.md` | Nuevo fichier de estado |
 
-- [ ] **Caracteres acentuados**: el QL usa su propio juego de caracteres. Mapear acentos ZX (á, é, í, ó, ú, ñ, etc.) a caracteres QL equivalentes en las cadenas generadas.
