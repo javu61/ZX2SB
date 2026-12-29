@@ -426,6 +426,8 @@ Public Structure Token
                 Return "CLEAR"
             Case TokenID.TK_RANDOMIZE_USR
                 Return "RANDOMIZE USR"
+            Case TokenID.TK_BEEP
+                Return "ZX_BEEP"
         End Select
 
         Dim s As String = Me.ID.ToString()
