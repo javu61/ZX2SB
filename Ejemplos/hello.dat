@@ -1,7 +1,0 @@
-DATA 1.0 (Generado 29/12/2026 12:39:03)
-
-DATA NODE 7000 RPN:C("madrid") C("madrid") C("cuenca") C("cuenca") C("toledo") C("madrid") C("cuenca") C("toledo") C("madrid") C("toledo") C("cuenca") C("madrid") C("toledo") C("cuenca") C("madrid") C("toledo") C("cuenca") C("madrid") C("toledo") C("cuenca") C("madrid") C("toledo") C("cuenca") C("madrid") C("toledo") C("cuenca") C("madrid") C("toledo") C("cuenca")
-DATA NODE 8000 RPN:C("madrid") C("madrid") C("cuenca") C("cuenca") C("toledo") C("madrid") C("cuenca") C("toledo") C("madrid") C("toledo") C("cuenca") C("madrid") C("toledo") C("cuenca") C("madrid") C("toledo") C("cuenca") C("madrid") C("toledo") C("cuenca") C("madrid") C("toledo") C("cuenca") C("madrid") C("toledo") C("cuenca") C("madrid") C("toledo") C("cuenca")
-DATA NODE 9000 RPN:C("madrid") C("madrid") C("cuenca") C("cuenca") C("toledo") C("madrid") C("cuenca") C("toledo") C("madrid") C("toledo") C("cuenca") C("madrid") C("toledo") C("cuenca") C("madrid") C("toledo") C("cuenca") C("madrid") C("toledo") C("cuenca") C("madrid") C("toledo") C("cuenca") C("madrid") C("toledo") C("cuenca") C("madrid") C("toledo") C("cuenca")
-
-DATA ENDDATA
