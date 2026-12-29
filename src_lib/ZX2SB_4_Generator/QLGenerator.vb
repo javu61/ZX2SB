@@ -227,6 +227,18 @@ Public Module QLGenerator
 
         Select Case tk.GetFamily()
             Case TokenFamily.TF_GENERAL
+                ' Interceptar comandos de pantalla para emulación ZX (Fase 1)
+                Select Case tk.ID
+                    Case TokenID.TK_CLS
+                        Return "ZX_CLS"
+                    Case TokenID.TK_BORDER
+                        If stmt = "" Then
+                            Return "ZX_BORDER"
+                        Else
+                            Return $"ZX_BORDER {stmt}"
+                        End If
+                End Select
+
                 If (tk.ID = TokenID.TK_GOTO) OrElse (tk.ID = TokenID.TK_GOSUB) Then
                     If IsNumeric(stmt) Then
                         stmt = stmt & "00"
@@ -606,7 +618,6 @@ Public Module QLGenerator
 
         Dim item As New PrintItem(tk)
         item.FromToken(tk)
-        Dim comando As String = "PRINT "
 
         ' -----------------------------------------
         ' Directivas fuera del PRINT
@@ -619,17 +630,14 @@ Public Module QLGenerator
         End If
 
         ' -----------------------------------------
-        ' PRINT normal
+        ' PRINT normal — emitir ZX_PRINT
         ' -----------------------------------------
-        Dim sb As New StringBuilder
-        sb.Append(comando)
-
         If item.prID = TokenID.TK_TAB Then
             If (item.prExpr1 Is Nothing) Then
                 ErrorGenerador(0, $"Comando TAB mal formado, no tiene valor")
             End If
             Dim expr = RPN.RPNToInfix(item.prExpr1)
-            sb.Append("TO " & expr)
+            EmitirLinea($"ZX_TAB {expr}", False)
 
         Else
             If item.prExpr1 IsNot Nothing Then
@@ -643,7 +651,7 @@ Public Module QLGenerator
                 Next
 
                 Dim expr = RPN.RPNToInfix(item.prExpr1)
-                sb.Append(expr)
+                EmitirLinea($"ZX_PRINT {expr}", False)
             End If
 
         End If
@@ -653,14 +661,12 @@ Public Module QLGenerator
         ' -----------------------------------------
         Select Case item.prSeparator
             Case PrintSeparator.P
-                sb.Append(";")
+                EmitirLinea("ZX_PuntoyComa", False)
             Case PrintSeparator.C
-                sb.Append(Constantes.C_COMA)
+                EmitirLinea("ZX_Coma", False)
             Case PrintSeparator.N
-                ' nada
+                EmitirLinea("ZX_NewLine", False)
         End Select
-
-        EmitirLinea(sb.ToString(), False)
 
     End Sub
 
@@ -678,7 +684,7 @@ Public Module QLGenerator
                 Dim x = RPN.RPNToInfix(item.prExpr1)
                 Dim y = RPN.RPNToInfix(item.prExpr2)
 
-                EmitirLinea($"AT {x},{y}", False)
+                EmitirLinea($"ZX_AT {x},{y}", False)
 
             Case Else
                 Dim tk As New Token(item.prID)
@@ -689,13 +695,19 @@ Public Module QLGenerator
                 End If
                 Dim value = RPN.RPNToInfix(item.prExpr1)
 
-                EmitirLinea($"{cmd} {value}", False)
+                EmitirLinea($"ZX_{cmd} {value}", False)
         End Select
 
-        ' Si hay coma tras el comando, forzar un nuevo PRINT con ella
-        If item.prSeparator = PrintSeparator.C Then
-            EmitirLinea("PRINT " & Constantes.C_COMA, False)
-        End If
+        ' Separador tras la directiva
+        Select Case item.prSeparator
+            Case PrintSeparator.P
+                EmitirLinea("ZX_PuntoyComa", False)
+            Case PrintSeparator.C
+                EmitirLinea("ZX_Coma", False)
+            Case PrintSeparator.N
+                EmitirLinea("ZX_NewLine", False)
+        End Select
+
         Return (True)
     End Function
 
@@ -780,6 +792,9 @@ Public Module QLGenerator
         'Añadimos la rutina de inicialización siempre
         Dim fInit As New Token(TokenID.TCO_INIT)
         GrabarFuncion(startLine, QLFnLibrary.GenerateFnProcedure(startLine, fInit, opts.Funciones))
+
+        'Añadimos el sistema de emulación de pantalla ZX (Fase 1)
+        GrabarFuncion(startLine, QLFnLibrary.Generate_ZX_System(startLine))
 
         If FuncionesFNUsadas.Count <> 0 Then
             For Each tkid In FuncionesFNUsadas

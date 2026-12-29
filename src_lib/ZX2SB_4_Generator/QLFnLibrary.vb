@@ -336,6 +336,170 @@ Public Module QLFnLibrary
         Lineas.Add($"{nroLinea} {texto}")
     End Sub
 
+    ' ============================================================
+    ' Sistema de emulación de pantalla ZX (Fase 1)
+    ' Genera los procedimientos ZX_ que interceptan
+    ' todos los comandos de pantalla del ZX BASIC
+    ' ============================================================
+    Public Function Generate_ZX_System(startLine As Integer) As List(Of String)
+        Dim lines As New List(Of String)
+        Dim ln As Integer = startLine
+
+        ' Separador
+        lines.Add($"{ln} ::")
+        ln += 10
+        lines.Add($"{ln} REM =========================================")
+        ln += 10
+        lines.Add($"{ln} REM ===== ZX SCREEN EMULATION (Fase 1) ======")
+        ln += 10
+        lines.Add($"{ln} REM =========================================")
+        ln += 10
+        lines.Add($"{ln} ::")
+        ln += 10
+
+        ' ZX_PRINT: Imprime una cadena sin newline (el separador lo maneja)
+        lines.Add($"{ln} DEFine PROC ZX_PRINT(a$)")
+        ln += 10
+        lines.Add($"{ln}   PRINT a$;")
+        ln += 10
+        lines.Add($"{ln} END DEFine ZX_PRINT")
+        ln += 10
+        lines.Add($"{ln} ::")
+        ln += 10
+
+        ' ZX_PuntoyComa: Separador ; (en Fase 1 no hace nada)
+        lines.Add($"{ln} DEFine PROC ZX_PuntoyComa")
+        ln += 10
+        lines.Add($"{ln}   REM Separador ; - Fase 1: ZX_PRINT ya suprime newline")
+        ln += 10
+        lines.Add($"{ln} END DEFine ZX_PuntoyComa")
+        ln += 10
+        lines.Add($"{ln} ::")
+        ln += 10
+
+        ' ZX_Coma: Separador , (zona de impresión)
+        lines.Add($"{ln} DEFine PROC ZX_Coma")
+        ln += 10
+        lines.Add($"{ln}   PRINT "","";")
+        ln += 10
+        lines.Add($"{ln} END DEFine ZX_Coma")
+        ln += 10
+        lines.Add($"{ln} ::")
+        ln += 10
+
+        ' ZX_NewLine: Fin de PRINT sin separador
+        lines.Add($"{ln} DEFine PROC ZX_NewLine")
+        ln += 10
+        lines.Add($"{ln}   PRINT")
+        ln += 10
+        lines.Add($"{ln} END DEFine ZX_NewLine")
+        ln += 10
+        lines.Add($"{ln} ::")
+        ln += 10
+
+        ' ZX_TAB: Tabulación a columna
+        lines.Add($"{ln} DEFine PROC ZX_TAB(col)")
+        ln += 10
+        lines.Add($"{ln}   PRINT TAB(col);")
+        ln += 10
+        lines.Add($"{ln} END DEFine ZX_TAB")
+        ln += 10
+        lines.Add($"{ln} ::")
+        ln += 10
+
+        ' ZX_AT: Posicionar cursor
+        lines.Add($"{ln} DEFine PROC ZX_AT(x,y)")
+        ln += 10
+        lines.Add($"{ln}   AT x,y")
+        ln += 10
+        lines.Add($"{ln} END DEFine ZX_AT")
+        ln += 10
+        lines.Add($"{ln} ::")
+        ln += 10
+
+        ' ZX_CLS: Limpiar pantalla
+        lines.Add($"{ln} DEFine PROC ZX_CLS")
+        ln += 10
+        lines.Add($"{ln}   CLS")
+        ln += 10
+        lines.Add($"{ln} END DEFine ZX_CLS")
+        ln += 10
+        lines.Add($"{ln} ::")
+        ln += 10
+
+        ' ZX_INK: Color de tinta
+        lines.Add($"{ln} DEFine PROC ZX_INK(n)")
+        ln += 10
+        lines.Add($"{ln}   INK n")
+        ln += 10
+        lines.Add($"{ln} END DEFine ZX_INK")
+        ln += 10
+        lines.Add($"{ln} ::")
+        ln += 10
+
+        ' ZX_PAPER: Color de papel
+        lines.Add($"{ln} DEFine PROC ZX_PAPER(n)")
+        ln += 10
+        lines.Add($"{ln}   PAPER n")
+        ln += 10
+        lines.Add($"{ln} END DEFine ZX_PAPER")
+        ln += 10
+        lines.Add($"{ln} ::")
+        ln += 10
+
+        ' ZX_BORDER: Color de borde
+        lines.Add($"{ln} DEFine PROC ZX_BORDER(n)")
+        ln += 10
+        lines.Add($"{ln}   BORDER n")
+        ln += 10
+        lines.Add($"{ln} END DEFine ZX_BORDER")
+        ln += 10
+        lines.Add($"{ln} ::")
+        ln += 10
+
+        ' ZX_BRIGHT: Brillo (no existe en QL, stub Fase 1)
+        lines.Add($"{ln} DEFine PROC ZX_BRIGHT(n)")
+        ln += 10
+        lines.Add($"{ln}   REM BRIGHT no soportado en QL - Fase 1")
+        ln += 10
+        lines.Add($"{ln} END DEFine ZX_BRIGHT")
+        ln += 10
+        lines.Add($"{ln} ::")
+        ln += 10
+
+        ' ZX_FLASH: Parpadeo (no existe en QL, stub Fase 1)
+        lines.Add($"{ln} DEFine PROC ZX_FLASH(n)")
+        ln += 10
+        lines.Add($"{ln}   REM FLASH no soportado en QL - Fase 1")
+        ln += 10
+        lines.Add($"{ln} END DEFine ZX_FLASH")
+        ln += 10
+        lines.Add($"{ln} ::")
+        ln += 10
+
+        ' ZX_INVERSE: Video inverso (no existe en QL, stub Fase 1)
+        lines.Add($"{ln} DEFine PROC ZX_INVERSE(n)")
+        ln += 10
+        lines.Add($"{ln}   REM INVERSE no soportado en QL - Fase 1")
+        ln += 10
+        lines.Add($"{ln} END DEFine ZX_INVERSE")
+        ln += 10
+        lines.Add($"{ln} ::")
+        ln += 10
+
+        ' ZX_OVER: Modo OVER (no existe en QL, stub Fase 1)
+        lines.Add($"{ln} DEFine PROC ZX_OVER(n)")
+        ln += 10
+        lines.Add($"{ln}   REM OVER no soportado en QL - Fase 1")
+        ln += 10
+        lines.Add($"{ln} END DEFine ZX_OVER")
+        ln += 10
+        lines.Add($"{ln} ::")
+        ln += 10
+
+        Return lines
+    End Function
+
 End Module
 
 
