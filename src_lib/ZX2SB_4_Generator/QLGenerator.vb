@@ -221,6 +221,27 @@ Public Module QLGenerator
         End Select
     End Sub
 
+    ' =========================================================
+    ' Convierte un valor RPN serializado (ej: C(6), V(A)) a infix
+    ' Si no parece RPN, devuelve el valor original
+    ' =========================================================
+    Private Function ValorAInfixSiRPN(valor As String) As String
+        If String.IsNullOrWhiteSpace(valor) Then Return ""
+
+        ' Detectar formato RPN: empieza con letra followed by '('
+        ' Ej: C(6), V(A), F(SIN,1), B(+,...)
+        If valor.Length >= 3 AndAlso Char.IsLetter(valor(0)) AndAlso valor(1) = "("c AndAlso valor(valor.Length - 1) = ")"c Then
+            Try
+                Dim rpn = RPN.ParseRPN(valor)
+                Return RPN.RPNToInfix(rpn)
+            Catch
+                Return valor
+            End Try
+        End If
+
+        Return valor
+    End Function
+
     Private Function SentenciaSimpleQL(tk As Token) As String
         Dim cmd As String = tk.Mnemonic
         Dim stmt As String = tk.Value
@@ -232,12 +253,16 @@ Public Module QLGenerator
                     Case TokenID.TK_CLS
                         Return "ZX_CLS"
                     Case TokenID.TK_BORDER
-                        If stmt = "" Then
+                        Dim valorConv = ValorAInfixSiRPN(stmt)
+                        If valorConv = "" Then
                             Return "ZX_BORDER"
                         Else
-                            Return $"ZX_BORDER {stmt}"
+                            Return $"ZX_BORDER {valorConv}"
                         End If
                 End Select
+
+                ' Convertir valores RPN serializados a infix (BORDER, PAUSE, INK, etc.)
+                stmt = ValorAInfixSiRPN(stmt)
 
                 If (tk.ID = TokenID.TK_GOTO) OrElse (tk.ID = TokenID.TK_GOSUB) Then
                     If IsNumeric(stmt) Then
