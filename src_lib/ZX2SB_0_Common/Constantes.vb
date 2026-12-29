@@ -33,8 +33,8 @@ Public Module Constantes
     Public Const GEN_TOKENS As String = ".csv"                        ' Para exportación
     Public Const CADENAVACIA As String = ""                           ' Cadena vacía
 
-    Public Const VER_PROG As String = "0.0" & ChrW(&H3B1)            ' Versión del programa Alfa
-    'Public Const VER_PROG As String ="0.0" & ChrW(&H3B2)            ' Versión del programa Beta
+    Public Const VER_PROG As String = "0.0a"                          ' Versión del programa Alfa (ASCII)
+    'Public Const VER_PROG As String = "0.0b"                         ' Versión del programa Beta
     Public Const Marca_AST As String = ChrW(&H2192)                  ' Marca para imprimir el AST  
     Public Const Marca_Warning As String = ChrW(&H21D2)              ' Marca para imprimir los Warnings 
     Public Const Marca_SRC = "-- SRC: "                              ' MArca de la línea original del fuente
