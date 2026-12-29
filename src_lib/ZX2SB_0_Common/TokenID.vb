@@ -47,16 +47,18 @@ End Enum
 Public Enum TokenAridad As Integer
     TA_NOA = 0 * 100    'Sin aridad
 
-    TA_NR0 = 1 * 100    '0 Función numérica
-    TA_NR1 = 2 * 100    '1 Función numérica
-    TA_NR2 = 3 * 100    '2 Función numérica
+    TA_NR0 = 1 * 100    'Función numérica sin argumentos
+    TA_NR1 = 2 * 100    'Función numérica con 1 argumento
+    TA_NR2 = 3 * 100    'Función numérica con 2 argumentos
 
-    TA_ST1 = 4 * 100    '1 Función de Cadena
 
-    TA_PR0 = 5 * 100    '0 Procedimiento
-    TA_PR1 = 6 * 100    '1 Procedimiento
-    TA_PR2 = 7 * 100    '2 Procedimiento
-    TA_PR3 = 8 * 100    '3 Procedimiento
+    TA_ST0 = 4 * 100    '0 Función de Cadena sin argumentos
+    TA_ST1 = 5 * 100    '1 Función de Cadena con 1 argumento
+
+    TA_PR0 = 6 * 100    '0 Procedimiento sin argumentos
+    TA_PR1 = 7 * 100    '1 Procedimiento con 1 argumento
+    TA_PR2 = 8 * 100    '2 Procedimiento con 2 argumentos
+    TA_PR3 = 9 * 100    '3 Procedimiento con 3 argumentos
 End Enum
 
 
@@ -178,6 +180,7 @@ Public Enum TokenID As Integer
     '0 argumentos
     TK_PI = TokenFamily.TF_GENERAL + TokenTipo.TT_FUNCION + TokenAridad.TA_NR0 + 0
     TK_RND = TokenFamily.TF_GENERAL + TokenTipo.TT_FUNCION + TokenAridad.TA_NR0 + 1
+    TK_INKEY_S = TokenFamily.TF_GENERAL + TokenTipo.TT_FUNCION + TokenAridad.TA_ST0 + 33
 
     '2 argumentos
     TK_ATTR = TokenFamily.TF_GENERAL + TokenTipo.TT_FUNCION + TokenAridad.TA_NR2 + 20
@@ -185,7 +188,6 @@ Public Enum TokenID As Integer
 
     '1 argumento
     TK_CHR_S = TokenFamily.TF_GENERAL + TokenTipo.TT_FUNCION + TokenAridad.TA_ST1 + 31
-    TK_INKEY_S = TokenFamily.TF_GENERAL + TokenTipo.TT_FUNCION + TokenAridad.TA_ST0 + 33
     TK_STR_S = TokenFamily.TF_GENERAFN + TokenTipo.TT_FUNCION + TokenAridad.TA_ST1 + 51
     TK_VAL_S = TokenFamily.TF_GENERAFN + TokenTipo.TT_FUNCION + TokenAridad.TA_ST1 + 52
 

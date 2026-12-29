@@ -1,0 +1,1849 @@
+IRP 1.0 (Generado 29/12/2026 11:30:57)
+-- SRC:  1 REM ***********************
+99002 1                                                      ; --  TCO_LINE
+21036 ***********************                                ; --  TK_REM
+99001                                                        ; --  TCO_EOL
+-- SRC:  2 REM *      SOLITARIO      *
+99002 2                                                      ; --  TCO_LINE
+21036 *      SOLITARIO      *                                ; --  TK_REM
+99001                                                        ; --  TCO_EOL
+-- SRC:  3 REM ***********************
+99002 3                                                      ; --  TCO_LINE
+21036 ***********************                                ; --  TK_REM
+99001                                                        ; --  TCO_EOL
+-- SRC:  4 REM *POR J. GARCIA LUENGO *
+99002 4                                                      ; --  TCO_LINE
+21036 *POR J. GARCIA LUENGO *                                ; --  TK_REM
+99001                                                        ; --  TCO_EOL
+-- SRC:  5 REM ***********************
+99002 5                                                      ; --  TCO_LINE
+21036 ***********************                                ; --  TK_REM
+99001                                                        ; --  TCO_EOL
+-- SRC:  6 REM *(c)Ed. Siglo Cultural*
+99002 6                                                      ; --  TCO_LINE
+21036 *(c)Ed. Siglo Cultural*                                ; --  TK_REM
+99001                                                        ; --  TCO_EOL
+-- SRC:  7 REM *(c)1987              *
+99002 7                                                      ; --  TCO_LINE
+21036 *(c)1987              *                                ; --  TK_REM
+99001                                                        ; --  TCO_EOL
+-- SRC:  8 REM ***********************
+99002 8                                                      ; --  TCO_LINE
+21036 ***********************                                ; --  TK_REM
+99001                                                        ; --  TCO_EOL
+-- SRC:  9 REM
+99002 9                                                      ; --  TCO_LINE
+21036                                                        ; --  TK_REM
+99001                                                        ; --  TCO_EOL
+-- SRC:  10 CLEAR : DIM A$(11,5,2): DIM B$(40,2): DIM C$(40,2): DIM E$(11,2): DIM O$(11,2): DIM R$(11,2): DIM S$(11,2): DIM M$(30,2): LET R=1: LET O=1: LET E=1: LET S=1: LET M=1: LET C=0
+99002 10                                                     ; --  TCO_LINE
+11020                                                        ; --  TK_CLEAR
+21023 V(a$,3) C(11) C(5) C(2) I(3)                           ; --  TK_DIM
+21023 V(b$,2) C(40) C(2) I(2)                                ; --  TK_DIM
+21023 V(c$,2) C(40) C(2) I(2)                                ; --  TK_DIM
+21023 V(e$,2) C(11) C(2) I(2)                                ; --  TK_DIM
+21023 V(o$,2) C(11) C(2) I(2)                                ; --  TK_DIM
+21023 V(r$,2) C(11) C(2) I(2)                                ; --  TK_DIM
+21023 V(s$,2) C(11) C(2) I(2)                                ; --  TK_DIM
+21023 V(m$,2) C(30) C(2) I(2)                                ; --  TK_DIM
+21032 V(r) A(=) C(1)                                         ; --  TK_LET
+21032 V(o) A(=) C(1)                                         ; --  TK_LET
+21032 V(e) A(=) C(1)                                         ; --  TK_LET
+21032 V(s) A(=) C(1)                                         ; --  TK_LET
+21032 V(m) A(=) C(1)                                         ; --  TK_LET
+21032 V(c) A(=) C(0)                                         ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  12 RESTORE 5900: FOR A=5E4 TO 50011: READ B: POKE A,B: NEXT A: RESTORE 5910: FOR A=50100 TO 50111: READ B: POKE A,B: NEXT A
+99002 12                                                     ; --  TCO_LINE
+11051 5900                                                   ; --  TK_RESTORE
+21026 V(a) A(=) C(5) V(e4) T(TO) C(50011)                    ; --  TK_FOR
+11050 b                                                      ; --  TK_READ
+43006 V(a) , V(b)                                            ; --  TK_POKE
+21033 a                                                      ; --  TK_NEXT
+11051 5910                                                   ; --  TK_RESTORE
+21026 V(a) A(=) C(50100) T(TO) C(50111)                      ; --  TK_FOR
+11050 b                                                      ; --  TK_READ
+43006 V(a) , V(b)                                            ; --  TK_POKE
+21033 a                                                      ; --  TK_NEXT
+99001                                                        ; --  TCO_EOL
+-- SRC:  15 POKE 23658,8
+99002 15                                                     ; --  TCO_LINE
+43006 C(23658) , C(8)                                        ; --  TK_POKE
+99001                                                        ; --  TCO_EOL
+-- SRC:  20 FOR A=1 TO 10: LET C=C+1: RESTORE 90: IF C=8 THEN LET C=10
+99002 20                                                     ; --  TCO_LINE
+21026 V(a) A(=) C(1) T(TO) C(10)                             ; --  TK_FOR
+21032 V(c) A(=) V(c) C(1) B(+)                               ; --  TK_LET
+11051 90                                                     ; --  TK_RESTORE
+21030 V(c) C(8) B(=)                                         ; --  TK_IF
+21032 V(c) A(=) C(10)                                        ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  30 FOR B=1 TO 4
+99002 30                                                     ; --  TCO_LINE
+21026 V(b) A(=) C(1) T(TO) C(4)                              ; --  TK_FOR
+99001                                                        ; --  TCO_EOL
+-- SRC:  40 LET B$(A*4-4+B,1)=(STR$ C AND C<8 AND C>1)+("A" AND C=1)+("J" AND C=10)+("Q" AND C=11)+("K" AND C=12)
+99002 40                                                     ; --  TCO_LINE
+21032 V(b$) V(a) C(4) B(*) C(4) B(-) V(b) B(+) C(1) I(2) A(=) V(c) V(c) C(8) B(<) B(AND) V(c) C(1) B(>) B(AND) F(TK_STR_S,1) C("A") V(c) C(1) B(=) B(AND) B(+) C("J") V(c) C(10) B(=) B(AND) B(+) C("Q") V(c) C(11) B(=) B(AND) B(+) C("K") V(c) C(12) B(=) B(AND) B(+)
+                                                             ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  50 READ P$
+99002 50                                                     ; --  TCO_LINE
+11050 p$                                                     ; --  TK_READ
+99001                                                        ; --  TCO_EOL
+-- SRC:  60 LET B$(A*4-4+B,2)=P$
+99002 60                                                     ; --  TCO_LINE
+21032 V(b$) V(a) C(4) B(*) C(4) B(-) V(b) B(+) C(2) I(2) A(=) V(p$)
+                                                             ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  70 NEXT B
+99002 70                                                     ; --  TCO_LINE
+21033 b                                                      ; --  TK_NEXT
+99001                                                        ; --  TCO_EOL
+-- SRC:  80 NEXT A
+99002 80                                                     ; --  TCO_LINE
+21033 a                                                      ; --  TK_NEXT
+99001                                                        ; --  TCO_EOL
+-- SRC:  90 DATA "O","C","E","B"
+99002 90                                                     ; --  TCO_LINE
+21052 C("O") , C("C") , C("E") , C("B")                      ; --  TK_DATA
+99001                                                        ; --  TCO_EOL
+-- SRC:  100 REM BARAJEO
+99002 100                                                    ; --  TCO_LINE
+21036 BARAJEO                                                ; --  TK_REM
+99001                                                        ; --  TCO_EOL
+-- SRC:  110 CLS : PRINT FLASH 1;AT 11,11;"BARAJANDO"
+99002 110                                                    ; --  TCO_LINE
+11021                                                        ; --  TK_CLS
+21035 16603,P,C(1)                                           ; --  TK_PRINT TK_FLASH
+21035 16001,P,C(11) D(,) C(11)                               ; --  TK_PRINT TK_AT
+21035 17001,N,C("BARAJANDO")                                 ; --  TK_PRINT TES_NUMBER
+99001                                                        ; --  TCO_EOL
+-- SRC:  120 FOR A=1 TO 100
+99002 120                                                    ; --  TCO_LINE
+21026 V(a) A(=) C(1) T(TO) C(100)                            ; --  TK_FOR
+99001                                                        ; --  TCO_EOL
+-- SRC:  130 LET ORDEN1=INT (RND*40)+1
+99002 130                                                    ; --  TCO_LINE
+21032 V(orden1) A(=) F(TK_RND) C(40) B(*) F(TK_INT,1) C(1) B(+)
+                                                             ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  140 LET ORDEN2=INT (RND*40)+1
+99002 140                                                    ; --  TCO_LINE
+21032 V(orden2) A(=) F(TK_RND) C(40) B(*) F(TK_INT,1) C(1) B(+)
+                                                             ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  150 IF ORDEN2=ORDEN1 THEN GO TO 140
+99002 150                                                    ; --  TCO_LINE
+21030 V(orden2) V(orden1) B(=)                               ; --  TK_IF
+11029 140                                                    ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  160 LET P$=B$(ORDEN1)
+99002 160                                                    ; --  TCO_LINE
+21032 V(p$) A(=) V(b$,1) V(orden1) I(1)                      ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  170 LET B$(ORDEN1)=B$(ORDEN2)
+99002 170                                                    ; --  TCO_LINE
+21032 V(b$) V(orden1) I(1) A(=) V(b$,1) V(orden2) I(1)       ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  180 LET B$(ORDEN2)=P$
+99002 180                                                    ; --  TCO_LINE
+21032 V(b$) V(orden2) I(1) A(=) V(p$)                        ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  190 NEXT A
+99002 190                                                    ; --  TCO_LINE
+21033 a                                                      ; --  TK_NEXT
+99001                                                        ; --  TCO_EOL
+-- SRC:  200 REM CORTAR
+99002 200                                                    ; --  TCO_LINE
+21036 CORTAR                                                 ; --  TK_REM
+99001                                                        ; --  TCO_EOL
+-- SRC:  210 PRINT FLASH 1;AT 11,11;"  CORTA  "
+99002 210                                                    ; --  TCO_LINE
+21035 16603,P,C(1)                                           ; --  TK_PRINT TK_FLASH
+21035 16001,P,C(11) D(,) C(11)                               ; --  TK_PRINT TK_AT
+21035 17001,N,C("  CORTA  ")                                 ; --  TK_PRINT TES_NUMBER
+99001                                                        ; --  TCO_EOL
+-- SRC:  220 FOR A=1 TO 40
+99002 220                                                    ; --  TCO_LINE
+21026 V(a) A(=) C(1) T(TO) C(40)                             ; --  TK_FOR
+99001                                                        ; --  TCO_EOL
+-- SRC:  230 BEEP .01,30: PRINT AT 13,13;" ";A;" "
+99002 230                                                    ; --  TCO_LINE
+33004 C(0.01) C(30) S(2)                                     ; --  TK_BEEP
+21035 16001,P,C(13) D(,) C(13)                               ; --  TK_PRINT TK_AT
+21035 17001,P,C(" ")                                         ; --  TK_PRINT TES_NUMBER
+21035 17000,P,V(a)                                           ; --  TK_PRINT TES_IDENT
+21035 17001,N,C(" ")                                         ; --  TK_PRINT TES_NUMBER
+99001                                                        ; --  TCO_EOL
+-- SRC:  240 IF INKEY$<>"" THEN GO TO 260
+99002 240                                                    ; --  TCO_LINE
+21030 B(<>) F(TK_INKEY_S,1) C("")                            ; --  TK_IF
+11029 260                                                    ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  250 NEXT A: GO TO 200
+99002 250                                                    ; --  TCO_LINE
+21033 a                                                      ; --  TK_NEXT
+11029 200                                                    ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  260 FOR B=1 TO 40
+99002 260                                                    ; --  TCO_LINE
+21026 V(b) A(=) C(1) T(TO) C(40)                             ; --  TK_FOR
+99001                                                        ; --  TCO_EOL
+-- SRC:  270 LET C$(B)=B$(A)
+99002 270                                                    ; --  TCO_LINE
+21032 V(c$) V(b) I(1) A(=) V(b$,1) V(a) I(1)                 ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  280 LET A=A+1: IF A=41 THEN LET A=1
+99002 280                                                    ; --  TCO_LINE
+21032 V(a) A(=) V(a) C(1) B(+)                               ; --  TK_LET
+21030 V(a) C(41) B(=)                                        ; --  TK_IF
+21032 V(a) A(=) C(1)                                         ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  290 NEXT B
+99002 290                                                    ; --  TCO_LINE
+21033 b                                                      ; --  TK_NEXT
+99001                                                        ; --  TCO_EOL
+-- SRC:  300 FOR A=1 TO 40
+99002 300                                                    ; --  TCO_LINE
+21026 V(a) A(=) C(1) T(TO) C(40)                             ; --  TK_FOR
+99001                                                        ; --  TCO_EOL
+-- SRC:  310 LET B$(A)=C$(A)
+99002 310                                                    ; --  TCO_LINE
+21032 V(b$) V(a) I(1) A(=) V(c$,1) V(a) I(1)                 ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  320 NEXT A
+99002 320                                                    ; --  TCO_LINE
+21033 a                                                      ; --  TK_NEXT
+99001                                                        ; --  TCO_EOL
+-- SRC:  330 REM CREA LA MESA
+99002 330                                                    ; --  TCO_LINE
+21036 CREA LA MESA                                           ; --  TK_REM
+99001                                                        ; --  TCO_EOL
+-- SRC:  335 CLS
+99002 335                                                    ; --  TCO_LINE
+11021                                                        ; --  TK_CLS
+99001                                                        ; --  TCO_EOL
+-- SRC:  340 LET C=40
+99002 340                                                    ; --  TCO_LINE
+21032 V(c) A(=) C(40)                                        ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  350 LET D=6
+99002 350                                                    ; --  TCO_LINE
+21032 V(d) A(=) C(6)                                         ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  360 FOR B=1 TO 5
+99002 360                                                    ; --  TCO_LINE
+21026 V(b) A(=) C(1) T(TO) C(5)                              ; --  TK_FOR
+99001                                                        ; --  TCO_EOL
+-- SRC:  370 LET A=1
+99002 370                                                    ; --  TCO_LINE
+21032 V(a) A(=) C(1)                                         ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  380 LET D=D-1
+99002 380                                                    ; --  TCO_LINE
+21032 V(d) A(=) V(d) C(1) B(-)                               ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  390 LET A$(B,A)=B$(C)
+99002 390                                                    ; --  TCO_LINE
+21032 V(a$) V(b) V(a) I(2) A(=) V(b$,1) V(c) I(1)            ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  400 LET C=C-1
+99002 400                                                    ; --  TCO_LINE
+21032 V(c) A(=) V(c) C(1) B(-)                               ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  410 LET A=A+1
+99002 410                                                    ; --  TCO_LINE
+21032 V(a) A(=) V(a) C(1) B(+)                               ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  420 IF A<=D THEN GO TO 390
+99002 420                                                    ; --  TCO_LINE
+21030 V(a) V(d) B(<=)                                        ; --  TK_IF
+11029 390                                                    ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  430 NEXT B
+99002 430                                                    ; --  TCO_LINE
+21033 b                                                      ; --  TK_NEXT
+99001                                                        ; --  TCO_EOL
+-- SRC:  440 LET D=7
+99002 440                                                    ; --  TCO_LINE
+21032 V(d) A(=) C(7)                                         ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  450 FOR B=0 TO 4
+99002 450                                                    ; --  TCO_LINE
+21026 V(b) A(=) C(0) T(TO) C(4)                              ; --  TK_FOR
+99001                                                        ; --  TCO_EOL
+-- SRC:  460 LET A=1
+99002 460                                                    ; --  TCO_LINE
+21032 V(a) A(=) C(1)                                         ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  470 LET D=D-1
+99002 470                                                    ; --  TCO_LINE
+21032 V(d) A(=) V(d) C(1) B(-)                               ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  480 PRINT AT A*2,B*3+2;A$(A,B+1)
+99002 480                                                    ; --  TCO_LINE
+21035 16001,P,V(a) C(2) B(*) D(,) V(b) C(3) B(*) C(2) B(+)   ; --  TK_PRINT TK_AT
+21035 21035,N,V(a$,2) V(a) V(b) C(1) B(+) I(2)               ; --  TK_PRINT TK_PRINT
+99001                                                        ; --  TCO_EOL
+-- SRC:  490 LET A=A+1
+99002 490                                                    ; --  TCO_LINE
+21032 V(a) A(=) V(a) C(1) B(+)                               ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  500 IF A<>D THEN GO TO 480
+99002 500                                                    ; --  TCO_LINE
+21030 V(a) V(d) B(<>)                                        ; --  TK_IF
+11029 480                                                    ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  510 NEXT B
+99002 510                                                    ; --  TCO_LINE
+21033 b                                                      ; --  TK_NEXT
+99001                                                        ; --  TCO_EOL
+-- SRC:  520 PRINT AT 1,19;"OROS";AT 3,19;R$(R)
+99002 520                                                    ; --  TCO_LINE
+21035 16001,P,C(1) D(,) C(19)                                ; --  TK_PRINT TK_AT
+21035 17001,P,C("OROS")                                      ; --  TK_PRINT TES_NUMBER
+21035 16001,P,C(3) D(,) C(19)                                ; --  TK_PRINT TK_AT
+21035 21035,N,V(r$,1) V(r) I(1)                              ; --  TK_PRINT TK_PRINT
+99001                                                        ; --  TCO_EOL
+-- SRC:  530 PRINT AT 1,25;"COPAS";AT 3,25;O$(O)
+99002 530                                                    ; --  TCO_LINE
+21035 16001,P,C(1) D(,) C(25)                                ; --  TK_PRINT TK_AT
+21035 17001,P,C("COPAS")                                     ; --  TK_PRINT TES_NUMBER
+21035 16001,P,C(3) D(,) C(25)                                ; --  TK_PRINT TK_AT
+21035 21035,N,V(o$,1) V(o) I(1)                              ; --  TK_PRINT TK_PRINT
+99001                                                        ; --  TCO_EOL
+-- SRC:  540 PRINT AT 6,19;"ESPADAS";AT 8,19;E$(E)
+99002 540                                                    ; --  TCO_LINE
+21035 16001,P,C(6) D(,) C(19)                                ; --  TK_PRINT TK_AT
+21035 17001,P,C("ESPADAS")                                   ; --  TK_PRINT TES_NUMBER
+21035 16001,P,C(8) D(,) C(19)                                ; --  TK_PRINT TK_AT
+21035 21035,N,V(e$,1) V(e) I(1)                              ; --  TK_PRINT TK_PRINT
+99001                                                        ; --  TCO_EOL
+-- SRC:  550 PRINT AT 9,24;"BASTOS";AT 11,24;S$(S)
+99002 550                                                    ; --  TCO_LINE
+21035 16001,P,C(9) D(,) C(24)                                ; --  TK_PRINT TK_AT
+21035 17001,P,C("BASTOS")                                    ; --  TK_PRINT TES_NUMBER
+21035 16001,P,C(11) D(,) C(24)                               ; --  TK_PRINT TK_AT
+21035 21035,N,V(s$,1) V(s) I(1)                              ; --  TK_PRINT TK_PRINT
+99001                                                        ; --  TCO_EOL
+-- SRC:  560 PRINT AT 13,19;"MAZO";: GO SUB 3960
+99002 560                                                    ; --  TCO_LINE
+21035 16001,P,C(13) D(,) C(19)                               ; --  TK_PRINT TK_AT
+21035 17001,P,C("MAZO")                                      ; --  TK_PRINT TES_NUMBER
+11028 3960                                                   ; --  TK_GOSUB
+99001                                                        ; --  TCO_EOL
+-- SRC:  570 PRINT AT 16,24;"MONTON";AT 18,24;M$(M)
+99002 570                                                    ; --  TCO_LINE
+21035 16001,P,C(16) D(,) C(24)                               ; --  TK_PRINT TK_AT
+21035 17001,P,C("MONTON")                                    ; --  TK_PRINT TES_NUMBER
+21035 16001,P,C(18) D(,) C(24)                               ; --  TK_PRINT TK_AT
+21035 21035,N,V(m$,1) V(m) I(1)                              ; --  TK_PRINT TK_PRINT
+99001                                                        ; --  TCO_EOL
+-- SRC:  580 PRINT AT 20,20; BRIGHT 1;"H=AYUDA"; BRIGHT 0
+99002 580                                                    ; --  TCO_LINE
+21035 16001,P,C(20) D(,) C(20)                               ; --  TK_PRINT TK_AT
+21035 16602,P,C(1)                                           ; --  TK_PRINT TK_BRIGHT
+21035 17001,P,C("H=AYUDA")                                   ; --  TK_PRINT TES_NUMBER
+21035 16602,N,C(0)                                           ; --  TK_PRINT TK_BRIGHT
+99001                                                        ; --  TCO_EOL
+-- SRC:  590 LET CX=0
+99002 590                                                    ; --  TCO_LINE
+21032 V(cx) A(=) C(0)                                        ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  600 GO SUB 800
+99002 600                                                    ; --  TCO_LINE
+11028 800                                                    ; --  TK_GOSUB
+99001                                                        ; --  TCO_EOL
+-- SRC:  610 GO SUB 900
+99002 610                                                    ; --  TCO_LINE
+11028 900                                                    ; --  TK_GOSUB
+99001                                                        ; --  TCO_EOL
+-- SRC:  615 IF C=0 AND M=1 THEN IF R=11 AND O=11 AND E=11 AND S=11 THEN GO TO 1600
+99002 615                                                    ; --  TCO_LINE
+21030 V(c) C(0) B(=) V(m) C(1) B(=) B(AND)                   ; --  TK_IF
+21030 V(r) C(11) B(=) V(o) C(11) B(=) B(AND) V(e) C(11) B(=) B(AND) V(s) C(11) B(=) B(AND)
+                                                             ; --  TK_IF
+11029 1600                                                   ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  620 IF INKEY$="0" THEN GO SUB 1000
+99002 620                                                    ; --  TCO_LINE
+21030 B(=) F(TK_INKEY_S,1) C("0")                            ; --  TK_IF
+11028 1000                                                   ; --  TK_GOSUB
+99001                                                        ; --  TCO_EOL
+-- SRC:  630 IF INKEY$="O" OR INKEY$="C" OR INKEY$="E" OR INKEY$="B" THEN GO SUB 2000
+99002 630                                                    ; --  TCO_LINE
+21030 B(=) F(TK_INKEY_S,1) C("O") B(=) F(TK_INKEY_S,1) B(OR) C("C") B(=) F(TK_INKEY_S,1) B(OR) C("E") B(=) F(TK_INKEY_S,1) B(OR) C("B")
+                                                             ; --  TK_IF
+11028 2000                                                   ; --  TK_GOSUB
+99001                                                        ; --  TCO_EOL
+-- SRC:  640 IF INKEY$="P" THEN GO TO 3000
+99002 640                                                    ; --  TCO_LINE
+21030 B(=) F(TK_INKEY_S,1) C("P")                            ; --  TK_IF
+11029 3000                                                   ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  650 IF INKEY$="R" THEN IF C<>0 THEN PRINT AT 13,19; FLASH 1;"MAZO"; FLASH 0: GO SUB 4000
+99002 650                                                    ; --  TCO_LINE
+21030 B(=) F(TK_INKEY_S,1) C("R")                            ; --  TK_IF
+21030 V(c) C(0) B(<>)                                        ; --  TK_IF
+21035 16001,P,C(13) D(,) C(19)                               ; --  TK_PRINT TK_AT
+21035 16603,P,C(1)                                           ; --  TK_PRINT TK_FLASH
+21035 17001,P,C("MAZO")                                      ; --  TK_PRINT TES_NUMBER
+21035 16603,N,C(0)                                           ; --  TK_PRINT TK_FLASH
+11028 4000                                                   ; --  TK_GOSUB
+99001                                                        ; --  TCO_EOL
+-- SRC:  660 IF INKEY$="N" THEN IF M<>1 THEN PRINT AT 16,24; FLASH 1;"MONTON"; FLASH 0: GO SUB 5000
+99002 660                                                    ; --  TCO_LINE
+21030 B(=) F(TK_INKEY_S,1) C("N")                            ; --  TK_IF
+21030 V(m) C(1) B(<>)                                        ; --  TK_IF
+21035 16001,P,C(16) D(,) C(24)                               ; --  TK_PRINT TK_AT
+21035 16603,P,C(1)                                           ; --  TK_PRINT TK_FLASH
+21035 17001,P,C("MONTON")                                    ; --  TK_PRINT TES_NUMBER
+21035 16603,N,C(0)                                           ; --  TK_PRINT TK_FLASH
+11028 5000                                                   ; --  TK_GOSUB
+99001                                                        ; --  TCO_EOL
+-- SRC:  670 IF INKEY$="Q" THEN GO TO 970
+99002 670                                                    ; --  TCO_LINE
+21030 B(=) F(TK_INKEY_S,1) C("Q")                            ; --  TK_IF
+11029 970                                                    ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  680 IF INKEY$="H" THEN GO SUB 5600
+99002 680                                                    ; --  TCO_LINE
+21030 B(=) F(TK_INKEY_S,1) C("H")                            ; --  TK_IF
+11028 5600                                                   ; --  TK_GOSUB
+99001                                                        ; --  TCO_EOL
+-- SRC:  690 GO TO 600
+99002 690                                                    ; --  TCO_LINE
+11029 600                                                    ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  700 PRINT AT A*2,CXF*3+2;A$(A,CXF+1)
+99002 700                                                    ; --  TCO_LINE
+21035 16001,P,V(a) C(2) B(*) D(,) V(cxf) C(3) B(*) C(2) B(+) 
+                                                             ; --  TK_PRINT TK_AT
+21035 21035,N,V(a$,2) V(a) V(cxf) C(1) B(+) I(2)             ; --  TK_PRINT TK_PRINT
+99001                                                        ; --  TCO_EOL
+-- SRC:  710 RETURN
+99002 710                                                    ; --  TCO_LINE
+11037                                                        ; --  TK_RETURN
+99001                                                        ; --  TCO_EOL
+-- SRC:  750 PRINT AT FILAB*2,CXB*3+2;"  "
+99002 750                                                    ; --  TCO_LINE
+21035 16001,P,V(filab) C(2) B(*) D(,) V(cxb) C(3) B(*) C(2) B(+) 
+                                                             ; --  TK_PRINT TK_AT
+21035 17001,N,C("  ")                                        ; --  TK_PRINT TES_NUMBER
+99001                                                        ; --  TCO_EOL
+-- SRC:  760 RETURN
+99002 760                                                    ; --  TCO_LINE
+11037                                                        ; --  TK_RETURN
+99001                                                        ; --  TCO_EOL
+-- SRC:  800 IF INKEY$="8" THEN PRINT AT 0,CX*3+2;"  ": BEEP .01,40: LET CX=CX+(1 AND CX<>4)
+99002 800                                                    ; --  TCO_LINE
+21030 B(=) F(TK_INKEY_S,1) C("8")                            ; --  TK_IF
+21035 16001,P,C(0) D(,) V(cx) C(3) B(*) C(2) B(+)            ; --  TK_PRINT TK_AT
+21035 17001,N,C("  ")                                        ; --  TK_PRINT TES_NUMBER
+33004 C(0.01) C(40) S(2)                                     ; --  TK_BEEP
+21032 V(cx) A(=) V(cx) C(1) V(cx) C(4) B(<>) B(AND) B(+)     ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  810 IF INKEY$="5" THEN PRINT AT 0,CX*3+2;"  ": BEEP .01,40: LET CX=CX+(-1 AND CX<>0)
+99002 810                                                    ; --  TCO_LINE
+21030 B(=) F(TK_INKEY_S,1) C("5")                            ; --  TK_IF
+21035 16001,P,C(0) D(,) V(cx) C(3) B(*) C(2) B(+)            ; --  TK_PRINT TK_AT
+21035 17001,N,C("  ")                                        ; --  TK_PRINT TES_NUMBER
+33004 C(0.01) C(40) S(2)                                     ; --  TK_BEEP
+21032 V(cx) A(=) V(cx) C(1) U(UNARY_MINUS) V(cx) C(0) B(<>) B(AND) B(+)
+                                                             ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  820 RETURN
+99002 820                                                    ; --  TCO_LINE
+11037                                                        ; --  TK_RETURN
+99001                                                        ; --  TCO_EOL
+-- SRC:  900 PRINT AT 0,CX*3+2; BRIGHT 1;"\/"; BRIGHT 0
+99002 900                                                    ; --  TCO_LINE
+21035 16001,P,C(0) D(,) V(cx) C(3) B(*) C(2) B(+)            ; --  TK_PRINT TK_AT
+21035 16602,P,C(1)                                           ; --  TK_PRINT TK_BRIGHT
+21035 17001,P,C("\/")                                        ; --  TK_PRINT TES_NUMBER
+21035 16602,N,C(0)                                           ; --  TK_PRINT TK_BRIGHT
+99001                                                        ; --  TCO_EOL
+-- SRC:  910 RETURN
+99002 910                                                    ; --  TCO_LINE
+11037                                                        ; --  TK_RETURN
+99001                                                        ; --  TCO_EOL
+-- SRC:  950 PRINT AT 0,CXB*3+2;"  "
+99002 950                                                    ; --  TCO_LINE
+21035 16001,P,C(0) D(,) V(cxb) C(3) B(*) C(2) B(+)           ; --  TK_PRINT TK_AT
+21035 17001,N,C("  ")                                        ; --  TK_PRINT TES_NUMBER
+99001                                                        ; --  TCO_EOL
+-- SRC:  960 RETURN
+99002 960                                                    ; --  TCO_LINE
+11037                                                        ; --  TK_RETURN
+99001                                                        ; --  TCO_EOL
+-- SRC:  970 PRINT AT 21,0;"SI ESTAS SEGURO PULSA 'C'"
+99002 970                                                    ; --  TCO_LINE
+21035 16001,P,C(21) D(,) C(0)                                ; --  TK_PRINT TK_AT
+21035 17001,N,C("SI ESTAS SEGURO PULSA 'C'")                 ; --  TK_PRINT TES_NUMBER
+99001                                                        ; --  TCO_EOL
+-- SRC:  975 LET K$=INKEY$
+99002 975                                                    ; --  TCO_LINE
+21032 V(k$) A(=) F(TK_INKEY_S,1)                             ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  980 IF K$="C" THEN GO TO 10
+-- SRC:  990 IF K$="" OR K$="Q" THEN GO TO 975
+99002 990                                                    ; --  TCO_LINE
+21030 V(k$) C("") B(=) V(k$) C("Q") B(=) B(OR)               ; --  TK_IF
+11029 975                                                    ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  995 PRINT AT 21,0;"                                  ": GO TO 600
+99002 995                                                    ; --  TCO_LINE
+21035 16001,P,C(21) D(,) C(0)                                ; --  TK_PRINT TK_AT
+21035 17001,N,C("                                  ")        ; --  TK_PRINT TES_NUMBER
+11029 600                                                    ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  1000 LET CXB=CX
+99002 1000                                                   ; --  TCO_LINE
+21032 V(cxb) A(=) V(cx)                                      ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  1010 GO SUB 900
+99002 1010                                                   ; --  TCO_LINE
+11028 900                                                    ; --  TK_GOSUB
+99001                                                        ; --  TCO_EOL
+-- SRC:  1020 PRINT AT 0,CXB*3+2;"\/"
+99002 1020                                                   ; --  TCO_LINE
+21035 16001,P,C(0) D(,) V(cxb) C(3) B(*) C(2) B(+)           ; --  TK_PRINT TK_AT
+21035 17001,N,C("\/")                                        ; --  TK_PRINT TES_NUMBER
+99001                                                        ; --  TCO_EOL
+-- SRC:  1030 GO SUB 800
+99002 1030                                                   ; --  TCO_LINE
+11028 800                                                    ; --  TK_GOSUB
+99001                                                        ; --  TCO_EOL
+-- SRC:  1040 IF INKEY$<>"1" THEN GO TO 1010
+99002 1040                                                   ; --  TCO_LINE
+21030 B(<>) F(TK_INKEY_S,1) C("1")                           ; --  TK_IF
+11029 1010                                                   ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  1050 LET CXF=CX
+99002 1050                                                   ; --  TCO_LINE
+21032 V(cxf) A(=) V(cx)                                      ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  1060 LET X=CXB
+99002 1060                                                   ; --  TCO_LINE
+21032 V(x) A(=) V(cxb)                                       ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  1070 GO SUB 1500
+99002 1070                                                   ; --  TCO_LINE
+11028 1500                                                   ; --  TK_GOSUB
+99001                                                        ; --  TCO_EOL
+-- SRC:  1075 IF A=1 THEN GO SUB 950: RETURN
+99002 1075                                                   ; --  TCO_LINE
+21030 V(a) C(1) B(=)                                         ; --  TK_IF
+11028 950                                                    ; --  TK_GOSUB
+11037                                                        ; --  TK_RETURN
+99001                                                        ; --  TCO_EOL
+-- SRC:  1080 LET FILAB=A-1
+99002 1080                                                   ; --  TCO_LINE
+21032 V(filab) A(=) V(a) C(1) B(-)                           ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  1090 LET X=CXF
+99002 1090                                                   ; --  TCO_LINE
+21032 V(x) A(=) V(cxf)                                       ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  1095 GO SUB 1500: IF A=1 THEN GO SUB 950: GO TO 1210
+99002 1095                                                   ; --  TCO_LINE
+11028 1500                                                   ; --  TK_GOSUB
+21030 V(a) C(1) B(=)                                         ; --  TK_IF
+11028 950                                                    ; --  TK_GOSUB
+11029 1210                                                   ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  1100 IF A=11 THEN IF A$(A,X+1)<>"  " THEN RETURN
+99002 1100                                                   ; --  TCO_LINE
+21030 V(a) C(11) B(=)                                        ; --  TK_IF
+21030 V(a$,2) V(a) V(x) C(1) B(+) I(2) C("  ") B(<>)         ; --  TK_IF
+11037                                                        ; --  TK_RETURN
+99001                                                        ; --  TCO_EOL
+-- SRC:  1105 IF A$(A,CXF+1)="  " THEN IF A=1 THEN GO TO 1210
+99002 1105                                                   ; --  TCO_LINE
+21030 V(a$,2) V(a) V(cxf) C(1) B(+) I(2) C("  ") B(=)        ; --  TK_IF
+21030 V(a) C(1) B(=)                                         ; --  TK_IF
+11029 1210                                                   ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  1110 GO SUB 1200
+99002 1110                                                   ; --  TCO_LINE
+11028 1200                                                   ; --  TK_GOSUB
+99001                                                        ; --  TCO_EOL
+-- SRC:  1120 GO SUB 950
+99002 1120                                                   ; --  TCO_LINE
+11028 950                                                    ; --  TK_GOSUB
+99001                                                        ; --  TCO_EOL
+-- SRC:  1130 RETURN
+99002 1130                                                   ; --  TCO_LINE
+11037                                                        ; --  TK_RETURN
+99001                                                        ; --  TCO_EOL
+-- SRC:  1200 IF A=1 THEN GO TO 1210
+99002 1200                                                   ; --  TCO_LINE
+21030 V(a) C(1) B(=)                                         ; --  TK_IF
+11029 1210                                                   ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  1205 GO SUB 1300: IF A$(A-1,CXF+1,2)=A$(FILAB,CXB+1,2) OR FINAL<=BASE OR FINAL<>BASE+1 THEN RETURN
+99002 1205                                                   ; --  TCO_LINE
+11028 1300                                                   ; --  TK_GOSUB
+21030 V(a$,3) V(a) C(1) B(-) V(cxf) C(1) B(+) C(2) I(3) V(a$,3) V(filab) V(cxb) C(1) B(+) C(2) I(3) B(=) V(final) V(base) B(<=) B(OR) V(final) V(base) C(1) B(+) B(<>) B(OR)
+                                                             ; --  TK_IF
+11037                                                        ; --  TK_RETURN
+99001                                                        ; --  TCO_EOL
+-- SRC:  1210 LET A$(A,CXF+1)=A$(FILAB,CXB+1)
+99002 1210                                                   ; --  TCO_LINE
+21032 V(a$) V(a) V(cxf) C(1) B(+) I(2) A(=) V(a$,2) V(filab) V(cxb) C(1) B(+) I(2)
+                                                             ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  1220 LET A$(FILAB,CXB+1)="  "
+99002 1220                                                   ; --  TCO_LINE
+21032 V(a$) V(filab) V(cxb) C(1) B(+) I(2) A(=) C("  ")      ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  1230 GO SUB 750
+99002 1230                                                   ; --  TCO_LINE
+11028 750                                                    ; --  TK_GOSUB
+99001                                                        ; --  TCO_EOL
+-- SRC:  1235 GO SUB 700
+99002 1235                                                   ; --  TCO_LINE
+11028 700                                                    ; --  TK_GOSUB
+99001                                                        ; --  TCO_EOL
+-- SRC:  1290 RETURN
+99002 1290                                                   ; --  TCO_LINE
+11037                                                        ; --  TK_RETURN
+99001                                                        ; --  TCO_EOL
+-- SRC:  1300 LET P$=A$(FILAB,CXB+1,1)
+99002 1300                                                   ; --  TCO_LINE
+21032 V(p$) A(=) V(a$,3) V(filab) V(cxb) C(1) B(+) C(1) I(3)
+                                                             ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  1310 GO SUB 1400
+99002 1310                                                   ; --  TCO_LINE
+11028 1400                                                   ; --  TK_GOSUB
+99001                                                        ; --  TCO_EOL
+-- SRC:  1315 LET BASE=FINAL
+99002 1315                                                   ; --  TCO_LINE
+21032 V(base) A(=) V(final)                                  ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  1320 LET P$=A$(A-1,CXF+1,1)
+99002 1320                                                   ; --  TCO_LINE
+21032 V(p$) A(=) V(a$,3) V(a) C(1) B(-) V(cxf) C(1) B(+) C(1) I(3)
+                                                             ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  1330 GO SUB 1400
+99002 1330                                                   ; --  TCO_LINE
+11028 1400                                                   ; --  TK_GOSUB
+99001                                                        ; --  TCO_EOL
+-- SRC:  1340 RETURN
+99002 1340                                                   ; --  TCO_LINE
+11037                                                        ; --  TK_RETURN
+99001                                                        ; --  TCO_EOL
+-- SRC:  1400 LET FINAL=(1 AND P$="A")+(2 AND P$="2")+(3 AND P$="3")+(4 AND P$="4")+(5 AND P$="5")+(6 AND P$="6")+(7 AND P$="7")+(8 AND P$="J")+(9 AND P$="Q")+(10 AND P$="K")
+99002 1400                                                   ; --  TCO_LINE
+21032 V(final) A(=) C(1) V(p$) C("A") B(=) B(AND) C(2) V(p$) C("2") B(=) B(AND) B(+) C(3) V(p$) C("3") B(=) B(AND) B(+) C(4) V(p$) C("4") B(=) B(AND) B(+) C(5) V(p$) C("5") B(=) B(AND) B(+) C(6) V(p$) C("6") B(=) B(AND) B(+) C(7) V(p$) C("7") B(=) B(AND) B(+) C(8) V(p$) C("J") B(=) B(AND) B(+) C(9) V(p$) C("Q") B(=) B(AND) B(+) C(10) V(p$) C("K") B(=) B(AND) B(+)
+                                                             ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  1410 RETURN
+99002 1410                                                   ; --  TCO_LINE
+11037                                                        ; --  TK_RETURN
+99001                                                        ; --  TCO_EOL
+-- SRC:  1500 FOR A=1 TO 10
+99002 1500                                                   ; --  TCO_LINE
+21026 V(a) A(=) C(1) T(TO) C(10)                             ; --  TK_FOR
+99001                                                        ; --  TCO_EOL
+-- SRC:  1510 IF A$(A,X+1)="  " THEN RETURN
+99002 1510                                                   ; --  TCO_LINE
+21030 V(a$,2) V(a) V(x) C(1) B(+) I(2) C("  ") B(=)          ; --  TK_IF
+11037                                                        ; --  TK_RETURN
+99001                                                        ; --  TCO_EOL
+-- SRC:  1520 NEXT A
+99002 1520                                                   ; --  TCO_LINE
+21033 a                                                      ; --  TK_NEXT
+99001                                                        ; --  TCO_EOL
+-- SRC:  1530 RETURN
+99002 1530                                                   ; --  TCO_LINE
+11037                                                        ; --  TK_RETURN
+99001                                                        ; --  TCO_EOL
+-- SRC:  1600 PRINT AT 21,0; FLASH 1;"L O  C O N S E G U I S T E . . ."; FLASH 0
+99002 1600                                                   ; --  TCO_LINE
+21035 16001,P,C(21) D(,) C(0)                                ; --  TK_PRINT TK_AT
+21035 16603,P,C(1)                                           ; --  TK_PRINT TK_FLASH
+21035 17001,P,C("L O  C O N S E G U I S T E . . .")          ; --  TK_PRINT TES_NUMBER
+21035 16603,N,C(0)                                           ; --  TK_PRINT TK_FLASH
+99001                                                        ; --  TCO_EOL
+-- SRC:  1610 FOR A=-40 TO 40: BEEP .01,A
+99002 1610                                                   ; --  TCO_LINE
+21026 V(a) A(=) C(40) U(UNARY_MINUS) T(TO) C(40)             ; --  TK_FOR
+33004 C(0.01) V(a) S(2)                                      ; --  TK_BEEP
+99001                                                        ; --  TCO_EOL
+-- SRC:  1620 IF INKEY$<>"" THEN GO TO 1630
+99002 1620                                                   ; --  TCO_LINE
+21030 B(<>) F(TK_INKEY_S,1) C("")                            ; --  TK_IF
+11029 1630                                                   ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  1625 NEXT A: IF INKEY$="" THEN GO TO 1610
+99002 1625                                                   ; --  TCO_LINE
+21033 a                                                      ; --  TK_NEXT
+21030 B(=) F(TK_INKEY_S,1) C("")                             ; --  TK_IF
+11029 1610                                                   ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  1630 PAUSE 0
+99002 1630                                                   ; --  TCO_LINE
+11034 C(0)                                                   ; --  TK_PAUSE
+99001                                                        ; --  TCO_EOL
+-- SRC:  1640 CLS
+99002 1640                                                   ; --  TCO_LINE
+11021                                                        ; --  TK_CLS
+99001                                                        ; --  TCO_EOL
+-- SRC:  1650 GO TO 100
+99002 1650                                                   ; --  TCO_LINE
+11029 100                                                    ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  2000 IF INKEY$="O" THEN GO TO 2200
+99002 2000                                                   ; --  TCO_LINE
+21030 B(=) F(TK_INKEY_S,1) C("O")                            ; --  TK_IF
+11029 2200                                                   ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  2010 IF INKEY$="C" THEN GO TO 2400
+99002 2010                                                   ; --  TCO_LINE
+21030 B(=) F(TK_INKEY_S,1) C("C")                            ; --  TK_IF
+11029 2400                                                   ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  2020 IF INKEY$="E" THEN GO TO 2600
+99002 2020                                                   ; --  TCO_LINE
+21030 B(=) F(TK_INKEY_S,1) C("E")                            ; --  TK_IF
+11029 2600                                                   ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  2030 IF INKEY$="B" THEN GO TO 2800
+99002 2030                                                   ; --  TCO_LINE
+21030 B(=) F(TK_INKEY_S,1) C("B")                            ; --  TK_IF
+11029 2800                                                   ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  2040 GO TO 2000
+99002 2040                                                   ; --  TCO_LINE
+11029 2000                                                   ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  2200 LET X=CX
+99002 2200                                                   ; --  TCO_LINE
+21032 V(x) A(=) V(cx)                                        ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  2210 GO SUB 1500
+99002 2210                                                   ; --  TCO_LINE
+11028 1500                                                   ; --  TK_GOSUB
+99001                                                        ; --  TCO_EOL
+-- SRC:  2220 IF A<>1 THEN LET A=A-1
+99002 2220                                                   ; --  TCO_LINE
+21030 V(a) C(1) B(<>)                                        ; --  TK_IF
+21032 V(a) A(=) V(a) C(1) B(-)                               ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  2230 IF R$(R)="  " THEN IF A$(A,CX+1,1)="A" THEN GO SUB 2310
+99002 2230                                                   ; --  TCO_LINE
+21030 V(r$,1) V(r) I(1) C("  ") B(=)                         ; --  TK_IF
+21030 V(a$,3) V(a) V(cx) C(1) B(+) C(1) I(3) C("A") B(=)     ; --  TK_IF
+11028 2310                                                   ; --  TK_GOSUB
+99001                                                        ; --  TCO_EOL
+-- SRC:  2240 IF R$(R)="  " THEN IF A$(A,CX+1,1)<>"A" THEN RETURN
+99002 2240                                                   ; --  TCO_LINE
+21030 V(r$,1) V(r) I(1) C("  ") B(=)                         ; --  TK_IF
+21030 V(a$,3) V(a) V(cx) C(1) B(+) C(1) I(3) C("A") B(<>)    ; --  TK_IF
+11037                                                        ; --  TK_RETURN
+99001                                                        ; --  TCO_EOL
+-- SRC:  2250 LET P$=R$(R,1)
+99002 2250                                                   ; --  TCO_LINE
+21032 V(p$) A(=) V(r$,2) V(r) C(1) I(2)                      ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  2260 GO SUB 1400
+99002 2260                                                   ; --  TCO_LINE
+11028 1400                                                   ; --  TK_GOSUB
+99001                                                        ; --  TCO_EOL
+-- SRC:  2270 LET BASE=FINAL
+99002 2270                                                   ; --  TCO_LINE
+21032 V(base) A(=) V(final)                                  ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  2280 LET P$=A$(A,CX+1,1)
+99002 2280                                                   ; --  TCO_LINE
+21032 V(p$) A(=) V(a$,3) V(a) V(cx) C(1) B(+) C(1) I(3)      ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  2290 GO SUB 1400
+99002 2290                                                   ; --  TCO_LINE
+11028 1400                                                   ; --  TK_GOSUB
+99001                                                        ; --  TCO_EOL
+-- SRC:  2300 IF BASE<>FINAL-1 THEN RETURN
+99002 2300                                                   ; --  TCO_LINE
+21030 V(base) V(final) C(1) B(-) B(<>)                       ; --  TK_IF
+11037                                                        ; --  TK_RETURN
+99001                                                        ; --  TCO_EOL
+-- SRC:  2310 LET R=R+1: GO SUB 2350
+99002 2310                                                   ; --  TCO_LINE
+21032 V(r) A(=) V(r) C(1) B(+)                               ; --  TK_LET
+11028 2350                                                   ; --  TK_GOSUB
+99001                                                        ; --  TCO_EOL
+-- SRC:  2320 RETURN
+99002 2320                                                   ; --  TCO_LINE
+11037                                                        ; --  TK_RETURN
+99001                                                        ; --  TCO_EOL
+-- SRC:  2350 LET R$(R)=A$(A,CX+1): IF R$(R,2)<>"0" THEN LET R$(R)="  ": LET R=R-1: RETURN
+99002 2350                                                   ; --  TCO_LINE
+21032 V(r$) V(r) I(1) A(=) V(a$,2) V(a) V(cx) C(1) B(+) I(2)
+                                                             ; --  TK_LET
+21030 V(r$,2) V(r) C(2) I(2) C("0") B(<>)                    ; --  TK_IF
+21032 V(r$) V(r) I(1) A(=) C("  ")                           ; --  TK_LET
+21032 V(r) A(=) V(r) C(1) B(-)                               ; --  TK_LET
+11037                                                        ; --  TK_RETURN
+99001                                                        ; --  TCO_EOL
+-- SRC:  2360 GO SUB 2370: LET A$(A,CX+1)=" ": RETURN
+99002 2360                                                   ; --  TCO_LINE
+11028 2370                                                   ; --  TK_GOSUB
+21032 V(a$) V(a) V(cx) C(1) B(+) I(2) A(=) C(" ")            ; --  TK_LET
+11037                                                        ; --  TK_RETURN
+99001                                                        ; --  TCO_EOL
+-- SRC:  2370 PRINT AT 3,19;R$(R)
+99002 2370                                                   ; --  TCO_LINE
+21035 16001,P,C(3) D(,) C(19)                                ; --  TK_PRINT TK_AT
+21035 21035,N,V(r$,1) V(r) I(1)                              ; --  TK_PRINT TK_PRINT
+99001                                                        ; --  TCO_EOL
+-- SRC:  2380 LET FILAB=A: LET CXB=CX: GO SUB 750
+99002 2380                                                   ; --  TCO_LINE
+21032 V(filab) A(=) V(a)                                     ; --  TK_LET
+21032 V(cxb) A(=) V(cx)                                      ; --  TK_LET
+11028 750                                                    ; --  TK_GOSUB
+99001                                                        ; --  TCO_EOL
+-- SRC:  2390 RETURN
+99002 2390                                                   ; --  TCO_LINE
+11037                                                        ; --  TK_RETURN
+99001                                                        ; --  TCO_EOL
+-- SRC:  2400 LET X=CX
+99002 2400                                                   ; --  TCO_LINE
+21032 V(x) A(=) V(cx)                                        ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  2410 GO SUB 1500
+99002 2410                                                   ; --  TCO_LINE
+11028 1500                                                   ; --  TK_GOSUB
+99001                                                        ; --  TCO_EOL
+-- SRC:  2420 IF A<>1 THEN LET A=A-1
+99002 2420                                                   ; --  TCO_LINE
+21030 V(a) C(1) B(<>)                                        ; --  TK_IF
+21032 V(a) A(=) V(a) C(1) B(-)                               ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  2430 IF O$(O)="  " THEN IF A$(A,CX+1,1)="A" THEN GO TO 2510
+99002 2430                                                   ; --  TCO_LINE
+21030 V(o$,1) V(o) I(1) C("  ") B(=)                         ; --  TK_IF
+21030 V(a$,3) V(a) V(cx) C(1) B(+) C(1) I(3) C("A") B(=)     ; --  TK_IF
+11029 2510                                                   ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  2440 IF O$(O)="  " THEN IF A$(A,CX+1,1)<>"A" THEN RETURN
+99002 2440                                                   ; --  TCO_LINE
+21030 V(o$,1) V(o) I(1) C("  ") B(=)                         ; --  TK_IF
+21030 V(a$,3) V(a) V(cx) C(1) B(+) C(1) I(3) C("A") B(<>)    ; --  TK_IF
+11037                                                        ; --  TK_RETURN
+99001                                                        ; --  TCO_EOL
+-- SRC:  2450 LET P$=O$(O,1)
+99002 2450                                                   ; --  TCO_LINE
+21032 V(p$) A(=) V(o$,2) V(o) C(1) I(2)                      ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  2460 GO SUB 1400
+99002 2460                                                   ; --  TCO_LINE
+11028 1400                                                   ; --  TK_GOSUB
+99001                                                        ; --  TCO_EOL
+-- SRC:  2470 LET BASE=FINAL
+99002 2470                                                   ; --  TCO_LINE
+21032 V(base) A(=) V(final)                                  ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  2480 LET P$=A$(A,CX+1,1)
+99002 2480                                                   ; --  TCO_LINE
+21032 V(p$) A(=) V(a$,3) V(a) V(cx) C(1) B(+) C(1) I(3)      ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  2490 GO SUB 1400
+99002 2490                                                   ; --  TCO_LINE
+11028 1400                                                   ; --  TK_GOSUB
+99001                                                        ; --  TCO_EOL
+-- SRC:  2500 IF BASE<>FINAL-1 THEN RETURN
+99002 2500                                                   ; --  TCO_LINE
+21030 V(base) V(final) C(1) B(-) B(<>)                       ; --  TK_IF
+11037                                                        ; --  TK_RETURN
+99001                                                        ; --  TCO_EOL
+-- SRC:  2510 LET O=O+1: GO SUB 2550
+99002 2510                                                   ; --  TCO_LINE
+21032 V(o) A(=) V(o) C(1) B(+)                               ; --  TK_LET
+11028 2550                                                   ; --  TK_GOSUB
+99001                                                        ; --  TCO_EOL
+-- SRC:  2520 RETURN
+99002 2520                                                   ; --  TCO_LINE
+11037                                                        ; --  TK_RETURN
+99001                                                        ; --  TCO_EOL
+-- SRC:  2550 LET O$(O)=A$(A,CX+1): IF O$(O,2)<>"C" THEN LET O=O-1: RETURN
+99002 2550                                                   ; --  TCO_LINE
+21032 V(o$) V(o) I(1) A(=) V(a$,2) V(a) V(cx) C(1) B(+) I(2)
+                                                             ; --  TK_LET
+21030 V(o$,2) V(o) C(2) I(2) C("C") B(<>)                    ; --  TK_IF
+21032 V(o) A(=) V(o) C(1) B(-)                               ; --  TK_LET
+11037                                                        ; --  TK_RETURN
+99001                                                        ; --  TCO_EOL
+-- SRC:  2560 GO SUB 2570: LET A$(A,CX+1)="  ": RETURN
+99002 2560                                                   ; --  TCO_LINE
+11028 2570                                                   ; --  TK_GOSUB
+21032 V(a$) V(a) V(cx) C(1) B(+) I(2) A(=) C("  ")           ; --  TK_LET
+11037                                                        ; --  TK_RETURN
+99001                                                        ; --  TCO_EOL
+-- SRC:  2570 PRINT AT 3,25;O$(O)
+99002 2570                                                   ; --  TCO_LINE
+21035 16001,P,C(3) D(,) C(25)                                ; --  TK_PRINT TK_AT
+21035 21035,N,V(o$,1) V(o) I(1)                              ; --  TK_PRINT TK_PRINT
+99001                                                        ; --  TCO_EOL
+-- SRC:  2580 LET FILAB=A: LET CXB=CX: GO SUB 750
+99002 2580                                                   ; --  TCO_LINE
+21032 V(filab) A(=) V(a)                                     ; --  TK_LET
+21032 V(cxb) A(=) V(cx)                                      ; --  TK_LET
+11028 750                                                    ; --  TK_GOSUB
+99001                                                        ; --  TCO_EOL
+-- SRC:  2590 RETURN
+99002 2590                                                   ; --  TCO_LINE
+11037                                                        ; --  TK_RETURN
+99001                                                        ; --  TCO_EOL
+-- SRC:  2600 LET X=CX
+99002 2600                                                   ; --  TCO_LINE
+21032 V(x) A(=) V(cx)                                        ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  2610 GO SUB 1500
+99002 2610                                                   ; --  TCO_LINE
+11028 1500                                                   ; --  TK_GOSUB
+99001                                                        ; --  TCO_EOL
+-- SRC:  2620 IF A<>1 THEN LET A=A-1
+99002 2620                                                   ; --  TCO_LINE
+21030 V(a) C(1) B(<>)                                        ; --  TK_IF
+21032 V(a) A(=) V(a) C(1) B(-)                               ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  2630 IF E$(E)="  " THEN IF A$(A,CX+1,1)="A" THEN GO TO 2710
+99002 2630                                                   ; --  TCO_LINE
+21030 V(e$,1) V(e) I(1) C("  ") B(=)                         ; --  TK_IF
+21030 V(a$,3) V(a) V(cx) C(1) B(+) C(1) I(3) C("A") B(=)     ; --  TK_IF
+11029 2710                                                   ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  2640 IF E$(E)="  " THEN IF A$(A,CX+1,1)<>"A" THEN RETURN
+99002 2640                                                   ; --  TCO_LINE
+21030 V(e$,1) V(e) I(1) C("  ") B(=)                         ; --  TK_IF
+21030 V(a$,3) V(a) V(cx) C(1) B(+) C(1) I(3) C("A") B(<>)    ; --  TK_IF
+11037                                                        ; --  TK_RETURN
+99001                                                        ; --  TCO_EOL
+-- SRC:  2650 LET P$=E$(E,1)
+99002 2650                                                   ; --  TCO_LINE
+21032 V(p$) A(=) V(e$,2) V(e) C(1) I(2)                      ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  2660 GO SUB 1400
+99002 2660                                                   ; --  TCO_LINE
+11028 1400                                                   ; --  TK_GOSUB
+99001                                                        ; --  TCO_EOL
+-- SRC:  2670 LET BASE=FINAL
+99002 2670                                                   ; --  TCO_LINE
+21032 V(base) A(=) V(final)                                  ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  2680 LET P$=A$(A,CX+1,1)
+99002 2680                                                   ; --  TCO_LINE
+21032 V(p$) A(=) V(a$,3) V(a) V(cx) C(1) B(+) C(1) I(3)      ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  2690 GO SUB 1400
+99002 2690                                                   ; --  TCO_LINE
+11028 1400                                                   ; --  TK_GOSUB
+99001                                                        ; --  TCO_EOL
+-- SRC:  2700 IF BASE<>FINAL-1 THEN RETURN
+99002 2700                                                   ; --  TCO_LINE
+21030 V(base) V(final) C(1) B(-) B(<>)                       ; --  TK_IF
+11037                                                        ; --  TK_RETURN
+99001                                                        ; --  TCO_EOL
+-- SRC:  2710 LET E=E+1: GO SUB 2750
+99002 2710                                                   ; --  TCO_LINE
+21032 V(e) A(=) V(e) C(1) B(+)                               ; --  TK_LET
+11028 2750                                                   ; --  TK_GOSUB
+99001                                                        ; --  TCO_EOL
+-- SRC:  2720 RETURN
+99002 2720                                                   ; --  TCO_LINE
+11037                                                        ; --  TK_RETURN
+99001                                                        ; --  TCO_EOL
+-- SRC:  2750 LET E$(E)=A$(A,CX+1): IF E$(E,2)<>"E" THEN LET E=E-1: RETURN
+99002 2750                                                   ; --  TCO_LINE
+21032 V(e$) V(e) I(1) A(=) V(a$,2) V(a) V(cx) C(1) B(+) I(2)
+                                                             ; --  TK_LET
+21030 V(e$,2) V(e) C(2) I(2) C("E") B(<>)                    ; --  TK_IF
+21032 V(e) A(=) V(e) C(1) B(-)                               ; --  TK_LET
+11037                                                        ; --  TK_RETURN
+99001                                                        ; --  TCO_EOL
+-- SRC:  2760 GO SUB 2770: LET A$(A,CX+1)="  ": RETURN
+99002 2760                                                   ; --  TCO_LINE
+11028 2770                                                   ; --  TK_GOSUB
+21032 V(a$) V(a) V(cx) C(1) B(+) I(2) A(=) C("  ")           ; --  TK_LET
+11037                                                        ; --  TK_RETURN
+99001                                                        ; --  TCO_EOL
+-- SRC:  2770 PRINT AT 8,19;E$(E)
+99002 2770                                                   ; --  TCO_LINE
+21035 16001,P,C(8) D(,) C(19)                                ; --  TK_PRINT TK_AT
+21035 21035,N,V(e$,1) V(e) I(1)                              ; --  TK_PRINT TK_PRINT
+99001                                                        ; --  TCO_EOL
+-- SRC:  2780 LET FILAB=A: LET CXB=CX: GO SUB 750
+99002 2780                                                   ; --  TCO_LINE
+21032 V(filab) A(=) V(a)                                     ; --  TK_LET
+21032 V(cxb) A(=) V(cx)                                      ; --  TK_LET
+11028 750                                                    ; --  TK_GOSUB
+99001                                                        ; --  TCO_EOL
+-- SRC:  2790 RETURN
+99002 2790                                                   ; --  TCO_LINE
+11037                                                        ; --  TK_RETURN
+99001                                                        ; --  TCO_EOL
+-- SRC:  2800 LET X=CX
+99002 2800                                                   ; --  TCO_LINE
+21032 V(x) A(=) V(cx)                                        ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  2810 GO SUB 1500
+99002 2810                                                   ; --  TCO_LINE
+11028 1500                                                   ; --  TK_GOSUB
+99001                                                        ; --  TCO_EOL
+-- SRC:  2820 IF A<>1 THEN LET A=A-1
+99002 2820                                                   ; --  TCO_LINE
+21030 V(a) C(1) B(<>)                                        ; --  TK_IF
+21032 V(a) A(=) V(a) C(1) B(-)                               ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  2830 IF S$(S)="  " THEN IF A$(A,CX+1,1)="A" THEN GO TO 2910
+99002 2830                                                   ; --  TCO_LINE
+21030 V(s$,1) V(s) I(1) C("  ") B(=)                         ; --  TK_IF
+21030 V(a$,3) V(a) V(cx) C(1) B(+) C(1) I(3) C("A") B(=)     ; --  TK_IF
+11029 2910                                                   ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  2840 IF S$(S)="  " THEN IF A$(A,CX+1,1)<>"A" THEN RETURN
+99002 2840                                                   ; --  TCO_LINE
+21030 V(s$,1) V(s) I(1) C("  ") B(=)                         ; --  TK_IF
+21030 V(a$,3) V(a) V(cx) C(1) B(+) C(1) I(3) C("A") B(<>)    ; --  TK_IF
+11037                                                        ; --  TK_RETURN
+99001                                                        ; --  TCO_EOL
+-- SRC:  2850 LET P$=S$(S,1)
+99002 2850                                                   ; --  TCO_LINE
+21032 V(p$) A(=) V(s$,2) V(s) C(1) I(2)                      ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  2860 GO SUB 1400
+99002 2860                                                   ; --  TCO_LINE
+11028 1400                                                   ; --  TK_GOSUB
+99001                                                        ; --  TCO_EOL
+-- SRC:  2870 LET BASE=FINAL
+99002 2870                                                   ; --  TCO_LINE
+21032 V(base) A(=) V(final)                                  ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  2880 LET P$=A$(A,CX+1,1)
+99002 2880                                                   ; --  TCO_LINE
+21032 V(p$) A(=) V(a$,3) V(a) V(cx) C(1) B(+) C(1) I(3)      ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  2890 GO SUB 1400
+99002 2890                                                   ; --  TCO_LINE
+11028 1400                                                   ; --  TK_GOSUB
+99001                                                        ; --  TCO_EOL
+-- SRC:  2900 IF BASE<>FINAL-1 THEN RETURN
+99002 2900                                                   ; --  TCO_LINE
+21030 V(base) V(final) C(1) B(-) B(<>)                       ; --  TK_IF
+11037                                                        ; --  TK_RETURN
+99001                                                        ; --  TCO_EOL
+-- SRC:  2910 LET S=S+1: GO SUB 2950
+99002 2910                                                   ; --  TCO_LINE
+21032 V(s) A(=) V(s) C(1) B(+)                               ; --  TK_LET
+11028 2950                                                   ; --  TK_GOSUB
+99001                                                        ; --  TCO_EOL
+-- SRC:  2920 RETURN
+99002 2920                                                   ; --  TCO_LINE
+11037                                                        ; --  TK_RETURN
+99001                                                        ; --  TCO_EOL
+-- SRC:  2950 LET S$(S)=A$(A,CX+1): IF S$(S,2)<>"B" THEN LET S=S-1: RETURN
+99002 2950                                                   ; --  TCO_LINE
+21032 V(s$) V(s) I(1) A(=) V(a$,2) V(a) V(cx) C(1) B(+) I(2)
+                                                             ; --  TK_LET
+21030 V(s$,2) V(s) C(2) I(2) C("B") B(<>)                    ; --  TK_IF
+21032 V(s) A(=) V(s) C(1) B(-)                               ; --  TK_LET
+11037                                                        ; --  TK_RETURN
+99001                                                        ; --  TCO_EOL
+-- SRC:  2960 GO SUB 2970: LET A$(A,CX+1)="  ": RETURN
+99002 2960                                                   ; --  TCO_LINE
+11028 2970                                                   ; --  TK_GOSUB
+21032 V(a$) V(a) V(cx) C(1) B(+) I(2) A(=) C("  ")           ; --  TK_LET
+11037                                                        ; --  TK_RETURN
+99001                                                        ; --  TCO_EOL
+-- SRC:  2970 PRINT AT 11,24;S$(S)
+99002 2970                                                   ; --  TCO_LINE
+21035 16001,P,C(11) D(,) C(24)                               ; --  TK_PRINT TK_AT
+21035 21035,N,V(s$,1) V(s) I(1)                              ; --  TK_PRINT TK_PRINT
+99001                                                        ; --  TCO_EOL
+-- SRC:  2980 LET FILAB=A: LET CXB=CX: GO SUB 750
+99002 2980                                                   ; --  TCO_LINE
+21032 V(filab) A(=) V(a)                                     ; --  TK_LET
+21032 V(cxb) A(=) V(cx)                                      ; --  TK_LET
+11028 750                                                    ; --  TK_GOSUB
+99001                                                        ; --  TCO_EOL
+-- SRC:  2990 RETURN
+99002 2990                                                   ; --  TCO_LINE
+11037                                                        ; --  TK_RETURN
+99001                                                        ; --  TCO_EOL
+-- SRC:  3000 REM PALO A MESA
+99002 3000                                                   ; --  TCO_LINE
+21036 PALO A MESA                                            ; --  TK_REM
+99001                                                        ; --  TCO_EOL
+-- SRC:  3010 IF INKEY$="O" THEN GO TO 3100
+99002 3010                                                   ; --  TCO_LINE
+21030 B(=) F(TK_INKEY_S,1) C("O")                            ; --  TK_IF
+11029 3100                                                   ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  3020 IF INKEY$="C" THEN GO TO 3250
+99002 3020                                                   ; --  TCO_LINE
+21030 B(=) F(TK_INKEY_S,1) C("C")                            ; --  TK_IF
+11029 3250                                                   ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  3030 IF INKEY$="E" THEN GO TO 3400
+99002 3030                                                   ; --  TCO_LINE
+21030 B(=) F(TK_INKEY_S,1) C("E")                            ; --  TK_IF
+11029 3400                                                   ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  3040 IF INKEY$="B" THEN GO TO 3550
+99002 3040                                                   ; --  TCO_LINE
+21030 B(=) F(TK_INKEY_S,1) C("B")                            ; --  TK_IF
+11029 3550                                                   ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  3050 GO TO 3000
+99002 3050                                                   ; --  TCO_LINE
+11029 3000                                                   ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  3100 IF R$(R)="  " THEN GO TO 600
+99002 3100                                                   ; --  TCO_LINE
+21030 V(r$,1) V(r) I(1) C("  ") B(=)                         ; --  TK_IF
+11029 600                                                    ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  3110 LET X=CX
+99002 3110                                                   ; --  TCO_LINE
+21032 V(x) A(=) V(cx)                                        ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  3120 GO SUB 1500: IF A=11 THEN IF A$(A-1,CX+1)<>"  " THEN GO TO 600
+99002 3120                                                   ; --  TCO_LINE
+11028 1500                                                   ; --  TK_GOSUB
+21030 V(a) C(11) B(=)                                        ; --  TK_IF
+21030 V(a$,2) V(a) C(1) B(-) V(cx) C(1) B(+) I(2) C("  ") B(<>)
+                                                             ; --  TK_IF
+11029 600                                                    ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  3125 IF A=1 THEN GO TO 3150
+99002 3125                                                   ; --  TCO_LINE
+21030 V(a) C(1) B(=)                                         ; --  TK_IF
+11029 3150                                                   ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  3130 LET P$=R$(R)
+99002 3130                                                   ; --  TCO_LINE
+21032 V(p$) A(=) V(r$,1) V(r) I(1)                           ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  3140 GO SUB 3900
+99002 3140                                                   ; --  TCO_LINE
+11028 3900                                                   ; --  TK_GOSUB
+99001                                                        ; --  TCO_EOL
+-- SRC:  3150 LET A$(A,CX+1)=R$(R)
+99002 3150                                                   ; --  TCO_LINE
+21032 V(a$) V(a) V(cx) C(1) B(+) I(2) A(=) V(r$,1) V(r) I(1)
+                                                             ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  3160 LET R$(R)="  "
+99002 3160                                                   ; --  TCO_LINE
+21032 V(r$) V(r) I(1) A(=) C("  ")                           ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  3170 IF R<>1 THEN LET R=R-1
+99002 3170                                                   ; --  TCO_LINE
+21030 V(r) C(1) B(<>)                                        ; --  TK_IF
+21032 V(r) A(=) V(r) C(1) B(-)                               ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  3180 LET CXF=CX
+99002 3180                                                   ; --  TCO_LINE
+21032 V(cxf) A(=) V(cx)                                      ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  3190 GO SUB 700
+99002 3190                                                   ; --  TCO_LINE
+11028 700                                                    ; --  TK_GOSUB
+99001                                                        ; --  TCO_EOL
+-- SRC:  3200 PRINT AT 3,19;R$(R)
+99002 3200                                                   ; --  TCO_LINE
+21035 16001,P,C(3) D(,) C(19)                                ; --  TK_PRINT TK_AT
+21035 21035,N,V(r$,1) V(r) I(1)                              ; --  TK_PRINT TK_PRINT
+99001                                                        ; --  TCO_EOL
+-- SRC:  3210 GO TO 600
+99002 3210                                                   ; --  TCO_LINE
+11029 600                                                    ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  3250 IF O$(O)=" " THEN GO TO 600
+99002 3250                                                   ; --  TCO_LINE
+21030 V(o$,1) V(o) I(1) C(" ") B(=)                          ; --  TK_IF
+11029 600                                                    ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  3260 LET X=CX
+99002 3260                                                   ; --  TCO_LINE
+21032 V(x) A(=) V(cx)                                        ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  3270 GO SUB 1500: IF A=11 THEN IF A$(A-1,CX+1)<>"  " THEN GO TO 600
+99002 3270                                                   ; --  TCO_LINE
+11028 1500                                                   ; --  TK_GOSUB
+21030 V(a) C(11) B(=)                                        ; --  TK_IF
+21030 V(a$,2) V(a) C(1) B(-) V(cx) C(1) B(+) I(2) C("  ") B(<>)
+                                                             ; --  TK_IF
+11029 600                                                    ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  3275 IF A=1 THEN GO TO 3300
+99002 3275                                                   ; --  TCO_LINE
+21030 V(a) C(1) B(=)                                         ; --  TK_IF
+11029 3300                                                   ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  3280 LET P$=O$(O)
+99002 3280                                                   ; --  TCO_LINE
+21032 V(p$) A(=) V(o$,1) V(o) I(1)                           ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  3290 GO SUB 3900
+99002 3290                                                   ; --  TCO_LINE
+11028 3900                                                   ; --  TK_GOSUB
+99001                                                        ; --  TCO_EOL
+-- SRC:  3300 LET A$(A,CX+1)=O$(O)
+99002 3300                                                   ; --  TCO_LINE
+21032 V(a$) V(a) V(cx) C(1) B(+) I(2) A(=) V(o$,1) V(o) I(1)
+                                                             ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  3310 LET O$(O)="  "
+99002 3310                                                   ; --  TCO_LINE
+21032 V(o$) V(o) I(1) A(=) C("  ")                           ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  3320 IF O<>1 THEN LET O=O-1
+99002 3320                                                   ; --  TCO_LINE
+21030 V(o) C(1) B(<>)                                        ; --  TK_IF
+21032 V(o) A(=) V(o) C(1) B(-)                               ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  3330 LET CXF=CX
+99002 3330                                                   ; --  TCO_LINE
+21032 V(cxf) A(=) V(cx)                                      ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  3340 GO SUB 700
+99002 3340                                                   ; --  TCO_LINE
+11028 700                                                    ; --  TK_GOSUB
+99001                                                        ; --  TCO_EOL
+-- SRC:  3350 PRINT AT 3,25;O$(O)
+99002 3350                                                   ; --  TCO_LINE
+21035 16001,P,C(3) D(,) C(25)                                ; --  TK_PRINT TK_AT
+21035 21035,N,V(o$,1) V(o) I(1)                              ; --  TK_PRINT TK_PRINT
+99001                                                        ; --  TCO_EOL
+-- SRC:  3360 GO TO 600
+99002 3360                                                   ; --  TCO_LINE
+11029 600                                                    ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  3400 IF E$(E)="  " THEN GO TO 600
+99002 3400                                                   ; --  TCO_LINE
+21030 V(e$,1) V(e) I(1) C("  ") B(=)                         ; --  TK_IF
+11029 600                                                    ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  3410 LET X=CX
+99002 3410                                                   ; --  TCO_LINE
+21032 V(x) A(=) V(cx)                                        ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  3420 GO SUB 1500: IF A=11 THEN IF A$(A-1,CX+1)<>"  " THEN GO TO 600
+99002 3420                                                   ; --  TCO_LINE
+11028 1500                                                   ; --  TK_GOSUB
+21030 V(a) C(11) B(=)                                        ; --  TK_IF
+21030 V(a$,2) V(a) C(1) B(-) V(cx) C(1) B(+) I(2) C("  ") B(<>)
+                                                             ; --  TK_IF
+11029 600                                                    ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  3425 IF A=1 THEN GO TO 3450
+99002 3425                                                   ; --  TCO_LINE
+21030 V(a) C(1) B(=)                                         ; --  TK_IF
+11029 3450                                                   ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  3430 LET P$=E$(E)
+99002 3430                                                   ; --  TCO_LINE
+21032 V(p$) A(=) V(e$,1) V(e) I(1)                           ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  3440 GO SUB 3900
+99002 3440                                                   ; --  TCO_LINE
+11028 3900                                                   ; --  TK_GOSUB
+99001                                                        ; --  TCO_EOL
+-- SRC:  3450 LET A$(A,CX+1)=E$(E)
+99002 3450                                                   ; --  TCO_LINE
+21032 V(a$) V(a) V(cx) C(1) B(+) I(2) A(=) V(e$,1) V(e) I(1)
+                                                             ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  3460 LET E$(E)="  "
+99002 3460                                                   ; --  TCO_LINE
+21032 V(e$) V(e) I(1) A(=) C("  ")                           ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  3470 IF E<>1 THEN LET E=E-1
+99002 3470                                                   ; --  TCO_LINE
+21030 V(e) C(1) B(<>)                                        ; --  TK_IF
+21032 V(e) A(=) V(e) C(1) B(-)                               ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  3480 LET CXF=CX
+99002 3480                                                   ; --  TCO_LINE
+21032 V(cxf) A(=) V(cx)                                      ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  3490 GO SUB 700
+99002 3490                                                   ; --  TCO_LINE
+11028 700                                                    ; --  TK_GOSUB
+99001                                                        ; --  TCO_EOL
+-- SRC:  3500 PRINT AT 8,19;E$(E)
+99002 3500                                                   ; --  TCO_LINE
+21035 16001,P,C(8) D(,) C(19)                                ; --  TK_PRINT TK_AT
+21035 21035,N,V(e$,1) V(e) I(1)                              ; --  TK_PRINT TK_PRINT
+99001                                                        ; --  TCO_EOL
+-- SRC:  3510 GO TO 600
+99002 3510                                                   ; --  TCO_LINE
+11029 600                                                    ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  3550 IF S$(S)="  " THEN GO TO 600
+99002 3550                                                   ; --  TCO_LINE
+21030 V(s$,1) V(s) I(1) C("  ") B(=)                         ; --  TK_IF
+11029 600                                                    ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  3560 LET X=CX
+99002 3560                                                   ; --  TCO_LINE
+21032 V(x) A(=) V(cx)                                        ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  3570 GO SUB 1500: IF A=11 THEN IF A$(A-1,CX+1)<>"  " THEN GO TO 600
+99002 3570                                                   ; --  TCO_LINE
+11028 1500                                                   ; --  TK_GOSUB
+21030 V(a) C(11) B(=)                                        ; --  TK_IF
+21030 V(a$,2) V(a) C(1) B(-) V(cx) C(1) B(+) I(2) C("  ") B(<>)
+                                                             ; --  TK_IF
+11029 600                                                    ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  3575 IF A=1 THEN GO TO 3600
+99002 3575                                                   ; --  TCO_LINE
+21030 V(a) C(1) B(=)                                         ; --  TK_IF
+11029 3600                                                   ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  3580 LET P$=S$(S)
+99002 3580                                                   ; --  TCO_LINE
+21032 V(p$) A(=) V(s$,1) V(s) I(1)                           ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  3590 GO SUB 3900
+99002 3590                                                   ; --  TCO_LINE
+11028 3900                                                   ; --  TK_GOSUB
+99001                                                        ; --  TCO_EOL
+-- SRC:  3600 LET A$(A,CX+1)=S$(S)
+99002 3600                                                   ; --  TCO_LINE
+21032 V(a$) V(a) V(cx) C(1) B(+) I(2) A(=) V(s$,1) V(s) I(1)
+                                                             ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  3610 LET S$(S)="  "
+99002 3610                                                   ; --  TCO_LINE
+21032 V(s$) V(s) I(1) A(=) C("  ")                           ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  3620 IF S<>1 THEN LET S=S-1
+99002 3620                                                   ; --  TCO_LINE
+21030 V(s) C(1) B(<>)                                        ; --  TK_IF
+21032 V(s) A(=) V(s) C(1) B(-)                               ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  3630 LET CXF=CX
+99002 3630                                                   ; --  TCO_LINE
+21032 V(cxf) A(=) V(cx)                                      ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  3640 GO SUB 700
+99002 3640                                                   ; --  TCO_LINE
+11028 700                                                    ; --  TK_GOSUB
+99001                                                        ; --  TCO_EOL
+-- SRC:  3650 PRINT AT 11,24;S$(S)
+99002 3650                                                   ; --  TCO_LINE
+21035 16001,P,C(11) D(,) C(24)                               ; --  TK_PRINT TK_AT
+21035 21035,N,V(s$,1) V(s) I(1)                              ; --  TK_PRINT TK_PRINT
+99001                                                        ; --  TCO_EOL
+-- SRC:  3660 GO TO 600
+99002 3660                                                   ; --  TCO_LINE
+11029 600                                                    ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  3700 PRINT AT 1,19;"OROS";AT 1,25;"COPAS";AT 6,19;"ESPADAS";AT 9,24;"BASTOS"
+99002 3700                                                   ; --  TCO_LINE
+21035 16001,P,C(1) D(,) C(19)                                ; --  TK_PRINT TK_AT
+21035 17001,P,C("OROS")                                      ; --  TK_PRINT TES_NUMBER
+21035 16001,P,C(1) D(,) C(25)                                ; --  TK_PRINT TK_AT
+21035 17001,P,C("COPAS")                                     ; --  TK_PRINT TES_NUMBER
+21035 16001,P,C(6) D(,) C(19)                                ; --  TK_PRINT TK_AT
+21035 17001,P,C("ESPADAS")                                   ; --  TK_PRINT TES_NUMBER
+21035 16001,P,C(9) D(,) C(24)                                ; --  TK_PRINT TK_AT
+21035 17001,N,C("BASTOS")                                    ; --  TK_PRINT TES_NUMBER
+99001                                                        ; --  TCO_EOL
+-- SRC:  3710 RETURN
+99002 3710                                                   ; --  TCO_LINE
+11037                                                        ; --  TK_RETURN
+99001                                                        ; --  TCO_EOL
+-- SRC:  3900 IF A$(A-1,CX+1,2)=P$(2) THEN GO TO 600
+99002 3900                                                   ; --  TCO_LINE
+21030 V(a$,3) V(a) C(1) B(-) V(cx) C(1) B(+) C(2) I(3) V(p$,1) C(2) I(1) B(=)
+                                                             ; --  TK_IF
+11029 600                                                    ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  3905 LET P$=P$(1)
+99002 3905                                                   ; --  TCO_LINE
+21032 V(p$) A(=) V(p$,1) C(1) I(1)                           ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  3910 GO SUB 1400
+99002 3910                                                   ; --  TCO_LINE
+11028 1400                                                   ; --  TK_GOSUB
+99001                                                        ; --  TCO_EOL
+-- SRC:  3915 LET BASE=FINAL
+99002 3915                                                   ; --  TCO_LINE
+21032 V(base) A(=) V(final)                                  ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  3920 LET P$=A$(A-1,CX+1,1)
+99002 3920                                                   ; --  TCO_LINE
+21032 V(p$) A(=) V(a$,3) V(a) C(1) B(-) V(cx) C(1) B(+) C(1) I(3)
+                                                             ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  3930 GO SUB 1400
+99002 3930                                                   ; --  TCO_LINE
+11028 1400                                                   ; --  TK_GOSUB
+99001                                                        ; --  TCO_EOL
+-- SRC:  3940 IF FINAL<>BASE+1 THEN GO TO 600
+99002 3940                                                   ; --  TCO_LINE
+21030 V(final) V(base) C(1) B(+) B(<>)                       ; --  TK_IF
+11029 600                                                    ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  3950 RETURN
+99002 3950                                                   ; --  TCO_LINE
+11037                                                        ; --  TK_RETURN
+99001                                                        ; --  TCO_EOL
+-- SRC:  3960 PRINT AT 15,19;"##"; OVER 1;CHR$ 8;CHR$ 8;"__"
+99002 3960                                                   ; --  TCO_LINE
+21035 16001,P,C(15) D(,) C(19)                               ; --  TK_PRINT TK_AT
+21035 17001,P,C("##")                                        ; --  TK_PRINT TES_NUMBER
+21035 16606,P,C(1)                                           ; --  TK_PRINT TK_OVER
+21035 12431,P,C(8) F(TK_CHR_S,1)                             ; --  TK_PRINT TK_CHR_S
+21035 12431,P,C(8) F(TK_CHR_S,1)                             ; --  TK_PRINT TK_CHR_S
+21035 17001,N,C("__")                                        ; --  TK_PRINT TES_NUMBER
+99001                                                        ; --  TCO_EOL
+-- SRC:  3970 PRINT AT 13,19;"MAZO= ";C;" "
+99002 3970                                                   ; --  TCO_LINE
+21035 16001,P,C(13) D(,) C(19)                               ; --  TK_PRINT TK_AT
+21035 17001,P,C("MAZO= ")                                    ; --  TK_PRINT TES_NUMBER
+21035 17000,P,V(c)                                           ; --  TK_PRINT TES_IDENT
+21035 17001,N,C(" ")                                         ; --  TK_PRINT TES_NUMBER
+99001                                                        ; --  TCO_EOL
+-- SRC:  3980 RETURN
+99002 3980                                                   ; --  TCO_LINE
+11037                                                        ; --  TK_RETURN
+99001                                                        ; --  TCO_EOL
+-- SRC:  4000 PRINT AT 15,19;B$(C)
+99002 4000                                                   ; --  TCO_LINE
+21035 16001,P,C(15) D(,) C(19)                               ; --  TK_PRINT TK_AT
+21035 21035,N,V(b$,1) V(c) I(1)                              ; --  TK_PRINT TK_PRINT
+99001                                                        ; --  TCO_EOL
+-- SRC:  4010 IF INKEY$="M" THEN GO TO 4100
+99002 4010                                                   ; --  TCO_LINE
+21030 B(=) F(TK_INKEY_S,1) C("M")                            ; --  TK_IF
+11029 4100                                                   ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  4020 IF INKEY$="T" THEN GO SUB 4200: IF A$(A,CX+1)=B$(C+1) THEN RETURN
+99002 4020                                                   ; --  TCO_LINE
+21030 B(=) F(TK_INKEY_S,1) C("T")                            ; --  TK_IF
+11028 4200                                                   ; --  TK_GOSUB
+21030 V(a$,2) V(a) V(cx) C(1) B(+) I(2) V(b$,1) V(c) C(1) B(+) I(1) B(=)
+                                                             ; --  TK_IF
+11037                                                        ; --  TK_RETURN
+99001                                                        ; --  TCO_EOL
+-- SRC:  4030 IF INKEY$="O" OR INKEY$="C" OR INKEY$="E" OR INKEY$="B" THEN GO TO 4300
+99002 4030                                                   ; --  TCO_LINE
+21030 B(=) F(TK_INKEY_S,1) C("O") B(=) F(TK_INKEY_S,1) B(OR) C("C") B(=) F(TK_INKEY_S,1) B(OR) C("E") B(=) F(TK_INKEY_S,1) B(OR) C("B")
+                                                             ; --  TK_IF
+11029 4300                                                   ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  4040 GO TO 4000
+99002 4040                                                   ; --  TCO_LINE
+11029 4000                                                   ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  4100 LET M$(M)=B$(C)
+99002 4100                                                   ; --  TCO_LINE
+21032 V(m$) V(m) I(1) A(=) V(b$,1) V(c) I(1)                 ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  4110 PRINT AT 18,24;M$(M)
+99002 4110                                                   ; --  TCO_LINE
+21035 16001,P,C(18) D(,) C(24)                               ; --  TK_PRINT TK_AT
+21035 21035,N,V(m$,1) V(m) I(1)                              ; --  TK_PRINT TK_PRINT
+99001                                                        ; --  TCO_EOL
+-- SRC:  4120 LET M=M+1
+99002 4120                                                   ; --  TCO_LINE
+21032 V(m) A(=) V(m) C(1) B(+)                               ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  4130 LET C=C-1
+99002 4130                                                   ; --  TCO_LINE
+21032 V(c) A(=) V(c) C(1) B(-)                               ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  4140 GO SUB 3960
+99002 4140                                                   ; --  TCO_LINE
+11028 3960                                                   ; --  TK_GOSUB
+99001                                                        ; --  TCO_EOL
+-- SRC:  4150 RETURN
+99002 4150                                                   ; --  TCO_LINE
+11037                                                        ; --  TK_RETURN
+99001                                                        ; --  TCO_EOL
+-- SRC:  4200 GO SUB 900: GO SUB 800
+99002 4200                                                   ; --  TCO_LINE
+11028 900                                                    ; --  TK_GOSUB
+11028 800                                                    ; --  TK_GOSUB
+99001                                                        ; --  TCO_EOL
+-- SRC:  4210 IF INKEY$<>"1" THEN GO TO 4200
+99002 4210                                                   ; --  TCO_LINE
+21030 B(<>) F(TK_INKEY_S,1) C("1")                           ; --  TK_IF
+11029 4200                                                   ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  4220 LET X=CX
+99002 4220                                                   ; --  TCO_LINE
+21032 V(x) A(=) V(cx)                                        ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  4230 GO SUB 1500: LET A$(A,CX+1)=B$(C): IF A=11 THEN IF A$(A,CX+1)<>"  " THEN RETURN
+99002 4230                                                   ; --  TCO_LINE
+11028 1500                                                   ; --  TK_GOSUB
+21032 V(a$) V(a) V(cx) C(1) B(+) I(2) A(=) V(b$,1) V(c) I(1)
+                                                             ; --  TK_LET
+21030 V(a) C(11) B(=)                                        ; --  TK_IF
+21030 V(a$,2) V(a) V(cx) C(1) B(+) I(2) C("  ") B(<>)        ; --  TK_IF
+11037                                                        ; --  TK_RETURN
+99001                                                        ; --  TCO_EOL
+-- SRC:  4235 IF A=1 THEN GO TO 4250
+99002 4235                                                   ; --  TCO_LINE
+21030 V(a) C(1) B(=)                                         ; --  TK_IF
+11029 4250                                                   ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  4240 GO SUB 4500: IF BASE>=FINAL OR BASE<>FINAL-1 OR A$(A,CX+1,2)=A$(A-1,CX+1,2) THEN LET A$(A,CX+1)="  ": RETURN
+99002 4240                                                   ; --  TCO_LINE
+11028 4500                                                   ; --  TK_GOSUB
+21030 V(base) V(final) B(>=) V(base) V(final) C(1) B(-) B(<>) B(OR) V(a$,3) V(a) V(cx) C(1) B(+) C(2) I(3) V(a$,3) V(a) C(1) B(-) V(cx) C(1) B(+) C(2) I(3) B(=) B(OR)
+                                                             ; --  TK_IF
+21032 V(a$) V(a) V(cx) C(1) B(+) I(2) A(=) C("  ")           ; --  TK_LET
+11037                                                        ; --  TK_RETURN
+99001                                                        ; --  TCO_EOL
+-- SRC:  4250 LET C=C-1
+99002 4250                                                   ; --  TCO_LINE
+21032 V(c) A(=) V(c) C(1) B(-)                               ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  4260 LET CXF=CX
+99002 4260                                                   ; --  TCO_LINE
+21032 V(cxf) A(=) V(cx)                                      ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  4270 GO SUB 700
+99002 4270                                                   ; --  TCO_LINE
+11028 700                                                    ; --  TK_GOSUB
+99001                                                        ; --  TCO_EOL
+-- SRC:  4280 GO SUB 3960
+99002 4280                                                   ; --  TCO_LINE
+11028 3960                                                   ; --  TK_GOSUB
+99001                                                        ; --  TCO_EOL
+-- SRC:  4290 RETURN
+99002 4290                                                   ; --  TCO_LINE
+11037                                                        ; --  TK_RETURN
+99001                                                        ; --  TCO_EOL
+-- SRC:  4300 IF INKEY$="O" OR INKEY$="C" OR INKEY$="E" OR INKEY$="B" THEN GO TO 4320
+99002 4300                                                   ; --  TCO_LINE
+21030 B(=) F(TK_INKEY_S,1) C("O") B(=) F(TK_INKEY_S,1) B(OR) C("C") B(=) F(TK_INKEY_S,1) B(OR) C("E") B(=) F(TK_INKEY_S,1) B(OR) C("B")
+                                                             ; --  TK_IF
+11029 4320                                                   ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  4310 GO TO 4300
+99002 4310                                                   ; --  TCO_LINE
+11029 4300                                                   ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  4320 LET X=CX
+99002 4320                                                   ; --  TCO_LINE
+21032 V(x) A(=) V(cx)                                        ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  4330 GO SUB 1500: IF A=11 THEN IF A$(A,CX+1)<>"  " THEN RETURN
+99002 4330                                                   ; --  TCO_LINE
+11028 1500                                                   ; --  TK_GOSUB
+21030 V(a) C(11) B(=)                                        ; --  TK_IF
+21030 V(a$,2) V(a) V(cx) C(1) B(+) I(2) C("  ") B(<>)        ; --  TK_IF
+11037                                                        ; --  TK_RETURN
+99001                                                        ; --  TCO_EOL
+-- SRC:  4340 LET A$(A,CX+1)=B$(C)
+99002 4340                                                   ; --  TCO_LINE
+21032 V(a$) V(a) V(cx) C(1) B(+) I(2) A(=) V(b$,1) V(c) I(1)
+                                                             ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  4350 GO SUB 2000
+99002 4350                                                   ; --  TCO_LINE
+11028 2000                                                   ; --  TK_GOSUB
+99001                                                        ; --  TCO_EOL
+-- SRC:  4360 IF R$(R)=B$(C) OR O$(O)=B$(C) OR E$(E)=B$(C) OR S$(S)=B$(C) THEN LET C=C-1: GO SUB 3980: RETURN
+99002 4360                                                   ; --  TCO_LINE
+21030 V(r$,1) V(r) I(1) V(b$,1) V(c) I(1) B(=) V(o$,1) V(o) I(1) V(b$,1) V(c) I(1) B(=) B(OR) V(e$,1) V(e) I(1) V(b$,1) V(c) I(1) B(=) B(OR) V(s$,1) V(s) I(1) V(b$,1) V(c) I(1) B(=) B(OR)
+                                                             ; --  TK_IF
+21032 V(c) A(=) V(c) C(1) B(-)                               ; --  TK_LET
+11028 3980                                                   ; --  TK_GOSUB
+11037                                                        ; --  TK_RETURN
+99001                                                        ; --  TCO_EOL
+-- SRC:  4370 LET A$(A,CX+1)="  "
+99002 4370                                                   ; --  TCO_LINE
+21032 V(a$) V(a) V(cx) C(1) B(+) I(2) A(=) C("  ")           ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  4380 GO TO 4000
+99002 4380                                                   ; --  TCO_LINE
+11029 4000                                                   ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  4500 LET A$(A,CX+1)=B$(C)
+99002 4500                                                   ; --  TCO_LINE
+21032 V(a$) V(a) V(cx) C(1) B(+) I(2) A(=) V(b$,1) V(c) I(1)
+                                                             ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  4510 LET FILAB=A
+99002 4510                                                   ; --  TCO_LINE
+21032 V(filab) A(=) V(a)                                     ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  4520 LET CXF=CX
+99002 4520                                                   ; --  TCO_LINE
+21032 V(cxf) A(=) V(cx)                                      ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  4530 LET CXB=CX
+99002 4530                                                   ; --  TCO_LINE
+21032 V(cxb) A(=) V(cx)                                      ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  4540 GO SUB 1300
+99002 4540                                                   ; --  TCO_LINE
+11028 1300                                                   ; --  TK_GOSUB
+99001                                                        ; --  TCO_EOL
+-- SRC:  4550 RETURN
+99002 4550                                                   ; --  TCO_LINE
+11037                                                        ; --  TK_RETURN
+99001                                                        ; --  TCO_EOL
+-- SRC:  5000 IF INKEY$="T" THEN GO TO 5100
+99002 5000                                                   ; --  TCO_LINE
+21030 B(=) F(TK_INKEY_S,1) C("T")                            ; --  TK_IF
+11029 5100                                                   ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  5010 IF INKEY$="O" OR INKEY$="C" OR INKEY$="E" OR INKEY$="B" THEN GO TO 5200
+99002 5010                                                   ; --  TCO_LINE
+21030 B(=) F(TK_INKEY_S,1) C("O") B(=) F(TK_INKEY_S,1) B(OR) C("C") B(=) F(TK_INKEY_S,1) B(OR) C("E") B(=) F(TK_INKEY_S,1) B(OR) C("B")
+                                                             ; --  TK_IF
+11029 5200                                                   ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  5020 GO TO 5000
+99002 5020                                                   ; --  TCO_LINE
+11029 5000                                                   ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  5100 GO SUB 900
+99002 5100                                                   ; --  TCO_LINE
+11028 900                                                    ; --  TK_GOSUB
+99001                                                        ; --  TCO_EOL
+-- SRC:  5110 GO SUB 800
+99002 5110                                                   ; --  TCO_LINE
+11028 800                                                    ; --  TK_GOSUB
+99001                                                        ; --  TCO_EOL
+-- SRC:  5120 IF INKEY$<>"1" THEN GO TO 5100
+99002 5120                                                   ; --  TCO_LINE
+21030 B(<>) F(TK_INKEY_S,1) C("1")                           ; --  TK_IF
+11029 5100                                                   ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  5130 LET X=CX
+99002 5130                                                   ; --  TCO_LINE
+21032 V(x) A(=) V(cx)                                        ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  5140 GO SUB 1500: IF A=11 AND A$(A,CX+1)<>"  " THEN PRINT AT 16,24;"MONTON": RETURN
+99002 5140                                                   ; --  TCO_LINE
+11028 1500                                                   ; --  TK_GOSUB
+21030 V(a) C(11) B(=) V(a$,2) V(a) V(cx) C(1) B(+) I(2) C("  ") B(<>) B(AND)
+                                                             ; --  TK_IF
+21035 16001,P,C(16) D(,) C(24)                               ; --  TK_PRINT TK_AT
+21035 17001,N,C("MONTON")                                    ; --  TK_PRINT TES_NUMBER
+11037                                                        ; --  TK_RETURN
+99001                                                        ; --  TCO_EOL
+-- SRC:  5150 IF A=1 THEN LET A$(A,CX+1)=M$(M-1): GO TO 5160
+99002 5150                                                   ; --  TCO_LINE
+21030 V(a) C(1) B(=)                                         ; --  TK_IF
+21032 V(a$) V(a) V(cx) C(1) B(+) I(2) A(=) V(m$,1) V(m) C(1) B(-) I(1)
+                                                             ; --  TK_LET
+11029 5160                                                   ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  5155 GO SUB 5500: IF BASE>=FINAL OR BASE<>FINAL-1 OR A$(A,CX+1,2)=A$(A-1,CX+1,2) THEN LET A$(A,CX+1)="  ": GO TO 5320
+99002 5155                                                   ; --  TCO_LINE
+11028 5500                                                   ; --  TK_GOSUB
+21030 V(base) V(final) B(>=) V(base) V(final) C(1) B(-) B(<>) B(OR) V(a$,3) V(a) V(cx) C(1) B(+) C(2) I(3) V(a$,3) V(a) C(1) B(-) V(cx) C(1) B(+) C(2) I(3) B(=) B(OR)
+                                                             ; --  TK_IF
+21032 V(a$) V(a) V(cx) C(1) B(+) I(2) A(=) C("  ")           ; --  TK_LET
+11029 5320                                                   ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  5160 LET M=M-1
+99002 5160                                                   ; --  TCO_LINE
+21032 V(m) A(=) V(m) C(1) B(-)                               ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  5170 LET CXF=CX
+99002 5170                                                   ; --  TCO_LINE
+21032 V(cxf) A(=) V(cx)                                      ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  5180 GO SUB 700
+99002 5180                                                   ; --  TCO_LINE
+11028 700                                                    ; --  TK_GOSUB
+99001                                                        ; --  TCO_EOL
+-- SRC:  5190 GO TO 5300
+99002 5190                                                   ; --  TCO_LINE
+11029 5300                                                   ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  5200 IF INKEY$="O" OR INKEY$="C" OR INKEY$="E" OR INKEY$="B" THEN GO TO 5220
+99002 5200                                                   ; --  TCO_LINE
+21030 B(=) F(TK_INKEY_S,1) C("O") B(=) F(TK_INKEY_S,1) B(OR) C("C") B(=) F(TK_INKEY_S,1) B(OR) C("E") B(=) F(TK_INKEY_S,1) B(OR) C("B")
+                                                             ; --  TK_IF
+11029 5220                                                   ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  5210 GO TO 5200
+99002 5210                                                   ; --  TCO_LINE
+11029 5200                                                   ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  5220 LET X=CX
+99002 5220                                                   ; --  TCO_LINE
+21032 V(x) A(=) V(cx)                                        ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  5230 GO SUB 1500
+99002 5230                                                   ; --  TCO_LINE
+11028 1500                                                   ; --  TK_GOSUB
+99001                                                        ; --  TCO_EOL
+-- SRC:  5240 LET A$(A,CX+1)=M$(M-1)
+99002 5240                                                   ; --  TCO_LINE
+21032 V(a$) V(a) V(cx) C(1) B(+) I(2) A(=) V(m$,1) V(m) C(1) B(-) I(1)
+                                                             ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  5250 GO SUB 2000
+99002 5250                                                   ; --  TCO_LINE
+11028 2000                                                   ; --  TK_GOSUB
+99001                                                        ; --  TCO_EOL
+-- SRC:  5260 IF R$(R)=M$(M-1) OR O$(O)=M$(M-1) OR E$(E)=M$(M-1) OR S$(S)=M$(M-1) THEN LET M=M-1: LET A$(A,CX+1)="  ": GO TO 5300
+99002 5260                                                   ; --  TCO_LINE
+21030 V(r$,1) V(r) I(1) V(m$,1) V(m) C(1) B(-) I(1) B(=) V(o$,1) V(o) I(1) V(m$,1) V(m) C(1) B(-) I(1) B(=) B(OR) V(e$,1) V(e) I(1) V(m$,1) V(m) C(1) B(-) I(1) B(=) B(OR) V(s$,1) V(s) I(1) V(m$,1) V(m) C(1) B(-) I(1) B(=) B(OR)
+                                                             ; --  TK_IF
+21032 V(m) A(=) V(m) C(1) B(-)                               ; --  TK_LET
+21032 V(a$) V(a) V(cx) C(1) B(+) I(2) A(=) C("  ")           ; --  TK_LET
+11029 5300                                                   ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  5270 GO TO 5320: LET A$(A,CX+1)="  "
+99002 5270                                                   ; --  TCO_LINE
+11029 5320                                                   ; --  TK_GOTO
+21032 V(a$) V(a) V(cx) C(1) B(+) I(2) A(=) C("  ")           ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  5280 RETURN
+99002 5280                                                   ; --  TCO_LINE
+11037                                                        ; --  TK_RETURN
+99001                                                        ; --  TCO_EOL
+-- SRC:  5300 LET M$(M)="  ": IF M=1 THEN PRINT AT 18,24;"  ": GO TO 5320
+99002 5300                                                   ; --  TCO_LINE
+21032 V(m$) V(m) I(1) A(=) C("  ")                           ; --  TK_LET
+21030 V(m) C(1) B(=)                                         ; --  TK_IF
+21035 16001,P,C(18) D(,) C(24)                               ; --  TK_PRINT TK_AT
+21035 17001,N,C("  ")                                        ; --  TK_PRINT TES_NUMBER
+11029 5320                                                   ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  5310 PRINT AT 18,24;M$(M-1)
+99002 5310                                                   ; --  TCO_LINE
+21035 16001,P,C(18) D(,) C(24)                               ; --  TK_PRINT TK_AT
+21035 21035,N,V(m$,1) V(m) C(1) B(-) I(1)                    ; --  TK_PRINT TK_PRINT
+99001                                                        ; --  TCO_EOL
+-- SRC:  5320 PRINT AT 16,24;"MONTON"
+99002 5320                                                   ; --  TCO_LINE
+21035 16001,P,C(16) D(,) C(24)                               ; --  TK_PRINT TK_AT
+21035 17001,N,C("MONTON")                                    ; --  TK_PRINT TES_NUMBER
+99001                                                        ; --  TCO_EOL
+-- SRC:  5330 RETURN
+99002 5330                                                   ; --  TCO_LINE
+11037                                                        ; --  TK_RETURN
+99001                                                        ; --  TCO_EOL
+-- SRC:  5500 LET A$(A,CX+1)=M$(M-1)
+99002 5500                                                   ; --  TCO_LINE
+21032 V(a$) V(a) V(cx) C(1) B(+) I(2) A(=) V(m$,1) V(m) C(1) B(-) I(1)
+                                                             ; --  TK_LET
+99001                                                        ; --  TCO_EOL
+-- SRC:  5510 GO TO 4510
+99002 5510                                                   ; --  TCO_LINE
+11029 4510                                                   ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  5600 RANDOMIZE USR 5E4: CLS
+99002 5600                                                   ; --  TCO_LINE
+11045                                                        ; --  TK_RANDOMIZE
+99001                                                        ; --  TCO_EOL
+-- SRC:  5610 PRINT AT 0,0;"5..........CURSOR A LA IZQUIERDA"
+99002 5610                                                   ; --  TCO_LINE
+21035 16001,P,C(0) D(,) C(0)                                 ; --  TK_PRINT TK_AT
+21035 17001,N,C("5..........CURSOR A LA IZQUIERDA")          ; --  TK_PRINT TES_NUMBER
+99001                                                        ; --  TCO_EOL
+-- SRC:  5620 PRINT "6..........CURSOR A LA DERECHA"
+99002 5620                                                   ; --  TCO_LINE
+21035 17001,N,C("6..........CURSOR A LA DERECHA")            ; --  TK_PRINT TES_NUMBER
+99001                                                        ; --  TCO_EOL
+-- SRC:  5630 PRINT "0..........COGER UNA CARTA"
+99002 5630                                                   ; --  TCO_LINE
+21035 17001,N,C("0..........COGER UNA CARTA")                ; --  TK_PRINT TES_NUMBER
+99001                                                        ; --  TCO_EOL
+-- SRC:  5640 PRINT "1..........SOLTAR UNA CARTA"
+99002 5640                                                   ; --  TCO_LINE
+21035 17001,N,C("1..........SOLTAR UNA CARTA")               ; --  TK_PRINT TES_NUMBER
+99001                                                        ; --  TCO_EOL
+-- SRC:  5650 PRINT "R..........ROBAR CARTA DEL MAZO"
+99002 5650                                                   ; --  TCO_LINE
+21035 17001,N,C("R..........ROBAR CARTA DEL MAZO")           ; --  TK_PRINT TES_NUMBER
+99001                                                        ; --  TCO_EOL
+-- SRC:  5660 PRINT " M.........PASAR CARTA AL MONTON"
+99002 5660                                                   ; --  TCO_LINE
+21035 17001,N,C(" M.........PASAR CARTA AL MONTON")          ; --  TK_PRINT TES_NUMBER
+99001                                                        ; --  TCO_EOL
+-- SRC:  5670 PRINT " T.........PASAR CARTA A LA MESA"
+99002 5670                                                   ; --  TCO_LINE
+21035 17001,N,C(" T.........PASAR CARTA A LA MESA")          ; --  TK_PRINT TES_NUMBER
+99001                                                        ; --  TCO_EOL
+-- SRC:  5680 PRINT "  1........SOLTAR CARTA EN MESA"
+99002 5680                                                   ; --  TCO_LINE
+21035 17001,N,C("  1........SOLTAR CARTA EN MESA")           ; --  TK_PRINT TES_NUMBER
+99001                                                        ; --  TCO_EOL
+-- SRC:  5690 PRINT " O,C,E,B...PASAR CARTA AL PALO"
+99002 5690                                                   ; --  TCO_LINE
+21035 17001,N,C(" O,C,E,B...PASAR CARTA AL PALO")            ; --  TK_PRINT TES_NUMBER
+99001                                                        ; --  TCO_EOL
+-- SRC:  5700 PRINT "N..........PASA CARTA DEL MONTON"
+99002 5700                                                   ; --  TCO_LINE
+21035 17001,N,C("N..........PASA CARTA DEL MONTON")          ; --  TK_PRINT TES_NUMBER
+99001                                                        ; --  TCO_EOL
+-- SRC:  5710 PRINT " T.........A LA MESA"
+99002 5710                                                   ; --  TCO_LINE
+21035 17001,N,C(" T.........A LA MESA")                      ; --  TK_PRINT TES_NUMBER
+99001                                                        ; --  TCO_EOL
+-- SRC:  5720 PRINT "  1........SOLTAR CARTA EN MESA"
+99002 5720                                                   ; --  TCO_LINE
+21035 17001,N,C("  1........SOLTAR CARTA EN MESA")           ; --  TK_PRINT TES_NUMBER
+99001                                                        ; --  TCO_EOL
+-- SRC:  5730 PRINT " O,C,E,B...AL PALO"
+99002 5730                                                   ; --  TCO_LINE
+21035 17001,N,C(" O,C,E,B...AL PALO")                        ; --  TK_PRINT TES_NUMBER
+99001                                                        ; --  TCO_EOL
+-- SRC:  5740 PRINT "P..........PASA CARTA DEL PALO"
+99002 5740                                                   ; --  TCO_LINE
+21035 17001,N,C("P..........PASA CARTA DEL PALO")            ; --  TK_PRINT TES_NUMBER
+99001                                                        ; --  TCO_EOL
+-- SRC:  5750 PRINT " T.........A LA MESA"
+99002 5750                                                   ; --  TCO_LINE
+21035 17001,N,C(" T.........A LA MESA")                      ; --  TK_PRINT TES_NUMBER
+99001                                                        ; --  TCO_EOL
+-- SRC:  5760 PRINT "  1........SOLTAR CARTA EN MESA"
+99002 5760                                                   ; --  TCO_LINE
+21035 17001,N,C("  1........SOLTAR CARTA EN MESA")           ; --  TK_PRINT TES_NUMBER
+99001                                                        ; --  TCO_EOL
+-- SRC:  5770 PRINT "Q..........RENDIRSE"
+99002 5770                                                   ; --  TCO_LINE
+21035 17001,N,C("Q..........RENDIRSE")                       ; --  TK_PRINT TES_NUMBER
+99001                                                        ; --  TCO_EOL
+-- SRC:  5780 PRINT AT 21,0; FLASH 1;"PULSA UNA TECLA PARA SEGUIR."; FLASH 0
+99002 5780                                                   ; --  TCO_LINE
+21035 16001,P,C(21) D(,) C(0)                                ; --  TK_PRINT TK_AT
+21035 16603,P,C(1)                                           ; --  TK_PRINT TK_FLASH
+21035 17001,P,C("PULSA UNA TECLA PARA SEGUIR.")              ; --  TK_PRINT TES_NUMBER
+21035 16603,N,C(0)                                           ; --  TK_PRINT TK_FLASH
+99001                                                        ; --  TCO_EOL
+-- SRC:  5790 PAUSE 0
+99002 5790                                                   ; --  TCO_LINE
+11034 C(0)                                                   ; --  TK_PAUSE
+99001                                                        ; --  TCO_EOL
+-- SRC:  5800 RANDOMIZE USR 50100
+99002 5800                                                   ; --  TCO_LINE
+11045                                                        ; --  TK_RANDOMIZE
+99001                                                        ; --  TCO_EOL
+-- SRC:  5810 RETURN
+99002 5810                                                   ; --  TCO_LINE
+11037                                                        ; --  TK_RETURN
+99001                                                        ; --  TCO_EOL
+-- SRC:  5900 DATA 33,0,64,17,214,216,1,0,27,237,176,201
+99002 5900                                                   ; --  TCO_LINE
+21052 C(33) , C(0) , C(64) , C(17) , C(214) , C(216) , C(1) , C(0) , C(27) , C(237) , C(176) , C(201)
+                                                             ; --  TK_DATA
+99001                                                        ; --  TCO_EOL
+-- SRC:  5910 DATA 33,214,216,17,0,64,1,0,27,237,176,201
+99002 5910                                                   ; --  TCO_LINE
+21052 C(33) , C(214) , C(216) , C(17) , C(0) , C(64) , C(1) , C(0) , C(27) , C(237) , C(176) , C(201)
+                                                             ; --  TK_DATA
+99001                                                        ; --  TCO_EOL
+99000                                                        ; --  TCO_EOF

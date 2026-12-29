@@ -232,8 +232,8 @@ Public Module QLGenerator
         ' Ej: C(6), V(A), F(SIN,1), B(+,...)
         If valor.Length >= 3 AndAlso Char.IsLetter(valor(0)) AndAlso valor(1) = "("c AndAlso valor(valor.Length - 1) = ")"c Then
             Try
-                Dim rpn = RPN.ParseRPN(valor)
-                Return RPN.RPNToInfix(rpn)
+                Dim aux = RPN.ParseRPN(valor)
+                Return RPN.RPNToInfix(aux)
             Catch
                 Return valor
             End Try

@@ -1,4 +1,4 @@
-IRS 1.0 (Generado 25/05/2026 11:41:49)
+IRS 1.0 (Generado 29/12/2026 12:39:03)
 -- SRC:  15 REM *******************
 99002 15                                                     ; --  TCO_LINE
 21036 *******************                                    ; --  TK_REM
@@ -37,59 +37,59 @@ IRS 1.0 (Generado 25/05/2026 11:41:49)
 99001                                                        ; --  TCO_EOL
 -- SRC:  25 BORDER 6: PAPER 2: INK 6: CLS
 99002 25                                                     ; --  TCO_LINE
-13600 C(6)                                                   ; --  TK_BORDER
-16607 C(2)                                                   ; --  TK_PAPER
-16604 C(6)                                                   ; --  TK_INK
+13700 C(6)                                                   ; --  TK_BORDER
+16707 C(2)                                                   ; --  TK_PAPER
+16704 C(6)                                                   ; --  TK_INK
 11021                                                        ; --  TK_CLS
 99001                                                        ; --  TCO_EOL
 -- SRC:  40 PRINT AT 5,5;"I N S T R U C C I O N E S"
 99002 40                                                     ; --  TCO_LINE
-21035 16001,P,C(5) M(,) C(5)                                 ; --  TK_PRINT TK_AT
+21035 16001,P,C(5) D(,) C(5)                                 ; --  TK_PRINT TK_AT
 21035 17001,N,C("I N S T R U C C I O N E S")                 ; --  TK_PRINT TES_NUMBER
 99001                                                        ; --  TCO_EOL
 -- SRC:  45 PRINT AT 7,0;"Tienes 500 pts. inicialmente."
 99002 45                                                     ; --  TCO_LINE
-21035 16001,P,C(7) M(,) C(0)                                 ; --  TK_PRINT TK_AT
+21035 16001,P,C(7) D(,) C(0)                                 ; --  TK_PRINT TK_AT
 21035 17001,N,C("Tienes 500 pts. inicialmente.")             ; --  TK_PRINT TES_NUMBER
 99001                                                        ; --  TCO_EOL
 -- SRC:  50 PRINT AT 8,0;"Puedes jugar cualquier cantidad."
 99002 50                                                     ; --  TCO_LINE
-21035 16001,P,C(8) M(,) C(0)                                 ; --  TK_PRINT TK_AT
+21035 16001,P,C(8) D(,) C(0)                                 ; --  TK_PRINT TK_AT
 21035 17001,N,C("Puedes jugar cualquier cantidad.")          ; --  TK_PRINT TES_NUMBER
 99001                                                        ; --  TCO_EOL
 -- SRC:  55 PRINT AT 9,0;"Si coinciden dos 1as. capitales"
 99002 55                                                     ; --  TCO_LINE
-21035 16001,P,C(9) M(,) C(0)                                 ; --  TK_PRINT TK_AT
+21035 16001,P,C(9) D(,) C(0)                                 ; --  TK_PRINT TK_AT
 21035 17001,N,C("Si coinciden dos 1as. capitales")           ; --  TK_PRINT TES_NUMBER
 99001                                                        ; --  TCO_EOL
 -- SRC:  60 PRINT AT 11,3;"Multiplicas tu apuesta por 3"
 99002 60                                                     ; --  TCO_LINE
-21035 16001,P,C(11) M(,) C(3)                                ; --  TK_PRINT TK_AT
+21035 16001,P,C(11) D(,) C(3)                                ; --  TK_PRINT TK_AT
 21035 17001,N,C("Multiplicas tu apuesta por 3")              ; --  TK_PRINT TES_NUMBER
 99001                                                        ; --  TCO_EOL
 -- SRC:  65 PRINT AT 13,0;"Si coinciden tres capitales"
 99002 65                                                     ; --  TCO_LINE
-21035 16001,P,C(13) M(,) C(0)                                ; --  TK_PRINT TK_AT
+21035 16001,P,C(13) D(,) C(0)                                ; --  TK_PRINT TK_AT
 21035 17001,N,C("Si coinciden tres capitales")               ; --  TK_PRINT TES_NUMBER
 99001                                                        ; --  TCO_EOL
 -- SRC:  70 PRINT AT 15,3;"Multiplicas apuesta por 10"
 99002 70                                                     ; --  TCO_LINE
-21035 16001,P,C(15) M(,) C(3)                                ; --  TK_PRINT TK_AT
+21035 16001,P,C(15) D(,) C(3)                                ; --  TK_PRINT TK_AT
 21035 17001,N,C("Multiplicas apuesta por 10")                ; --  TK_PRINT TES_NUMBER
 99001                                                        ; --  TCO_EOL
 -- SRC:  75 PRINT AT 17,0;"En otro caso,pierdes lo apostado"
 99002 75                                                     ; --  TCO_LINE
-21035 16001,P,C(17) M(,) C(0)                                ; --  TK_PRINT TK_AT
+21035 16001,P,C(17) D(,) C(0)                                ; --  TK_PRINT TK_AT
 21035 17001,N,C("En otro caso,pierdes lo apostado")          ; --  TK_PRINT TES_NUMBER
 99001                                                        ; --  TCO_EOL
 -- SRC:  80 PRINT AT 19,10;" ahora... S U E R T E"
 99002 80                                                     ; --  TCO_LINE
-21035 16001,P,C(19) M(,) C(10)                               ; --  TK_PRINT TK_AT
+21035 16001,P,C(19) D(,) C(10)                               ; --  TK_PRINT TK_AT
 21035 17001,N,C(" ahora... S U E R T E")                     ; --  TK_PRINT TES_NUMBER
 99001                                                        ; --  TCO_EOL
 -- SRC:  290 INK 5
 99002 290                                                    ; --  TCO_LINE
-16604 C(5)                                                   ; --  TK_INK
+16704 C(5)                                                   ; --  TK_INK
 99001                                                        ; --  TCO_EOL
 -- SRC:  300 PRINT #1;" pulsa una tecla para continuar"
 99002 300                                                    ; --  TCO_LINE
@@ -98,7 +98,7 @@ IRS 1.0 (Generado 25/05/2026 11:41:49)
 99001                                                        ; --  TCO_EOL
 -- SRC:  310 IF INKEY$<>"" THEN GO TO 500
 99002 310                                                    ; --  TCO_LINE
-21030 B(<>) F(TK_INKEY_S,1) C("")                            ; --  TK_IF
+21030 F(TK_INKEY_S) C("") B(<>)                              ; --  TK_IF
 11029 500                                                    ; --  TK_GOTO
 99001                                                        ; --  TCO_EOL
 -- SRC:  320 GO TO 310
@@ -124,19 +124,19 @@ IRS 1.0 (Generado 25/05/2026 11:41:49)
 99001                                                        ; --  TCO_EOL
 -- SRC:  1005 INK 5: PAPER 0: BEEP .2,0: CLS
 99002 1005                                                   ; --  TCO_LINE
-16604 C(5)                                                   ; --  TK_INK
-16607 C(0)                                                   ; --  TK_PAPER
-33004 C(0.2) , C(0)                                          ; --  TK_BEEP
+16704 C(5)                                                   ; --  TK_INK
+16707 C(0)                                                   ; --  TK_PAPER
+33004 C(0.2) C(0) S(2)                                       ; --  TK_BEEP
 11021                                                        ; --  TK_CLS
 99001                                                        ; --  TCO_EOL
 -- SRC:  1010 CLS: PRINT AT 15,3;"Dispones de: ";dinero;" pesetas.": BEEP .3,0
 99002 1010                                                   ; --  TCO_LINE
 11021                                                        ; --  TK_CLS
-21035 16001,P,C(15) M(,) C(3)                                ; --  TK_PRINT TK_AT
+21035 16001,P,C(15) D(,) C(3)                                ; --  TK_PRINT TK_AT
 21035 17001,P,C("Dispones de: ")                             ; --  TK_PRINT TES_NUMBER
 21035 17000,P,V(dinero)                                      ; --  TK_PRINT TES_IDENT
 21035 17001,N,C(" pesetas.")                                 ; --  TK_PRINT TES_NUMBER
-33004 C(0.3) , C(0)                                          ; --  TK_BEEP
+33004 C(0.3) C(0) S(2)                                       ; --  TK_BEEP
 99001                                                        ; --  TCO_EOL
 -- SRC:  1015 INPUT "Cuanto apuestas esta vez? ";apuesta
 99002 1015                                                   ; --  TCO_LINE
@@ -155,9 +155,9 @@ IRS 1.0 (Generado 25/05/2026 11:41:49)
 99001                                                        ; --  TCO_EOL
 -- SRC:  1050 PRINT AT 17,3;"Veamos que suerte tienes               ": BEEP .2,5
 99002 1050                                                   ; --  TCO_LINE
-21035 16001,P,C(17) M(,) C(3)                                ; --  TK_PRINT TK_AT
+21035 16001,P,C(17) D(,) C(3)                                ; --  TK_PRINT TK_AT
 21035 17001,N,C("Veamos que suerte tienes               ")   ; --  TK_PRINT TES_NUMBER
-33004 C(0.2) , C(5)                                          ; --  TK_BEEP
+33004 C(0.2) C(5) S(2)                                       ; --  TK_BEEP
 99001                                                        ; --  TCO_EOL
 -- SRC:  1055 PAUSE 100
 99002 1055                                                   ; --  TCO_LINE
@@ -177,41 +177,41 @@ IRS 1.0 (Generado 25/05/2026 11:41:49)
 99001                                                        ; --  TCO_EOL
 -- SRC:  1065 PLOT 10,120: DRAW 0,20: DRAW 60,0: DRAW 0,-20: DRAW -60,0
 99002 1065                                                   ; --  TCO_LINE
-13703 C(10) , C(120)                                         ; --  TK_PLOT
-13702 C(0) , C(20)                                           ; --  TK_DRAW
-13702 C(60) , C(0)                                           ; --  TK_DRAW
-13702 C(0) , C(20) U(UNARY_MINUS)                            ; --  TK_DRAW
-13702 C(60) U(UNARY_MINUS) , C(0)                            ; --  TK_DRAW
+13803 C(10) C(120) S(2)                                      ; --  TK_PLOT
+13802 C(0) C(20) S(2)                                        ; --  TK_DRAW
+13802 C(60) C(0) S(2)                                        ; --  TK_DRAW
+13802 C(0) C(20) U(UNARY_MINUS) S(2)                         ; --  TK_DRAW
+13802 C(60) U(UNARY_MINUS) C(0) S(2)                         ; --  TK_DRAW
 99001                                                        ; --  TCO_EOL
 -- SRC:  1070 PLOT 90,120: DRAW 0,20: DRAW 60,0: DRAW 0,-20: DRAW -60,0
 99002 1070                                                   ; --  TCO_LINE
-13703 C(90) , C(120)                                         ; --  TK_PLOT
-13702 C(0) , C(20)                                           ; --  TK_DRAW
-13702 C(60) , C(0)                                           ; --  TK_DRAW
-13702 C(0) , C(20) U(UNARY_MINUS)                            ; --  TK_DRAW
-13702 C(60) U(UNARY_MINUS) , C(0)                            ; --  TK_DRAW
+13803 C(90) C(120) S(2)                                      ; --  TK_PLOT
+13802 C(0) C(20) S(2)                                        ; --  TK_DRAW
+13802 C(60) C(0) S(2)                                        ; --  TK_DRAW
+13802 C(0) C(20) U(UNARY_MINUS) S(2)                         ; --  TK_DRAW
+13802 C(60) U(UNARY_MINUS) C(0) S(2)                         ; --  TK_DRAW
 99001                                                        ; --  TCO_EOL
 -- SRC:  1075 PLOT 170,120: DRAW 0,20: DRAW 60,0: DRAW 0,-20: DRAW -60,0
 99002 1075                                                   ; --  TCO_LINE
-13703 C(170) , C(120)                                        ; --  TK_PLOT
-13702 C(0) , C(20)                                           ; --  TK_DRAW
-13702 C(60) , C(0)                                           ; --  TK_DRAW
-13702 C(0) , C(20) U(UNARY_MINUS)                            ; --  TK_DRAW
-13702 C(60) U(UNARY_MINUS) , C(0)                            ; --  TK_DRAW
+13803 C(170) C(120) S(2)                                     ; --  TK_PLOT
+13802 C(0) C(20) S(2)                                        ; --  TK_DRAW
+13802 C(60) C(0) S(2)                                        ; --  TK_DRAW
+13802 C(0) C(20) U(UNARY_MINUS) S(2)                         ; --  TK_DRAW
+13802 C(60) U(UNARY_MINUS) C(0) S(2)                         ; --  TK_DRAW
 99001                                                        ; --  TCO_EOL
 -- SRC:  1080 PRINT AT 5,2;c$
 99002 1080                                                   ; --  TCO_LINE
-21035 16001,P,C(5) M(,) C(2)                                 ; --  TK_PRINT TK_AT
+21035 16001,P,C(5) D(,) C(2)                                 ; --  TK_PRINT TK_AT
 21035 17000,N,V(c$)                                          ; --  TK_PRINT TES_IDENT
 99001                                                        ; --  TCO_EOL
 -- SRC:  1085 PRINT AT 5,12;p$
 99002 1085                                                   ; --  TCO_LINE
-21035 16001,P,C(5) M(,) C(12)                                ; --  TK_PRINT TK_AT
+21035 16001,P,C(5) D(,) C(12)                                ; --  TK_PRINT TK_AT
 21035 17000,N,V(p$)                                          ; --  TK_PRINT TES_IDENT
 99001                                                        ; --  TCO_EOL
 -- SRC:  1090 PRINT AT 5,22;k$
 99002 1090                                                   ; --  TCO_LINE
-21035 16001,P,C(5) M(,) C(22)                                ; --  TK_PRINT TK_AT
+21035 16001,P,C(5) D(,) C(22)                                ; --  TK_PRINT TK_AT
 21035 17000,N,V(k$)                                          ; --  TK_PRINT TES_IDENT
 99001                                                        ; --  TCO_EOL
 -- SRC:  1092 PAUSE 50
@@ -230,9 +230,9 @@ IRS 1.0 (Generado 25/05/2026 11:41:49)
 99001                                                        ; --  TCO_EOL
 -- SRC:  1120 PRINT AT 17,1;"Enhorabuena, solo fallaste una!         ": BEEP .2,0
 99002 1120                                                   ; --  TCO_LINE
-21035 16001,P,C(17) M(,) C(1)                                ; --  TK_PRINT TK_AT
+21035 16001,P,C(17) D(,) C(1)                                ; --  TK_PRINT TK_AT
 21035 17001,N,C("Enhorabuena, solo fallaste una!         ")  ; --  TK_PRINT TES_NUMBER
-33004 C(0.2) , C(0)                                          ; --  TK_BEEP
+33004 C(0.2) C(0) S(2)                                       ; --  TK_BEEP
 99001                                                        ; --  TCO_EOL
 -- SRC:  1125 PAUSE 100
 99002 1125                                                   ; --  TCO_LINE
@@ -252,10 +252,10 @@ IRS 1.0 (Generado 25/05/2026 11:41:49)
 99001                                                        ; --  TCO_EOL
 -- SRC:  1500 PRINT AT 17,1;"Maravilloso, diste en la diana!          ": BEEP .2,5
 99002 1500                                                   ; --  TCO_LINE
-21035 16001,P,C(17) M(,) C(1)                                ; --  TK_PRINT TK_AT
+21035 16001,P,C(17) D(,) C(1)                                ; --  TK_PRINT TK_AT
 21035 17001,N,C("Maravilloso, diste en la diana!          ")
                                                              ; --  TK_PRINT TES_NUMBER
-33004 C(0.2) , C(5)                                          ; --  TK_BEEP
+33004 C(0.2) C(5) S(2)                                       ; --  TK_BEEP
 99001                                                        ; --  TCO_EOL
 -- SRC:  1505 PAUSE 100
 99002 1505                                                   ; --  TCO_LINE
@@ -268,9 +268,9 @@ IRS 1.0 (Generado 25/05/2026 11:41:49)
 99001                                                        ; --  TCO_EOL
 -- SRC:  2000 PRINT AT 17,1;"Lo siento,no hubo suerte,repite": BEEP .3,0
 99002 2000                                                   ; --  TCO_LINE
-21035 16001,P,C(17) M(,) C(1)                                ; --  TK_PRINT TK_AT
+21035 16001,P,C(17) D(,) C(1)                                ; --  TK_PRINT TK_AT
 21035 17001,N,C("Lo siento,no hubo suerte,repite")           ; --  TK_PRINT TES_NUMBER
-33004 C(0.3) , C(0)                                          ; --  TK_BEEP
+33004 C(0.3) C(0) S(2)                                       ; --  TK_BEEP
 99001                                                        ; --  TCO_EOL
 -- SRC:  2005 PAUSE 150
 99002 2005                                                   ; --  TCO_LINE
@@ -291,12 +291,12 @@ IRS 1.0 (Generado 25/05/2026 11:41:49)
 99001                                                        ; --  TCO_EOL
 -- SRC:  2110 PRINT AT 18,0;"Ademas, dejas de jugar"
 99002 2110                                                   ; --  TCO_LINE
-21035 16001,P,C(18) M(,) C(0)                                ; --  TK_PRINT TK_AT
+21035 16001,P,C(18) D(,) C(0)                                ; --  TK_PRINT TK_AT
 21035 17001,N,C("Ademas, dejas de jugar")                    ; --  TK_PRINT TES_NUMBER
 99001                                                        ; --  TCO_EOL
 -- SRC:  2120 PRINT AT 19,0;"Te quedaste sin nada"
 99002 2120                                                   ; --  TCO_LINE
-21035 16001,P,C(19) M(,) C(0)                                ; --  TK_PRINT TK_AT
+21035 16001,P,C(19) D(,) C(0)                                ; --  TK_PRINT TK_AT
 21035 17001,N,C("Te quedaste sin nada")                      ; --  TK_PRINT TES_NUMBER
 99001                                                        ; --  TCO_EOL
 -- SRC:  2121 FOR m=1 TO 20
@@ -305,7 +305,7 @@ IRS 1.0 (Generado 25/05/2026 11:41:49)
 99001                                                        ; --  TCO_EOL
 -- SRC:  2122 BEEP .2,2
 99002 2122                                                   ; --  TCO_LINE
-33004 C(0.2) , C(2)                                          ; --  TK_BEEP
+33004 C(0.2) C(2) S(2)                                       ; --  TK_BEEP
 99001                                                        ; --  TCO_EOL
 -- SRC:  2123 NEXT m
 99002 2123                                                   ; --  TCO_LINE

@@ -1,4 +1,4 @@
-TKZ 1.0 (Generado 25/05/2026 11:14:05)
+TKZ 1.0 (Generado 29/12/2026 12:39:03)
 -- SRC:  15 REM *******************
 99002 [1,1] 15                                               ; -- TCO_LINE
 21036 [1,4]                                                  ; -- TK_REM
@@ -46,13 +46,13 @@ TKZ 1.0 (Generado 25/05/2026 11:14:05)
 99001 [9,0]                                                  ; -- TCO_EOL
 -- SRC:  25 BORDER 6: PAPER 2: INK 6: CLS
 99002 [10,1] 25                                              ; -- TCO_LINE
-13600 [10,4]                                                 ; -- TK_BORDER
+13700 [10,4]                                                 ; -- TK_BORDER
 17001 [10,11] 6                                              ; -- TES_NUMBER
 15018 [10,12]                                                ; -- TSP_DOSPUNTOS
-16607 [10,14]                                                ; -- TK_PAPER
+16707 [10,14]                                                ; -- TK_PAPER
 17001 [10,20] 2                                              ; -- TES_NUMBER
 15018 [10,21]                                                ; -- TSP_DOSPUNTOS
-16604 [10,23]                                                ; -- TK_INK
+16704 [10,23]                                                ; -- TK_INK
 17001 [10,27] 6                                              ; -- TES_NUMBER
 15018 [10,28]                                                ; -- TSP_DOSPUNTOS
 11021 [10,30]                                                ; -- TK_CLS
@@ -149,7 +149,7 @@ TKZ 1.0 (Generado 25/05/2026 11:14:05)
 99001 [19,0]                                                 ; -- TCO_EOL
 -- SRC:  290 INK 5
 99002 [20,1] 290                                             ; -- TCO_LINE
-16604 [20,5]                                                 ; -- TK_INK
+16704 [20,5]                                                 ; -- TK_INK
 17001 [20,9] 5                                               ; -- TES_NUMBER
 99001 [20,0]                                                 ; -- TCO_EOL
 -- SRC:  300 PRINT #1;" pulsa una tecla para continuar"
@@ -165,10 +165,8 @@ TKZ 1.0 (Generado 25/05/2026 11:14:05)
 21030 [22,5]                                                 ; -- TK_IF
 15020 [0,0] [                                                ; -- TES_INI_PAR
 12433 [22,8]                                                 ; -- TK_INKEY_S
-15020 [0,0] [                                                ; -- TES_INI_PAR
+15021 [0,0] ]                                                ; -- TES_FIN_PAR
 14006 [22,14]                                                ; -- TOP_NE
-15021 [0,0] ]                                                ; -- TES_FIN_PAR
-15021 [0,0] ]                                                ; -- TES_FIN_PAR
 17002 [22,16] :0:""                                          ; -- TES_STRING
 11041 [22,19]                                                ; -- TK_THEN
 11029 [22,24]                                                ; -- TK_GOTO
@@ -205,10 +203,10 @@ TKZ 1.0 (Generado 25/05/2026 11:14:05)
 99001 [27,0]                                                 ; -- TCO_EOL
 -- SRC:  1005 INK 5: PAPER 0: BEEP .2,0: CLS
 99002 [28,1] 1005                                            ; -- TCO_LINE
-16604 [28,6]                                                 ; -- TK_INK
+16704 [28,6]                                                 ; -- TK_INK
 17001 [28,10] 5                                              ; -- TES_NUMBER
 15018 [28,11]                                                ; -- TSP_DOSPUNTOS
-16607 [28,13]                                                ; -- TK_PAPER
+16707 [28,13]                                                ; -- TK_PAPER
 17001 [28,19] 0                                              ; -- TES_NUMBER
 15018 [28,20]                                                ; -- TSP_DOSPUNTOS
 33004 [28,22]                                                ; -- TK_BEEP
@@ -303,28 +301,28 @@ TKZ 1.0 (Generado 25/05/2026 11:14:05)
 99001 [37,0]                                                 ; -- TCO_EOL
 -- SRC:  1065 PLOT 10,120: DRAW 0,20: DRAW 60,0: DRAW 0,-20: DRAW -60,0
 99002 [38,1] 1065                                            ; -- TCO_LINE
-13703 [38,6]                                                 ; -- TK_PLOT
+13803 [38,6]                                                 ; -- TK_PLOT
 17001 [38,11] 10                                             ; -- TES_NUMBER
 15016 [38,13]                                                ; -- TSP_COMA
 17001 [38,14] 120                                            ; -- TES_NUMBER
 15018 [38,17]                                                ; -- TSP_DOSPUNTOS
-13702 [38,19]                                                ; -- TK_DRAW
+13802 [38,19]                                                ; -- TK_DRAW
 17001 [38,24] 0                                              ; -- TES_NUMBER
 15016 [38,25]                                                ; -- TSP_COMA
 17001 [38,26] 20                                             ; -- TES_NUMBER
 15018 [38,28]                                                ; -- TSP_DOSPUNTOS
-13702 [38,30]                                                ; -- TK_DRAW
+13802 [38,30]                                                ; -- TK_DRAW
 17001 [38,35] 60                                             ; -- TES_NUMBER
 15016 [38,37]                                                ; -- TSP_COMA
 17001 [38,38] 0                                              ; -- TES_NUMBER
 15018 [38,39]                                                ; -- TSP_DOSPUNTOS
-13702 [38,41]                                                ; -- TK_DRAW
+13802 [38,41]                                                ; -- TK_DRAW
 17001 [38,46] 0                                              ; -- TES_NUMBER
 15016 [38,47]                                                ; -- TSP_COMA
 14001 [38,48]                                                ; -- TOP_MINUS
 17001 [38,49] 20                                             ; -- TES_NUMBER
 15018 [38,51]                                                ; -- TSP_DOSPUNTOS
-13702 [38,53]                                                ; -- TK_DRAW
+13802 [38,53]                                                ; -- TK_DRAW
 14001 [38,58]                                                ; -- TOP_MINUS
 17001 [38,59] 60                                             ; -- TES_NUMBER
 15016 [38,61]                                                ; -- TSP_COMA
@@ -332,28 +330,28 @@ TKZ 1.0 (Generado 25/05/2026 11:14:05)
 99001 [38,0]                                                 ; -- TCO_EOL
 -- SRC:  1070 PLOT 90,120: DRAW 0,20: DRAW 60,0: DRAW 0,-20: DRAW -60,0
 99002 [39,1] 1070                                            ; -- TCO_LINE
-13703 [39,6]                                                 ; -- TK_PLOT
+13803 [39,6]                                                 ; -- TK_PLOT
 17001 [39,11] 90                                             ; -- TES_NUMBER
 15016 [39,13]                                                ; -- TSP_COMA
 17001 [39,14] 120                                            ; -- TES_NUMBER
 15018 [39,17]                                                ; -- TSP_DOSPUNTOS
-13702 [39,19]                                                ; -- TK_DRAW
+13802 [39,19]                                                ; -- TK_DRAW
 17001 [39,24] 0                                              ; -- TES_NUMBER
 15016 [39,25]                                                ; -- TSP_COMA
 17001 [39,26] 20                                             ; -- TES_NUMBER
 15018 [39,28]                                                ; -- TSP_DOSPUNTOS
-13702 [39,30]                                                ; -- TK_DRAW
+13802 [39,30]                                                ; -- TK_DRAW
 17001 [39,35] 60                                             ; -- TES_NUMBER
 15016 [39,37]                                                ; -- TSP_COMA
 17001 [39,38] 0                                              ; -- TES_NUMBER
 15018 [39,39]                                                ; -- TSP_DOSPUNTOS
-13702 [39,41]                                                ; -- TK_DRAW
+13802 [39,41]                                                ; -- TK_DRAW
 17001 [39,46] 0                                              ; -- TES_NUMBER
 15016 [39,47]                                                ; -- TSP_COMA
 14001 [39,48]                                                ; -- TOP_MINUS
 17001 [39,49] 20                                             ; -- TES_NUMBER
 15018 [39,51]                                                ; -- TSP_DOSPUNTOS
-13702 [39,53]                                                ; -- TK_DRAW
+13802 [39,53]                                                ; -- TK_DRAW
 14001 [39,58]                                                ; -- TOP_MINUS
 17001 [39,59] 60                                             ; -- TES_NUMBER
 15016 [39,61]                                                ; -- TSP_COMA
@@ -361,28 +359,28 @@ TKZ 1.0 (Generado 25/05/2026 11:14:05)
 99001 [39,0]                                                 ; -- TCO_EOL
 -- SRC:  1075 PLOT 170,120: DRAW 0,20: DRAW 60,0: DRAW 0,-20: DRAW -60,0
 99002 [40,1] 1075                                            ; -- TCO_LINE
-13703 [40,6]                                                 ; -- TK_PLOT
+13803 [40,6]                                                 ; -- TK_PLOT
 17001 [40,11] 170                                            ; -- TES_NUMBER
 15016 [40,14]                                                ; -- TSP_COMA
 17001 [40,15] 120                                            ; -- TES_NUMBER
 15018 [40,18]                                                ; -- TSP_DOSPUNTOS
-13702 [40,20]                                                ; -- TK_DRAW
+13802 [40,20]                                                ; -- TK_DRAW
 17001 [40,25] 0                                              ; -- TES_NUMBER
 15016 [40,26]                                                ; -- TSP_COMA
 17001 [40,27] 20                                             ; -- TES_NUMBER
 15018 [40,29]                                                ; -- TSP_DOSPUNTOS
-13702 [40,31]                                                ; -- TK_DRAW
+13802 [40,31]                                                ; -- TK_DRAW
 17001 [40,36] 60                                             ; -- TES_NUMBER
 15016 [40,38]                                                ; -- TSP_COMA
 17001 [40,39] 0                                              ; -- TES_NUMBER
 15018 [40,40]                                                ; -- TSP_DOSPUNTOS
-13702 [40,42]                                                ; -- TK_DRAW
+13802 [40,42]                                                ; -- TK_DRAW
 17001 [40,47] 0                                              ; -- TES_NUMBER
 15016 [40,48]                                                ; -- TSP_COMA
 14001 [40,49]                                                ; -- TOP_MINUS
 17001 [40,50] 20                                             ; -- TES_NUMBER
 15018 [40,52]                                                ; -- TSP_DOSPUNTOS
-13702 [40,54]                                                ; -- TK_DRAW
+13802 [40,54]                                                ; -- TK_DRAW
 14001 [40,59]                                                ; -- TOP_MINUS
 17001 [40,60] 60                                             ; -- TES_NUMBER
 15016 [40,62]                                                ; -- TSP_COMA

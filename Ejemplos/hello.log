@@ -1,11 +1,187 @@
-[ZX2SB] Fichero C:\Proyectos\zx2sb\ejemplos\hello.log borrado
+[ZX2SB] Fichero C:\Proyectos\ZX2SB\Ejemplos\hello.log borrado
 [ZX2SB]  
-[ZX2SB] - Entrada.: C:\Proyectos\zx2sb\ejemplos\hello.bas
+[ZX2SB] - Entrada.: C:\Proyectos\ZX2SB\Ejemplos\hello.bas
 [ZX2SB] - Salida..: 
-[ZX2SB] - Opciones: -p 
+[ZX2SB] - Opciones: --r 
 [ZX2SB]  
 [ZX2SB]  
-[ZX2SB] [DIRECTOR] Ejecutando Parser
+[ZX2SB] [DIRECTOR] Ejecutando Lexer
+[JLexer] 002: 15 REM *******************
+[JLexer] 003: 16 REM * Cesar Hernandez *
+[JLexer] 004: 17 REM *  {7F} MONSER S.A.  *
+[JLexer] 005: 18 REM *   Tragaperras   *
+[JLexer] 006: 19 REM *******************
+[JLexer] 007: 20 REM
+[JLexer] 008: 21 REM
+[JLexer] 009: 22 REM "**rutina instrucciones***"
+[JLexer] 010: 23 REM
+[JLexer] 011: 25 BORDER 6: PAPER 2: INK 6: CLS
+[JLexer] 012: 40 PRINT AT 5,5;"I N S T R U C C I O N E S"
+[JLexer] 013: 45 PRINT AT 7,0;"Tienes 500 pts. inicialmente."
+[JLexer] 014: 50 PRINT AT 8,0;"Puedes jugar cualquier cantidad."
+[JLexer] 015: 55 PRINT AT 9,0;"Si coinciden dos 1as. capitales"
+[JLexer] 016: 60 PRINT AT 11,3;"Multiplicas tu apuesta por 3"
+[JLexer] 017: 65 PRINT AT 13,0;"Si coinciden tres capitales"
+[JLexer] 018: 70 PRINT AT 15,3;"Multiplicas apuesta por 10"
+[JLexer] 019: 75 PRINT AT 17,0;"En otro caso,pierdes lo apostado"
+[JLexer] 020: 80 PRINT AT 19,10;" ahora... S U E R T E"
+[JLexer] 021: 290 INK 5
+[JLexer] 022: 300 PRINT #1;" pulsa una tecla para continuar"
+[JLexer] 023: 310 IF INKEY$<>"" THEN GO TO 500
+[JLexer] 024: 320 GO TO 310
+[JLexer] 025: 500 LET dinero=500: CLS
+[JLexer] 026: 1000 REM
+[JLexer] 027: 1001 REM ***  apuesta  ***
+[JLexer] 028: 1002 REM
+[JLexer] 029: 1005 INK 5: PAPER 0: BEEP .2,0: CLS
+[JLexer] 030: 1010 CLS: PRINT AT 15,3;"Dispones de: ";dinero;" pesetas.": BEEP .3,0
+[JLexer] 031: 1015 INPUT "Cuanto apuestas esta vez? ";apuesta
+[JLexer] 032: 1020 IF apuesta>dinero THEN GO TO 1010
+[JLexer] 033: 1030 IF apuesta<1 THEN GO TO 1010
+[JLexer] 034: 1050 PRINT AT 17,3;"Veamos que suerte tienes               ": BEEP .2,5
+[JLexer] 035: 1055 PAUSE 100
+[JLexer] 036: 1057 REM
+[JLexer] 037: 1058 REM * voy a buscar nombre *
+[JLexer] 038: 1060 GO SUB 6000
+[JLexer] 039: 1065 PLOT 10,120: DRAW 0,20: DRAW 60,0: DRAW 0,-20: DRAW -60,0
+[JLexer] 040: 1070 PLOT 90,120: DRAW 0,20: DRAW 60,0: DRAW 0,-20: DRAW -60,0
+[JLexer] 041: 1075 PLOT 170,120: DRAW 0,20: DRAW 60,0: DRAW 0,-20: DRAW -60,0
+[JLexer] 042: 1080 PRINT AT 5,2;c$
+[JLexer] 043: 1085 PRINT AT 5,12;p$
+[JLexer] 044: 1090 PRINT AT 5,22;k$
+[JLexer] 045: 1092 PAUSE 50
+[JLexer] 046: 1100 IF c$<>p$ THEN GO TO 2000
+[JLexer] 047: 1110 IF p$=k$ THEN GO TO 1500
+[JLexer] 048: 1120 PRINT AT 17,1;"Enhorabuena, solo fallaste una!         ": BEEP .2,0
+[JLexer] 049: 1125 PAUSE 100
+[JLexer] 050: 1130 LET apuesta=apuesta*3
+[JLexer] 051: 1140 LET dinero=dinero+apuesta
+[JLexer] 052: 1150 GO TO 1010
+[JLexer] 053: 1500 PRINT AT 17,1;"Maravilloso, diste en la diana!          ": BEEP .2,5
+[JLexer] 054: 1505 PAUSE 100
+[JLexer] 055: 1510 LET apuesta=apuesta*10: GO TO 1140
+[JLexer] 056: 2000 PRINT AT 17,1;"Lo siento,no hubo suerte,repite": BEEP .3,0
+[JLexer] 057: 2005 PAUSE 150
+[JLexer] 058: 2010 LET dinero=dinero-apuesta
+[JLexer] 059: 2020 IF dinero=0 THEN GO TO 2100
+[JLexer] 060: 2030 GO TO 1010
+[JLexer] 061: 2110 PRINT AT 18,0;"Ademas, dejas de jugar"
+[JLexer] 062: 2120 PRINT AT 19,0;"Te quedaste sin nada"
+[JLexer] 063: 2121 FOR m=1 TO 20
+[JLexer] 064: 2122 BEEP .2,2
+[JLexer] 065: 2123 NEXT m
+[JLexer] 066: 2130 GO TO 300
+[JLexer] 067: 6000 REM
+[JLexer] 068: 6001 REM *** Buscar nombres ***
+[JLexer] 069: 6002 REM
+[JLexer] 070: 6010 RESTORE 7000
+[JLexer] 071: 6020 LET a=INT(RND*28)+1
+[JLexer] 072: 6030 FOR n=1 TO a
+[JLexer] 073: 6040 READ c$: NEXT n
+[JLexer] 074: 6050 RESTORE 8000
+[JLexer] 075: 6060 LET a=INT(RND*28)+1
+[JLexer] 076: 6070 FOR n=1 TO a
+[JLexer] 077: 6080 READ p$: NEXT n
+[JLexer] 078: 6090 RESTORE 9000
+[JLexer] 079: 6100 LET a=INT(RND*28)+1
+[JLexer] 080: 6110 FOR n=1 TO a
+[JLexer] 081: 6120 READ k$: NEXT n
+[JLexer] 082: 6180 RETURN
+[JLexer] 083: 6500 REM
+[JLexer] 084: 6501 REM aqui van los datas
+[JLexer] 085: 6502 REM
+[JLexer] 086: 7000 DATA "madrid","madrid","cuenca","cuenca","toledo","madrid","cuenca","toledo","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca"
+[JLexer] 087: 8000 DATA "madrid","madrid","cuenca","cuenca","toledo","madrid","cuenca","toledo","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca"
+[JLexer] 088: 9000 DATA "madrid","madrid","cuenca","cuenca","toledo","madrid","cuenca","toledo","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca"
+[JLexer] [DIRECTOR] Ejecutando Normalizador
+[JNormalizar] 002: 15 REM *******************
+[JNormalizar] 003: 16 REM * Cesar Hernandez *
+[JNormalizar] 004: 17 REM *  {7F} MONSER S.A.  *
+[JNormalizar] 005: 18 REM *   Tragaperras   *
+[JNormalizar] 006: 19 REM *******************
+[JNormalizar] 007: 20 REM
+[JNormalizar] 008: 21 REM
+[JNormalizar] 009: 22 REM "**rutina instrucciones***"
+[JNormalizar] 010: 23 REM
+[JNormalizar] 011: 25 BORDER 6: PAPER 2: INK 6: CLS
+[JNormalizar] 012: 40 PRINT AT 5,5;"I N S T R U C C I O N E S"
+[JNormalizar] 013: 45 PRINT AT 7,0;"Tienes 500 pts. inicialmente."
+[JNormalizar] 014: 50 PRINT AT 8,0;"Puedes jugar cualquier cantidad."
+[JNormalizar] 015: 55 PRINT AT 9,0;"Si coinciden dos 1as. capitales"
+[JNormalizar] 016: 60 PRINT AT 11,3;"Multiplicas tu apuesta por 3"
+[JNormalizar] 017: 65 PRINT AT 13,0;"Si coinciden tres capitales"
+[JNormalizar] 018: 70 PRINT AT 15,3;"Multiplicas apuesta por 10"
+[JNormalizar] 019: 75 PRINT AT 17,0;"En otro caso,pierdes lo apostado"
+[JNormalizar] 020: 80 PRINT AT 19,10;" ahora... S U E R T E"
+[JNormalizar] 021: 290 INK 5
+[JNormalizar] 022: 300 PRINT #1;" pulsa una tecla para continuar"
+[JNormalizar] 023: 310 IF INKEY$<>"" THEN GO TO 500
+[JNormalizar] 024: 320 GO TO 310
+[JNormalizar] 025: 500 LET dinero=500: CLS
+[JNormalizar] 026: 1000 REM
+[JNormalizar] 027: 1001 REM ***  apuesta  ***
+[JNormalizar] 028: 1002 REM
+[JNormalizar] 029: 1005 INK 5: PAPER 0: BEEP .2,0: CLS
+[JNormalizar] 030: 1010 CLS: PRINT AT 15,3;"Dispones de: ";dinero;" pesetas.": BEEP .3,0
+[JNormalizar] 031: 1015 INPUT "Cuanto apuestas esta vez? ";apuesta
+[JNormalizar] 032: 1020 IF apuesta>dinero THEN GO TO 1010
+[JNormalizar] 033: 1030 IF apuesta<1 THEN GO TO 1010
+[JNormalizar] 034: 1050 PRINT AT 17,3;"Veamos que suerte tienes               ": BEEP .2,5
+[JNormalizar] 035: 1055 PAUSE 100
+[JNormalizar] 036: 1057 REM
+[JNormalizar] 037: 1058 REM * voy a buscar nombre *
+[JNormalizar] 038: 1060 GO SUB 6000
+[JNormalizar] 039: 1065 PLOT 10,120: DRAW 0,20: DRAW 60,0: DRAW 0,-20: DRAW -60,0
+[JNormalizar] 040: 1070 PLOT 90,120: DRAW 0,20: DRAW 60,0: DRAW 0,-20: DRAW -60,0
+[JNormalizar] 041: 1075 PLOT 170,120: DRAW 0,20: DRAW 60,0: DRAW 0,-20: DRAW -60,0
+[JNormalizar] 042: 1080 PRINT AT 5,2;c$
+[JNormalizar] 043: 1085 PRINT AT 5,12;p$
+[JNormalizar] 044: 1090 PRINT AT 5,22;k$
+[JNormalizar] 045: 1092 PAUSE 50
+[JNormalizar] 046: 1100 IF c$<>p$ THEN GO TO 2000
+[JNormalizar] 047: 1110 IF p$=k$ THEN GO TO 1500
+[JNormalizar] 048: 1120 PRINT AT 17,1;"Enhorabuena, solo fallaste una!         ": BEEP .2,0
+[JNormalizar] 049: 1125 PAUSE 100
+[JNormalizar] 050: 1130 LET apuesta=apuesta*3
+[JNormalizar] 051: 1140 LET dinero=dinero+apuesta
+[JNormalizar] 052: 1150 GO TO 1010
+[JNormalizar] 053: 1500 PRINT AT 17,1;"Maravilloso, diste en la diana!          ": BEEP .2,5
+[JNormalizar] 054: 1505 PAUSE 100
+[JNormalizar] 055: 1510 LET apuesta=apuesta*10: GO TO 1140
+[JNormalizar] 056: 2000 PRINT AT 17,1;"Lo siento,no hubo suerte,repite": BEEP .3,0
+[JNormalizar] 057: 2005 PAUSE 150
+[JNormalizar] 058: 2010 LET dinero=dinero-apuesta
+[JNormalizar] 059: 2020 IF dinero=0 THEN GO TO 2100
+[JNormalizar] 060: 2030 GO TO 1010
+[JNormalizar] 061: 2110 PRINT AT 18,0;"Ademas, dejas de jugar"
+[JNormalizar] 062: 2120 PRINT AT 19,0;"Te quedaste sin nada"
+[JNormalizar] 063: 2121 FOR m=1 TO 20
+[JNormalizar] 064: 2122 BEEP .2,2
+[JNormalizar] 065: 2123 NEXT m
+[JNormalizar] 066: 2130 GO TO 300
+[JNormalizar] 067: 6000 REM
+[JNormalizar] 068: 6001 REM *** Buscar nombres ***
+[JNormalizar] 069: 6002 REM
+[JNormalizar] 070: 6010 RESTORE 7000
+[JNormalizar] 071: 6020 LET a=INT(RND*28)+1
+[JNormalizar] 072: 6030 FOR n=1 TO a
+[JNormalizar] 073: 6040 READ c$: NEXT n
+[JNormalizar] 074: 6050 RESTORE 8000
+[JNormalizar] 075: 6060 LET a=INT(RND*28)+1
+[JNormalizar] 076: 6070 FOR n=1 TO a
+[JNormalizar] 077: 6080 READ p$: NEXT n
+[JNormalizar] 078: 6090 RESTORE 9000
+[JNormalizar] 079: 6100 LET a=INT(RND*28)+1
+[JNormalizar] 080: 6110 FOR n=1 TO a
+[JNormalizar] 081: 6120 READ k$: NEXT n
+[JNormalizar] 082: 6180 RETURN
+[JNormalizar] 083: 6500 REM
+[JNormalizar] 084: 6501 REM aqui van los datas
+[JNormalizar] 085: 6502 REM
+[JNormalizar] 086: 7000 DATA "madrid","madrid","cuenca","cuenca","toledo","madrid","cuenca","toledo","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca"
+[JNormalizar] 087: 8000 DATA "madrid","madrid","cuenca","cuenca","toledo","madrid","cuenca","toledo","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca"
+[JNormalizar] 088: 9000 DATA "madrid","madrid","cuenca","cuenca","toledo","madrid","cuenca","toledo","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca"
+[JNormalizar] [DIRECTOR] Ejecutando Parser
 [JParser] 002: 15 REM *******************
 [JParser] 003: 16 REM * Cesar Hernandez *
 [JParser] 004: 17 REM *  {7F} MONSER S.A.  *
@@ -44,3 +220,803 @@
 [JParser] 037: 1058 REM * voy a buscar nombre *
 [JParser] 038: 1060 GO SUB 6000
 [JParser] 039: 1065 PLOT 10,120: DRAW 0,20: DRAW 60,0: DRAW 0,-20: DRAW -60,0
+[JParser] 040: 1070 PLOT 90,120: DRAW 0,20: DRAW 60,0: DRAW 0,-20: DRAW -60,0
+[JParser] 041: 1075 PLOT 170,120: DRAW 0,20: DRAW 60,0: DRAW 0,-20: DRAW -60,0
+[JParser] 042: 1080 PRINT AT 5,2;c$
+[JParser] 043: 1085 PRINT AT 5,12;p$
+[JParser] 044: 1090 PRINT AT 5,22;k$
+[JParser] 045: 1092 PAUSE 50
+[JParser] 046: 1100 IF c$<>p$ THEN GO TO 2000
+[JParser] 047: 1110 IF p$=k$ THEN GO TO 1500
+[JParser] 048: 1120 PRINT AT 17,1;"Enhorabuena, solo fallaste una!         ": BEEP .2,0
+[JParser] 049: 1125 PAUSE 100
+[JParser] 050: 1130 LET apuesta=apuesta*3
+[JParser] 051: 1140 LET dinero=dinero+apuesta
+[JParser] 052: 1150 GO TO 1010
+[JParser] 053: 1500 PRINT AT 17,1;"Maravilloso, diste en la diana!          ": BEEP .2,5
+[JParser] 054: 1505 PAUSE 100
+[JParser] 055: 1510 LET apuesta=apuesta*10: GO TO 1140
+[JParser] 056: 2000 PRINT AT 17,1;"Lo siento,no hubo suerte,repite": BEEP .3,0
+[JParser] 057: 2005 PAUSE 150
+[JParser] 058: 2010 LET dinero=dinero-apuesta
+[JParser] 059: 2020 IF dinero=0 THEN GO TO 2100
+[JParser] 060: 2030 GO TO 1010
+[JParser] 061: 2110 PRINT AT 18,0;"Ademas, dejas de jugar"
+[JParser] 062: 2120 PRINT AT 19,0;"Te quedaste sin nada"
+[JParser] 063: 2121 FOR m=1 TO 20
+[JParser] 064: 2122 BEEP .2,2
+[JParser] 065: 2123 NEXT m
+[JParser] 066: 2130 GO TO 300
+[JParser] 067: 6000 REM
+[JParser] 068: 6001 REM *** Buscar nombres ***
+[JParser] 069: 6002 REM
+[JParser] 070: 6010 RESTORE 7000
+[JParser] 071: 6020 LET a=INT(RND*28)+1
+[JParser] 072: 6030 FOR n=1 TO a
+[JParser] 073: 6040 READ c$: NEXT n
+[JParser] 074: 6050 RESTORE 8000
+[JParser] 075: 6060 LET a=INT(RND*28)+1
+[JParser] 076: 6070 FOR n=1 TO a
+[JParser] 077: 6080 READ p$: NEXT n
+[JParser] 078: 6090 RESTORE 9000
+[JParser] 079: 6100 LET a=INT(RND*28)+1
+[JParser] 080: 6110 FOR n=1 TO a
+[JParser] 081: 6120 READ k$: NEXT n
+[JParser] 082: 6180 RETURN
+[JParser] 083: 6500 REM
+[JParser] 084: 6501 REM aqui van los datas
+[JParser] 085: 6502 REM
+[JParser] 086: 7000 DATA "madrid","madrid","cuenca","cuenca","toledo","madrid","cuenca","toledo","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca"
+[JParser] 087: 8000 DATA "madrid","madrid","cuenca","cuenca","toledo","madrid","cuenca","toledo","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca"
+[JParser] 088: 9000 DATA "madrid","madrid","cuenca","cuenca","toledo","madrid","cuenca","toledo","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca"
+[JParser] [DIRECTOR] Ejecutando Semantico
+[JSemantic.1] 002: 15 REM *******************
+[JSemantic.1] 003: 16 REM * Cesar Hernandez *
+[JSemantic.1] 004: 17 REM *  {7F} MONSER S.A.  *
+[JSemantic.1] 005: 18 REM *   Tragaperras   *
+[JSemantic.1] 006: 19 REM *******************
+[JSemantic.1] 007: 20 REM
+[JSemantic.1] 008: 21 REM
+[JSemantic.1] 009: 22 REM "**rutina instrucciones***"
+[JSemantic.1] 010: 23 REM
+[JSemantic.1] 011: 25 BORDER 6: PAPER 2: INK 6: CLS
+[JSemantic.1] 012: 40 PRINT AT 5,5;"I N S T R U C C I O N E S"
+[JSemantic.1] 013: 45 PRINT AT 7,0;"Tienes 500 pts. inicialmente."
+[JSemantic.1] 014: 50 PRINT AT 8,0;"Puedes jugar cualquier cantidad."
+[JSemantic.1] 015: 55 PRINT AT 9,0;"Si coinciden dos 1as. capitales"
+[JSemantic.1] 016: 60 PRINT AT 11,3;"Multiplicas tu apuesta por 3"
+[JSemantic.1] 017: 65 PRINT AT 13,0;"Si coinciden tres capitales"
+[JSemantic.1] 018: 70 PRINT AT 15,3;"Multiplicas apuesta por 10"
+[JSemantic.1] 019: 75 PRINT AT 17,0;"En otro caso,pierdes lo apostado"
+[JSemantic.1] 020: 80 PRINT AT 19,10;" ahora... S U E R T E"
+[JSemantic.1] 021: 290 INK 5
+[JSemantic.1] 022: 300 PRINT #1;" pulsa una tecla para continuar"
+[JSemantic.1] 023: 310 IF INKEY$<>"" THEN GO TO 500
+[JSemantic.1] 024: 320 GO TO 310
+[JSemantic.1] 025: 500 LET dinero=500: CLS
+[JSemantic.1] 026: 1000 REM
+[JSemantic.1] 027: 1001 REM ***  apuesta  ***
+[JSemantic.1] 028: 1002 REM
+[JSemantic.1] 029: 1005 INK 5: PAPER 0: BEEP .2,0: CLS
+[JSemantic.1] 030: 1010 CLS: PRINT AT 15,3;"Dispones de: ";dinero;" pesetas.": BEEP .3,0
+[JSemantic.1] 031: 1015 INPUT "Cuanto apuestas esta vez? ";apuesta
+[JSemantic.1] 032: 1020 IF apuesta>dinero THEN GO TO 1010
+[JSemantic.1] 033: 1030 IF apuesta<1 THEN GO TO 1010
+[JSemantic.1] 034: 1050 PRINT AT 17,3;"Veamos que suerte tienes               ": BEEP .2,5
+[JSemantic.1] 035: 1055 PAUSE 100
+[JSemantic.1] 036: 1057 REM
+[JSemantic.1] 037: 1058 REM * voy a buscar nombre *
+[JSemantic.1] 038: 1060 GO SUB 6000
+[JSemantic.1] 039: 1065 PLOT 10,120: DRAW 0,20: DRAW 60,0: DRAW 0,-20: DRAW -60,0
+[JSemantic.1] 040: 1070 PLOT 90,120: DRAW 0,20: DRAW 60,0: DRAW 0,-20: DRAW -60,0
+[JSemantic.1] 041: 1075 PLOT 170,120: DRAW 0,20: DRAW 60,0: DRAW 0,-20: DRAW -60,0
+[JSemantic.1] 042: 1080 PRINT AT 5,2;c$
+[JSemantic.1] 043: 1085 PRINT AT 5,12;p$
+[JSemantic.1] 044: 1090 PRINT AT 5,22;k$
+[JSemantic.1] 045: 1092 PAUSE 50
+[JSemantic.1] 046: 1100 IF c$<>p$ THEN GO TO 2000
+[JSemantic.1] 047: 1110 IF p$=k$ THEN GO TO 1500
+[JSemantic.1] 048: 1120 PRINT AT 17,1;"Enhorabuena, solo fallaste una!         ": BEEP .2,0
+[JSemantic.1] 049: 1125 PAUSE 100
+[JSemantic.1] 050: 1130 LET apuesta=apuesta*3
+[JSemantic.1] 051: 1140 LET dinero=dinero+apuesta
+[JSemantic.1] 052: 1150 GO TO 1010
+[JSemantic.1] 053: 1500 PRINT AT 17,1;"Maravilloso, diste en la diana!          ": BEEP .2,5
+[JSemantic.1] 054: 1505 PAUSE 100
+[JSemantic.1] 055: 1510 LET apuesta=apuesta*10: GO TO 1140
+[JSemantic.1] 056: 2000 PRINT AT 17,1;"Lo siento,no hubo suerte,repite": BEEP .3,0
+[JSemantic.1] 057: 2005 PAUSE 150
+[JSemantic.1] 058: 2010 LET dinero=dinero-apuesta
+[JSemantic.1] 059: 2020 IF dinero=0 THEN GO TO 2100
+[JSemantic.1] 060: 2030 GO TO 1010
+[JSemantic.1] 061: 2110 PRINT AT 18,0;"Ademas, dejas de jugar"
+[JSemantic.1] 062: 2120 PRINT AT 19,0;"Te quedaste sin nada"
+[JSemantic.1] 063: 2121 FOR m=1 TO 20
+[JSemantic.1] 064: 2122 BEEP .2,2
+[JSemantic.1] 065: 2123 NEXT m
+[JSemantic.1] 066: 2130 GO TO 300
+[JSemantic.1] 067: 6000 REM
+[JSemantic.1] 068: 6001 REM *** Buscar nombres ***
+[JSemantic.1] 069: 6002 REM
+[JSemantic.1] 070: 6010 RESTORE 7000
+[JSemantic.1] 071: 6020 LET a=INT(RND*28)+1
+[JSemantic.1] 072: 6030 FOR n=1 TO a
+[JSemantic.1] 073: 6040 READ c$: NEXT n
+[JSemantic.1] 074: 6050 RESTORE 8000
+[JSemantic.1] 075: 6060 LET a=INT(RND*28)+1
+[JSemantic.1] 076: 6070 FOR n=1 TO a
+[JSemantic.1] 077: 6080 READ p$: NEXT n
+[JSemantic.1] 078: 6090 RESTORE 9000
+[JSemantic.1] 079: 6100 LET a=INT(RND*28)+1
+[JSemantic.1] 080: 6110 FOR n=1 TO a
+[JSemantic.1] 081: 6120 READ k$: NEXT n
+[JSemantic.1] 082: 6180 RETURN
+[JSemantic.1] 083: 6500 REM
+[JSemantic.1] 084: 6501 REM aqui van los datas
+[JSemantic.1] 085: 6502 REM
+[JSemantic.1] 086: 7000 DATA "madrid","madrid","cuenca","cuenca","toledo","madrid","cuenca","toledo","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca"
+[JSemantic.1] 087: 8000 DATA "madrid","madrid","cuenca","cuenca","toledo","madrid","cuenca","toledo","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca"
+[JSemantic.1] 088: 9000 DATA "madrid","madrid","cuenca","cuenca","toledo","madrid","cuenca","toledo","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca"
+[JSemantic.2] 002: 15 REM *******************
+[JSemantic.2] 003: 16 REM * Cesar Hernandez *
+[JSemantic.2] 004: 17 REM *  {7F} MONSER S.A.  *
+[JSemantic.2] 005: 18 REM *   Tragaperras   *
+[JSemantic.2] 006: 19 REM *******************
+[JSemantic.2] 007: 20 REM
+[JSemantic.2] 008: 21 REM
+[JSemantic.2] 009: 22 REM "**rutina instrucciones***"
+[JSemantic.2] 010: 23 REM
+[JSemantic.2] 011: 25 BORDER 6: PAPER 2: INK 6: CLS
+[JSemantic.2] 012: 40 PRINT AT 5,5;"I N S T R U C C I O N E S"
+[JSemantic.2] 013: 45 PRINT AT 7,0;"Tienes 500 pts. inicialmente."
+[JSemantic.2] 014: 50 PRINT AT 8,0;"Puedes jugar cualquier cantidad."
+[JSemantic.2] 015: 55 PRINT AT 9,0;"Si coinciden dos 1as. capitales"
+[JSemantic.2] 016: 60 PRINT AT 11,3;"Multiplicas tu apuesta por 3"
+[JSemantic.2] 017: 65 PRINT AT 13,0;"Si coinciden tres capitales"
+[JSemantic.2] 018: 70 PRINT AT 15,3;"Multiplicas apuesta por 10"
+[JSemantic.2] 019: 75 PRINT AT 17,0;"En otro caso,pierdes lo apostado"
+[JSemantic.2] 020: 80 PRINT AT 19,10;" ahora... S U E R T E"
+[JSemantic.2] 021: 290 INK 5
+[JSemantic.2] 022: 300 PRINT #1;" pulsa una tecla para continuar"
+[JSemantic.2] 023: 310 IF INKEY$<>"" THEN GO TO 500
+[JSemantic.2] 024: 320 GO TO 310
+[JSemantic.2] 025: 500 LET dinero=500: CLS
+[JSemantic.2] 026: 1000 REM
+[JSemantic.2] 027: 1001 REM ***  apuesta  ***
+[JSemantic.2] 028: 1002 REM
+[JSemantic.2] 029: 1005 INK 5: PAPER 0: BEEP .2,0: CLS
+[JSemantic.2] 030: 1010 CLS: PRINT AT 15,3;"Dispones de: ";dinero;" pesetas.": BEEP .3,0
+[JSemantic.2] 031: 1015 INPUT "Cuanto apuestas esta vez? ";apuesta
+[JSemantic.2] 032: 1020 IF apuesta>dinero THEN GO TO 1010
+[JSemantic.2] 033: 1030 IF apuesta<1 THEN GO TO 1010
+[JSemantic.2] 034: 1050 PRINT AT 17,3;"Veamos que suerte tienes               ": BEEP .2,5
+[JSemantic.2] 035: 1055 PAUSE 100
+[JSemantic.2] 036: 1057 REM
+[JSemantic.2] 037: 1058 REM * voy a buscar nombre *
+[JSemantic.2] 038: 1060 GO SUB 6000
+[JSemantic.2] 039: 1065 PLOT 10,120: DRAW 0,20: DRAW 60,0: DRAW 0,-20: DRAW -60,0
+[JSemantic.2] 040: 1070 PLOT 90,120: DRAW 0,20: DRAW 60,0: DRAW 0,-20: DRAW -60,0
+[JSemantic.2] 041: 1075 PLOT 170,120: DRAW 0,20: DRAW 60,0: DRAW 0,-20: DRAW -60,0
+[JSemantic.2] 042: 1080 PRINT AT 5,2;c$
+[JSemantic.2] 043: 1085 PRINT AT 5,12;p$
+[JSemantic.2] 044: 1090 PRINT AT 5,22;k$
+[JSemantic.2] 045: 1092 PAUSE 50
+[JSemantic.2] 046: 1100 IF c$<>p$ THEN GO TO 2000
+[JSemantic.2] 047: 1110 IF p$=k$ THEN GO TO 1500
+[JSemantic.2] 048: 1120 PRINT AT 17,1;"Enhorabuena, solo fallaste una!         ": BEEP .2,0
+[JSemantic.2] 049: 1125 PAUSE 100
+[JSemantic.2] 050: 1130 LET apuesta=apuesta*3
+[JSemantic.2] 051: 1140 LET dinero=dinero+apuesta
+[JSemantic.2] 052: 1150 GO TO 1010
+[JSemantic.2] 053: 1500 PRINT AT 17,1;"Maravilloso, diste en la diana!          ": BEEP .2,5
+[JSemantic.2] 054: 1505 PAUSE 100
+[JSemantic.2] 055: 1510 LET apuesta=apuesta*10: GO TO 1140
+[JSemantic.2] 056: 2000 PRINT AT 17,1;"Lo siento,no hubo suerte,repite": BEEP .3,0
+[JSemantic.2] 057: 2005 PAUSE 150
+[JSemantic.2] 058: 2010 LET dinero=dinero-apuesta
+[JSemantic.2] 059: 2020 IF dinero=0 THEN GO TO 2100
+[JSemantic.2] 060: 2030 GO TO 1010
+[JSemantic.2] 061: 2110 PRINT AT 18,0;"Ademas, dejas de jugar"
+[JSemantic.2] 062: 2120 PRINT AT 19,0;"Te quedaste sin nada"
+[JSemantic.2] 063: 2121 FOR m=1 TO 20
+[JSemantic.2] 064: 2122 BEEP .2,2
+[JSemantic.2] 065: 2123 NEXT m
+[JSemantic.2] 066: 2130 GO TO 300
+[JSemantic.2] 067: 6000 REM
+[JSemantic.2] 068: 6001 REM *** Buscar nombres ***
+[JSemantic.2] 069: 6002 REM
+[JSemantic.2] 070: 6010 RESTORE 7000
+[JSemantic.2] 071: 6020 LET a=INT(RND*28)+1
+[JSemantic.2] 072: 6030 FOR n=1 TO a
+[JSemantic.2] 073: 6040 READ c$: NEXT n
+[JSemantic.2] 074: 6050 RESTORE 8000
+[JSemantic.2] 075: 6060 LET a=INT(RND*28)+1
+[JSemantic.2] 076: 6070 FOR n=1 TO a
+[JSemantic.2] 077: 6080 READ p$: NEXT n
+[JSemantic.2] 078: 6090 RESTORE 9000
+[JSemantic.2] 079: 6100 LET a=INT(RND*28)+1
+[JSemantic.2] 080: 6110 FOR n=1 TO a
+[JSemantic.2] 081: 6120 READ k$: NEXT n
+[JSemantic.2] 082: 6180 RETURN
+[JSemantic.2] 083: 6500 REM
+[JSemantic.2] 084: 6501 REM aqui van los datas
+[JSemantic.2] 085: 6502 REM
+[JSemantic.2] 086: 7000 DATA "madrid","madrid","cuenca","cuenca","toledo","madrid","cuenca","toledo","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca"
+[JSemantic.2] 087: 8000 DATA "madrid","madrid","cuenca","cuenca","toledo","madrid","cuenca","toledo","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca"
+[JSemantic.2] 088: 9000 DATA "madrid","madrid","cuenca","cuenca","toledo","madrid","cuenca","toledo","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca","madrid","toledo","cuenca"
+[JSemantic] [DIRECTOR] Ejecutando Generador
+[JGeneratorSB] ⇒    1 REM **************************************************************
+[JGeneratorSB] ⇒    2 REM * GENERADO POR ZX2SB 0.0α by javu61 (29/12/2026 12:39:03)    *
+[JGeneratorSB] ⇒    3 REM **************************************************************
+[JGeneratorSB] ⇒    4 REM * Si el resultado no es correcto, por favor contacta         *
+[JGeneratorSB] ⇒    5 REM * javu61@hotmail.com, intentaré solucionarlo                 *
+[JGeneratorSB] ⇒    6 REM **************************************************************
+[JGeneratorSB] ⇒    7 ZX2SB_INIT
+[JGeneratorSB] ⇒    81 ::
+[JGeneratorSB] ⇒    1500 REM *******************
+[JGeneratorSB] ⇒    1600 REM * Cesar Hernandez *
+[JGeneratorSB] ⇒    1700 REM *  {7F} MONSER S.A.  *
+[JGeneratorSB] ⇒    1800 REM *   Tragaperras   *
+[JGeneratorSB] ⇒    1900 REM *******************
+[JGeneratorSB] ⇒    2000 REM 
+[JGeneratorSB] ⇒    2100 REM 
+[JGeneratorSB] ⇒    2200 REM **rutina instrucciones***
+[JGeneratorSB] ⇒    2300 REM 
+[JGeneratorSB] ⇒    2500 ZX_BORDER 6
+[JGeneratorSB] ⇒    2501 PAPER 2
+[JGeneratorSB] ⇒    2502 INK 6
+[JGeneratorSB] ⇒    2503 ZX_CLS
+[JGeneratorSB] ⇒    4000 ZX_AT 5,5
+[JGeneratorSB] ⇒    4001 ZX_PuntoyComa
+[JGeneratorSB] ⇒    4002 ZX_PRINT "I N S T R U C C I O N E S"
+[JGeneratorSB] ⇒    4003 ZX_NewLine
+[JGeneratorSB] ⇒    4500 ZX_AT 7,0
+[JGeneratorSB] ⇒    4501 ZX_PuntoyComa
+[JGeneratorSB] ⇒    4502 ZX_PRINT "Tienes 500 pts. inicialmente."
+[JGeneratorSB] ⇒    4503 ZX_NewLine
+[JGeneratorSB] ⇒    5000 ZX_AT 8,0
+[JGeneratorSB] ⇒    5001 ZX_PuntoyComa
+[JGeneratorSB] ⇒    5002 ZX_PRINT "Puedes jugar cualquier cantidad."
+[JGeneratorSB] ⇒    5003 ZX_NewLine
+[JGeneratorSB] ⇒    5500 ZX_AT 9,0
+[JGeneratorSB] ⇒    5501 ZX_PuntoyComa
+[JGeneratorSB] ⇒    5502 ZX_PRINT "Si coinciden dos 1as. capitales"
+[JGeneratorSB] ⇒    5503 ZX_NewLine
+[JGeneratorSB] ⇒    6000 ZX_AT 11,3
+[JGeneratorSB] ⇒    6001 ZX_PuntoyComa
+[JGeneratorSB] ⇒    6002 ZX_PRINT "Multiplicas tu apuesta por 3"
+[JGeneratorSB] ⇒    6003 ZX_NewLine
+[JGeneratorSB] ⇒    6500 ZX_AT 13,0
+[JGeneratorSB] ⇒    6501 ZX_PuntoyComa
+[JGeneratorSB] ⇒    6502 ZX_PRINT "Si coinciden tres capitales"
+[JGeneratorSB] ⇒    6503 ZX_NewLine
+[JGeneratorSB] ⇒    7000 ZX_AT 15,3
+[JGeneratorSB] ⇒    7001 ZX_PuntoyComa
+[JGeneratorSB] ⇒    7002 ZX_PRINT "Multiplicas apuesta por 10"
+[JGeneratorSB] ⇒    7003 ZX_NewLine
+[JGeneratorSB] ⇒    7500 ZX_AT 17,0
+[JGeneratorSB] ⇒    7501 ZX_PuntoyComa
+[JGeneratorSB] ⇒    7502 ZX_PRINT "En otro caso,pierdes lo apostado"
+[JGeneratorSB] ⇒    7503 ZX_NewLine
+[JGeneratorSB] ⇒    8000 ZX_AT 19,10
+[JGeneratorSB] ⇒    8001 ZX_PuntoyComa
+[JGeneratorSB] ⇒    8002 ZX_PRINT " ahora... S U E R T E"
+[JGeneratorSB] ⇒    8003 ZX_NewLine
+[JGeneratorSB] ⇒    29000 INK 5
+[JGeneratorSB] ⇒    30000 ZX_PRINT 1
+[JGeneratorSB] ⇒    30001 ZX_NewLine
+[JGeneratorSB] ⇒    30002 ZX_PRINT " pulsa una tecla para continuar"
+[JGeneratorSB] ⇒    30003 ZX_NewLine
+[JGeneratorSB] ⇒    31000 IF INKEY$<>"" THEN
+[JGeneratorSB] ⇒    31001 GOTO 50000
+[JGeneratorSB] ⇒    31002 End If
+[JGeneratorSB] ⇒    32000 GOTO 31000
+[JGeneratorSB] ⇒    50000 dinero=500
+[JGeneratorSB] ⇒    50001 ZX_CLS
+[JGeneratorSB] ⇒    100000 REM 
+[JGeneratorSB] ⇒    100100 REM ***  apuesta  ***
+[JGeneratorSB] ⇒    100200 REM 
+[JGeneratorSB] ⇒    100500 INK 5
+[JGeneratorSB] ⇒    100501 PAPER 0
+[JGeneratorSB] ⇒    100502 ZX2SB_BEEP C(0.2) C(0) S(2)
+[JGeneratorSB] ⇒    100503 ZX_CLS
+[JGeneratorSB] ⇒    101000 ZX_CLS
+[JGeneratorSB] ⇒    101001 ZX_AT 15,3
+[JGeneratorSB] ⇒    101002 ZX_PuntoyComa
+[JGeneratorSB] ⇒    101003 ZX_PRINT "Dispones de: "
+[JGeneratorSB] ⇒    101004 ZX_PuntoyComa
+[JGeneratorSB] ⇒    101005 ZX_PRINT dinero
+[JGeneratorSB] ⇒    101006 ZX_PuntoyComa
+[JGeneratorSB] ⇒    101007 ZX_PRINT " pesetas."
+[JGeneratorSB] ⇒    101008 ZX_NewLine
+[JGeneratorSB] ⇒    101009 ZX2SB_BEEP C(0.3) C(0) S(2)
+[JGeneratorSB] ⇒    101500 INPUT 17001,P,C("Cuanto apuestas esta vez? ")
+[JGeneratorSB] ⇒    101501 INPUT 17000,N,V(apuesta)
+[JGeneratorSB] ⇒    102000 IF apuesta>dinero THEN
+[JGeneratorSB] ⇒    102001 GOTO 101000
+[JGeneratorSB] ⇒    102002 End If
+[JGeneratorSB] ⇒    103000 IF apuesta<1 THEN
+[JGeneratorSB] ⇒    103001 GOTO 101000
+[JGeneratorSB] ⇒    103002 End If
+[JGeneratorSB] ⇒    105000 ZX_AT 17,3
+[JGeneratorSB] ⇒    105001 ZX_PuntoyComa
+[JGeneratorSB] ⇒    105002 ZX_PRINT "Veamos que suerte tienes               "
+[JGeneratorSB] ⇒    105003 ZX_NewLine
+[JGeneratorSB] ⇒    105004 ZX2SB_BEEP C(0.2) C(5) S(2)
+[JGeneratorSB] ⇒    105500 PAUSE 100
+[JGeneratorSB] ⇒    105700 REM 
+[JGeneratorSB] ⇒    105800 REM * voy a buscar nombre *
+[JGeneratorSB] ⇒    106000 GOSUB 600000
+[JGeneratorSB] ⇒    106500 PLOT C(10) C(120) S(2)
+[JGeneratorSB] ⇒    106501 DRAW C(0) C(20) S(2)
+[JGeneratorSB] ⇒    106502 DRAW C(60) C(0) S(2)
+[JGeneratorSB] ⇒    106503 DRAW C(0) C(20) U(UNARY_MINUS) S(2)
+[JGeneratorSB] ⇒    106504 DRAW C(60) U(UNARY_MINUS) C(0) S(2)
+[JGeneratorSB] ⇒    107000 PLOT C(90) C(120) S(2)
+[JGeneratorSB] ⇒    107001 DRAW C(0) C(20) S(2)
+[JGeneratorSB] ⇒    107002 DRAW C(60) C(0) S(2)
+[JGeneratorSB] ⇒    107003 DRAW C(0) C(20) U(UNARY_MINUS) S(2)
+[JGeneratorSB] ⇒    107004 DRAW C(60) U(UNARY_MINUS) C(0) S(2)
+[JGeneratorSB] ⇒    107500 PLOT C(170) C(120) S(2)
+[JGeneratorSB] ⇒    107501 DRAW C(0) C(20) S(2)
+[JGeneratorSB] ⇒    107502 DRAW C(60) C(0) S(2)
+[JGeneratorSB] ⇒    107503 DRAW C(0) C(20) U(UNARY_MINUS) S(2)
+[JGeneratorSB] ⇒    107504 DRAW C(60) U(UNARY_MINUS) C(0) S(2)
+[JGeneratorSB] ⇒    108000 ZX_AT 5,2
+[JGeneratorSB] ⇒    108001 ZX_PuntoyComa
+[JGeneratorSB] ⇒    108002 ZX_PRINT c$
+[JGeneratorSB] ⇒    108003 ZX_NewLine
+[JGeneratorSB] ⇒    108500 ZX_AT 5,12
+[JGeneratorSB] ⇒    108501 ZX_PuntoyComa
+[JGeneratorSB] ⇒    108502 ZX_PRINT p$
+[JGeneratorSB] ⇒    108503 ZX_NewLine
+[JGeneratorSB] ⇒    109000 ZX_AT 5,22
+[JGeneratorSB] ⇒    109001 ZX_PuntoyComa
+[JGeneratorSB] ⇒    109002 ZX_PRINT k$
+[JGeneratorSB] ⇒    109003 ZX_NewLine
+[JGeneratorSB] ⇒    109200 PAUSE 50
+[JGeneratorSB] ⇒    110000 IF c$<>p$ THEN
+[JGeneratorSB] ⇒    110001 GOTO 200000
+[JGeneratorSB] ⇒    110002 End If
+[JGeneratorSB] ⇒    111000 IF p$=k$ THEN
+[JGeneratorSB] ⇒    111001 GOTO 150000
+[JGeneratorSB] ⇒    111002 End If
+[JGeneratorSB] ⇒    112000 ZX_AT 17,1
+[JGeneratorSB] ⇒    112001 ZX_PuntoyComa
+[JGeneratorSB] ⇒    112002 ZX_PRINT "Enhorabuena, solo fallaste una!         "
+[JGeneratorSB] ⇒    112003 ZX_NewLine
+[JGeneratorSB] ⇒    112004 ZX2SB_BEEP C(0.2) C(0) S(2)
+[JGeneratorSB] ⇒    112500 PAUSE 100
+[JGeneratorSB] ⇒    113000 apuesta=apuesta*3
+[JGeneratorSB] ⇒    114000 dinero=dinero+apuesta
+[JGeneratorSB] ⇒    115000 GOTO 101000
+[JGeneratorSB] ⇒    150000 ZX_AT 17,1
+[JGeneratorSB] ⇒    150001 ZX_PuntoyComa
+[JGeneratorSB] ⇒    150002 ZX_PRINT "Maravilloso, diste en la diana!          "
+[JGeneratorSB] ⇒    150003 ZX_NewLine
+[JGeneratorSB] ⇒    150004 ZX2SB_BEEP C(0.2) C(5) S(2)
+[JGeneratorSB] ⇒    150500 PAUSE 100
+[JGeneratorSB] ⇒    151000 apuesta=apuesta*10
+[JGeneratorSB] ⇒    151001 GOTO 114000
+[JGeneratorSB] ⇒    200000 ZX_AT 17,1
+[JGeneratorSB] ⇒    200001 ZX_PuntoyComa
+[JGeneratorSB] ⇒    200002 ZX_PRINT "Lo siento,no hubo suerte,repite"
+[JGeneratorSB] ⇒    200003 ZX_NewLine
+[JGeneratorSB] ⇒    200004 ZX2SB_BEEP C(0.3) C(0) S(2)
+[JGeneratorSB] ⇒    200500 PAUSE 150
+[JGeneratorSB] ⇒    201000 dinero=dinero-apuesta
+[JGeneratorSB] ⇒    202000 IF dinero=0 THEN
+[JGeneratorSB] ⇒    202001 GOTO 210000
+[JGeneratorSB] ⇒    202002 End If
+[JGeneratorSB] ⇒    203000 GOTO 101000
+[JGeneratorSB] ⇒    211000 ZX_AT 18,0
+[JGeneratorSB] ⇒    211001 ZX_PuntoyComa
+[JGeneratorSB] ⇒    211002 ZX_PRINT "Ademas, dejas de jugar"
+[JGeneratorSB] ⇒    211003 ZX_NewLine
+[JGeneratorSB] ⇒    212000 ZX_AT 19,0
+[JGeneratorSB] ⇒    212001 ZX_PuntoyComa
+[JGeneratorSB] ⇒    212002 ZX_PRINT "Te quedaste sin nada"
+[JGeneratorSB] ⇒    212003 ZX_NewLine
+[JGeneratorSB] ⇒    212100 FOR M=1 TO 20
+[JGeneratorSB] ⇒    212200 ZX2SB_BEEP C(0.2) C(2) S(2)
+[JGeneratorSB] ⇒    212300 END FOR m
+[JGeneratorSB] ⇒    213000 GOTO 30000
+[JGeneratorSB] ⇒    600000 REM 
+[JGeneratorSB] ⇒    600100 REM *** Buscar nombres ***
+[JGeneratorSB] ⇒    600200 REM 
+[JGeneratorSB] ⇒    601000 RESTORE 7000
+[JGeneratorSB] ⇒    602000 a=INT(RND*28)+1
+[JGeneratorSB] ⇒    603000 FOR N=1 TO a
+[JGeneratorSB] ⇒    604000 READ c$
+[JGeneratorSB] ⇒    604001 END FOR n
+[JGeneratorSB] ⇒    605000 RESTORE 8000
+[JGeneratorSB] ⇒    606000 a=INT(RND*28)+1
+[JGeneratorSB] ⇒    607000 FOR N=1 TO a
+[JGeneratorSB] ⇒    608000 READ p$
+[JGeneratorSB] ⇒    608001 END FOR n
+[JGeneratorSB] ⇒    609000 RESTORE 9000
+[JGeneratorSB] ⇒    610000 a=INT(RND*28)+1
+[JGeneratorSB] ⇒    611000 FOR N=1 TO a
+[JGeneratorSB] ⇒    612000 READ k$
+[JGeneratorSB] ⇒    612001 END FOR n
+[JGeneratorSB] ⇒    618000 RETURN
+[JGeneratorSB] ⇒    650000 REM 
+[JGeneratorSB] ⇒    650100 REM aqui van los datas
+[JGeneratorSB] ⇒    650200 REM 
+[JGeneratorSB] ⇒    700000 DATA "cuenca"
+[JGeneratorSB] ⇒    800000 DATA "cuenca"
+[JGeneratorSB] ⇒    900000 DATA "cuenca"
+[JGeneratorSB] ⇒    9000 ::
+[JGeneratorSB] ⇒    9010 REM =========================================
+[JGeneratorSB] ⇒    9020 REM ===== FUNCIONES AUXILIARES ZX BASIC =====
+[JGeneratorSB] ⇒    9030 REM =========================================
+[JGeneratorSB] ⇒    9040 ::
+[JGeneratorSB] ⇒    9050 DEFine PROC ZX2SB_INIT
+[JGeneratorSB] ⇒    9060 MODE 8:WINDOW 512,256,0,0:CLS
+[JGeneratorSB] ⇒    9070 PRINT "######  #     #    #####    #####  ###### "
+[JGeneratorSB] ⇒    9080 PRINT "     #   #   #         #   #       #     #"
+[JGeneratorSB] ⇒    9090 PRINT "    #     # #          #   #       #     #"
+[JGeneratorSB] ⇒    9100 PRINT "   #       #       #####    #####  ###### "
+[JGeneratorSB] ⇒    9110 PRINT "  #       # #      #             # #     #"
+[JGeneratorSB] ⇒    9120 PRINT " #       #   #     #             # #     #"
+[JGeneratorSB] ⇒    9130 PRINT "######  #     #    #####    #####  ###### "
+[JGeneratorSB] ⇒    9140 PRINT:PRINT "ZX2SB v0.0α":PRINT "by javu61@hotmail.com"
+[JGeneratorSB] ⇒    9150 PAUSE 75:WINDOW 405,250,52,3:BORDER 5,0,1:PAPER 0:CLS
+[JGeneratorSB] ⇒    9160 End DEFine ZX2SB_INIT
+[JGeneratorSB] ⇒    9180 ::
+[JGeneratorSB] ⇒    9190 ::
+[JGeneratorSB] ⇒    9200 REM =========================================
+[JGeneratorSB] ⇒    9210 REM ===== ZX SCREEN EMULATION (Fase 1) ======
+[JGeneratorSB] ⇒    9220 REM =========================================
+[JGeneratorSB] ⇒    9230 ::
+[JGeneratorSB] ⇒    9240 DEFine PROC ZX_PRINT(a$)
+[JGeneratorSB] ⇒    9250   PRINT a$;
+[JGeneratorSB] ⇒    9260 END DEFine ZX_PRINT
+[JGeneratorSB] ⇒    9270 ::
+[JGeneratorSB] ⇒    9280 DEFine PROC ZX_PuntoyComa
+[JGeneratorSB] ⇒    9290   REM Separador ; - Fase 1: ZX_PRINT ya suprime newline
+[JGeneratorSB] ⇒    9300 END DEFine ZX_PuntoyComa
+[JGeneratorSB] ⇒    9310 ::
+[JGeneratorSB] ⇒    9320 DEFine PROC ZX_Coma
+[JGeneratorSB] ⇒    9330   PRINT ",";
+[JGeneratorSB] ⇒    9340 END DEFine ZX_Coma
+[JGeneratorSB] ⇒    9350 ::
+[JGeneratorSB] ⇒    9360 DEFine PROC ZX_NewLine
+[JGeneratorSB] ⇒    9370   PRINT
+[JGeneratorSB] ⇒    9380 END DEFine ZX_NewLine
+[JGeneratorSB] ⇒    9390 ::
+[JGeneratorSB] ⇒    9400 DEFine PROC ZX_TAB(col)
+[JGeneratorSB] ⇒    9410   PRINT TAB(col);
+[JGeneratorSB] ⇒    9420 END DEFine ZX_TAB
+[JGeneratorSB] ⇒    9430 ::
+[JGeneratorSB] ⇒    9440 DEFine PROC ZX_AT(x,y)
+[JGeneratorSB] ⇒    9450   AT x,y
+[JGeneratorSB] ⇒    9460 END DEFine ZX_AT
+[JGeneratorSB] ⇒    9470 ::
+[JGeneratorSB] ⇒    9480 DEFine PROC ZX_CLS
+[JGeneratorSB] ⇒    9490   CLS
+[JGeneratorSB] ⇒    9500 END DEFine ZX_CLS
+[JGeneratorSB] ⇒    9510 ::
+[JGeneratorSB] ⇒    9520 DEFine PROC ZX_INK(n)
+[JGeneratorSB] ⇒    9530   INK n
+[JGeneratorSB] ⇒    9540 END DEFine ZX_INK
+[JGeneratorSB] ⇒    9550 ::
+[JGeneratorSB] ⇒    9560 DEFine PROC ZX_PAPER(n)
+[JGeneratorSB] ⇒    9570   PAPER n
+[JGeneratorSB] ⇒    9580 END DEFine ZX_PAPER
+[JGeneratorSB] ⇒    9590 ::
+[JGeneratorSB] ⇒    9600 DEFine PROC ZX_BORDER(n)
+[JGeneratorSB] ⇒    9610   BORDER n
+[JGeneratorSB] ⇒    9620 END DEFine ZX_BORDER
+[JGeneratorSB] ⇒    9630 ::
+[JGeneratorSB] ⇒    9640 DEFine PROC ZX_BRIGHT(n)
+[JGeneratorSB] ⇒    9650   REM BRIGHT no soportado en QL - Fase 1
+[JGeneratorSB] ⇒    9660 END DEFine ZX_BRIGHT
+[JGeneratorSB] ⇒    9670 ::
+[JGeneratorSB] ⇒    9680 DEFine PROC ZX_FLASH(n)
+[JGeneratorSB] ⇒    9690   REM FLASH no soportado en QL - Fase 1
+[JGeneratorSB] ⇒    9700 END DEFine ZX_FLASH
+[JGeneratorSB] ⇒    9710 ::
+[JGeneratorSB] ⇒    9720 DEFine PROC ZX_INVERSE(n)
+[JGeneratorSB] ⇒    9730   REM INVERSE no soportado en QL - Fase 1
+[JGeneratorSB] ⇒    9740 END DEFine ZX_INVERSE
+[JGeneratorSB] ⇒    9750 ::
+[JGeneratorSB] ⇒    9760 DEFine PROC ZX_OVER(n)
+[JGeneratorSB] ⇒    9770   REM OVER no soportado en QL - Fase 1
+[JGeneratorSB] ⇒    9780 END DEFine ZX_OVER
+[JGeneratorSB] ⇒    9790 ::
+[JGeneratorSB] ⇒    9810 ::
+[JGeneratorSB] ⇒    9820 DEFine PROC ZX2SB_BEEP
+[JGeneratorSB] ⇒    9830   PRINT "Función ZX_BASIC ZX2SB_BEEP no soportada en el QL"
+[JGeneratorSB] ⇒    9840   Stop
+[JGeneratorSB] ⇒    9850 End DEFine ZX2SB_BEEP
+[JGeneratorSB] ⇒    9870 ::
+[JGeneratorSB] [DIRECTOR] Ejecutando Renumerador
+[JRenum.1] 002: 1 REM **************************************************************
+[JRenum.1] 003: 2 REM * GENERADO POR ZX2SB 0.0α by javu61 (29/12/2026 12:39:03)    *
+[JRenum.1] 004: 3 REM **************************************************************
+[JRenum.1] 005: 4 REM * Si el resultado no es correcto, por favor contacta         *
+[JRenum.1] 006: 5 REM * javu61@hotmail.com, intentaré solucionarlo                 *
+[JRenum.1] 007: 6 REM **************************************************************
+[JRenum.1] 008: 7 ZX2SB_INIT
+[JRenum.1] 009: 81 ::
+[JRenum.1] 010: 1500 REM *******************
+[JRenum.1] 011: 1600 REM * Cesar Hernandez *
+[JRenum.1] 012: 1700 REM *  {7F} MONSER S.A.  *
+[JRenum.1] 013: 1800 REM *   Tragaperras   *
+[JRenum.1] 014: 1900 REM *******************
+[JRenum.1] 015: 2000 REM 
+[JRenum.1] 016: 2100 REM 
+[JRenum.1] 017: 2200 REM **rutina instrucciones***
+[JRenum.1] 018: 2300 REM 
+[JRenum.1] 019: 2500 ZX_BORDER 6
+[JRenum.1] 020: 2501 PAPER 2
+[JRenum.1] 021: 2502 INK 6
+[JRenum.1] 022: 2503 ZX_CLS
+[JRenum.1] 023: 4000 ZX_AT 5,5
+[JRenum.1] 024: 4001 ZX_PuntoyComa
+[JRenum.1] 025: 4002 ZX_PRINT "I N S T R U C C I O N E S"
+[JRenum.1] 026: 4003 ZX_NewLine
+[JRenum.1] 027: 4500 ZX_AT 7,0
+[JRenum.1] 028: 4501 ZX_PuntoyComa
+[JRenum.1] 029: 4502 ZX_PRINT "Tienes 500 pts. inicialmente."
+[JRenum.1] 030: 4503 ZX_NewLine
+[JRenum.1] 031: 5000 ZX_AT 8,0
+[JRenum.1] 032: 5001 ZX_PuntoyComa
+[JRenum.1] 033: 5002 ZX_PRINT "Puedes jugar cualquier cantidad."
+[JRenum.1] 034: 5003 ZX_NewLine
+[JRenum.1] 035: 5500 ZX_AT 9,0
+[JRenum.1] 036: 5501 ZX_PuntoyComa
+[JRenum.1] 037: 5502 ZX_PRINT "Si coinciden dos 1as. capitales"
+[JRenum.1] 038: 5503 ZX_NewLine
+[JRenum.1] 039: 6000 ZX_AT 11,3
+[JRenum.1] 040: 6001 ZX_PuntoyComa
+[JRenum.1] 041: 6002 ZX_PRINT "Multiplicas tu apuesta por 3"
+[JRenum.1] 042: 6003 ZX_NewLine
+[JRenum.1] 043: 6500 ZX_AT 13,0
+[JRenum.1] 044: 6501 ZX_PuntoyComa
+[JRenum.1] 045: 6502 ZX_PRINT "Si coinciden tres capitales"
+[JRenum.1] 046: 6503 ZX_NewLine
+[JRenum.1] 047: 7000 ZX_AT 15,3
+[JRenum.1] 048: 7001 ZX_PuntoyComa
+[JRenum.1] 049: 7002 ZX_PRINT "Multiplicas apuesta por 10"
+[JRenum.1] 050: 7003 ZX_NewLine
+[JRenum.1] 051: 7500 ZX_AT 17,0
+[JRenum.1] 052: 7501 ZX_PuntoyComa
+[JRenum.1] 053: 7502 ZX_PRINT "En otro caso,pierdes lo apostado"
+[JRenum.1] 054: 7503 ZX_NewLine
+[JRenum.1] 055: 8000 ZX_AT 19,10
+[JRenum.1] 056: 8001 ZX_PuntoyComa
+[JRenum.1] 057: 8002 ZX_PRINT " ahora... S U E R T E"
+[JRenum.1] 058: 8003 ZX_NewLine
+[JRenum.1] 059: 29000 INK 5
+[JRenum.1] 060: 30000 ZX_PRINT 1
+[JRenum.1] 061: 30001 ZX_NewLine
+[JRenum.1] 062: 30002 ZX_PRINT " pulsa una tecla para continuar"
+[JRenum.1] 063: 30003 ZX_NewLine
+[JRenum.1] 064: 31000 IF INKEY$<>"" THEN
+[JRenum.1] 065: 31001 GOTO 50000
+[JRenum.1] 066: 31002 End If
+[JRenum.1] 067: 32000 GOTO 31000
+[JRenum.1] 068: 50000 dinero=500
+[JRenum.1] 069: 50001 ZX_CLS
+[JRenum.1] 070: 100000 REM 
+[JRenum.1] 071: 100100 REM ***  apuesta  ***
+[JRenum.1] 072: 100200 REM 
+[JRenum.1] 073: 100500 INK 5
+[JRenum.1] 074: 100501 PAPER 0
+[JRenum.1] 075: 100502 ZX2SB_BEEP C(0.2) C(0) S(2)
+[JRenum.1] 076: 100503 ZX_CLS
+[JRenum.1] 077: 101000 ZX_CLS
+[JRenum.1] 078: 101001 ZX_AT 15,3
+[JRenum.1] 079: 101002 ZX_PuntoyComa
+[JRenum.1] 080: 101003 ZX_PRINT "Dispones de: "
+[JRenum.1] 081: 101004 ZX_PuntoyComa
+[JRenum.1] 082: 101005 ZX_PRINT dinero
+[JRenum.1] 083: 101006 ZX_PuntoyComa
+[JRenum.1] 084: 101007 ZX_PRINT " pesetas."
+[JRenum.1] 085: 101008 ZX_NewLine
+[JRenum.1] 086: 101009 ZX2SB_BEEP C(0.3) C(0) S(2)
+[JRenum.1] 087: 101500 INPUT 17001,P,C("Cuanto apuestas esta vez? ")
+[JRenum.1] 088: 101501 INPUT 17000,N,V(apuesta)
+[JRenum.1] 089: 102000 IF apuesta>dinero THEN
+[JRenum.1] 090: 102001 GOTO 101000
+[JRenum.1] 091: 102002 End If
+[JRenum.1] 092: 103000 IF apuesta<1 THEN
+[JRenum.1] 093: 103001 GOTO 101000
+[JRenum.1] 094: 103002 End If
+[JRenum.1] 095: 105000 ZX_AT 17,3
+[JRenum.1] 096: 105001 ZX_PuntoyComa
+[JRenum.1] 097: 105002 ZX_PRINT "Veamos que suerte tienes               "
+[JRenum.1] 098: 105003 ZX_NewLine
+[JRenum.1] 099: 105004 ZX2SB_BEEP C(0.2) C(5) S(2)
+[JRenum.1] 100: 105500 PAUSE 100
+[JRenum.1] 101: 105700 REM 
+[JRenum.1] 102: 105800 REM * voy a buscar nombre *
+[JRenum.1] 103: 106000 GOSUB 600000
+[JRenum.1] 104: 106500 PLOT C(10) C(120) S(2)
+[JRenum.1] 105: 106501 DRAW C(0) C(20) S(2)
+[JRenum.1] 106: 106502 DRAW C(60) C(0) S(2)
+[JRenum.1] 107: 106503 DRAW C(0) C(20) U(UNARY_MINUS) S(2)
+[JRenum.1] 108: 106504 DRAW C(60) U(UNARY_MINUS) C(0) S(2)
+[JRenum.1] 109: 107000 PLOT C(90) C(120) S(2)
+[JRenum.1] 110: 107001 DRAW C(0) C(20) S(2)
+[JRenum.1] 111: 107002 DRAW C(60) C(0) S(2)
+[JRenum.1] 112: 107003 DRAW C(0) C(20) U(UNARY_MINUS) S(2)
+[JRenum.1] 113: 107004 DRAW C(60) U(UNARY_MINUS) C(0) S(2)
+[JRenum.1] 114: 107500 PLOT C(170) C(120) S(2)
+[JRenum.1] 115: 107501 DRAW C(0) C(20) S(2)
+[JRenum.1] 116: 107502 DRAW C(60) C(0) S(2)
+[JRenum.1] 117: 107503 DRAW C(0) C(20) U(UNARY_MINUS) S(2)
+[JRenum.1] 118: 107504 DRAW C(60) U(UNARY_MINUS) C(0) S(2)
+[JRenum.1] 119: 108000 ZX_AT 5,2
+[JRenum.1] 120: 108001 ZX_PuntoyComa
+[JRenum.1] 121: 108002 ZX_PRINT c$
+[JRenum.1] 122: 108003 ZX_NewLine
+[JRenum.1] 123: 108500 ZX_AT 5,12
+[JRenum.1] 124: 108501 ZX_PuntoyComa
+[JRenum.1] 125: 108502 ZX_PRINT p$
+[JRenum.1] 126: 108503 ZX_NewLine
+[JRenum.1] 127: 109000 ZX_AT 5,22
+[JRenum.1] 128: 109001 ZX_PuntoyComa
+[JRenum.1] 129: 109002 ZX_PRINT k$
+[JRenum.1] 130: 109003 ZX_NewLine
+[JRenum.1] 131: 109200 PAUSE 50
+[JRenum.1] 132: 110000 IF c$<>p$ THEN
+[JRenum.1] 133: 110001 GOTO 200000
+[JRenum.1] 134: 110002 End If
+[JRenum.1] 135: 111000 IF p$=k$ THEN
+[JRenum.1] 136: 111001 GOTO 150000
+[JRenum.1] 137: 111002 End If
+[JRenum.1] 138: 112000 ZX_AT 17,1
+[JRenum.1] 139: 112001 ZX_PuntoyComa
+[JRenum.1] 140: 112002 ZX_PRINT "Enhorabuena, solo fallaste una!         "
+[JRenum.1] 141: 112003 ZX_NewLine
+[JRenum.1] 142: 112004 ZX2SB_BEEP C(0.2) C(0) S(2)
+[JRenum.1] 143: 112500 PAUSE 100
+[JRenum.1] 144: 113000 apuesta=apuesta*3
+[JRenum.1] 145: 114000 dinero=dinero+apuesta
+[JRenum.1] 146: 115000 GOTO 101000
+[JRenum.1] 147: 150000 ZX_AT 17,1
+[JRenum.1] 148: 150001 ZX_PuntoyComa
+[JRenum.1] 149: 150002 ZX_PRINT "Maravilloso, diste en la diana!          "
+[JRenum.1] 150: 150003 ZX_NewLine
+[JRenum.1] 151: 150004 ZX2SB_BEEP C(0.2) C(5) S(2)
+[JRenum.1] 152: 150500 PAUSE 100
+[JRenum.1] 153: 151000 apuesta=apuesta*10
+[JRenum.1] 154: 151001 GOTO 114000
+[JRenum.1] 155: 200000 ZX_AT 17,1
+[JRenum.1] 156: 200001 ZX_PuntoyComa
+[JRenum.1] 157: 200002 ZX_PRINT "Lo siento,no hubo suerte,repite"
+[JRenum.1] 158: 200003 ZX_NewLine
+[JRenum.1] 159: 200004 ZX2SB_BEEP C(0.3) C(0) S(2)
+[JRenum.1] 160: 200500 PAUSE 150
+[JRenum.1] 161: 201000 dinero=dinero-apuesta
+[JRenum.1] 162: 202000 IF dinero=0 THEN
+[JRenum.1] 163: 202001 GOTO 210000
+[JRenum.1] 164: 202002 End If
+[JRenum.1] 165: 203000 GOTO 101000
+[JRenum.1] 166: 211000 ZX_AT 18,0
+[JRenum.1] 167: 211001 ZX_PuntoyComa
+[JRenum.1] 168: 211002 ZX_PRINT "Ademas, dejas de jugar"
+[JRenum.1] 169: 211003 ZX_NewLine
+[JRenum.1] 170: 212000 ZX_AT 19,0
+[JRenum.1] 171: 212001 ZX_PuntoyComa
+[JRenum.1] 172: 212002 ZX_PRINT "Te quedaste sin nada"
+[JRenum.1] 173: 212003 ZX_NewLine
+[JRenum.1] 174: 212100 FOR M=1 TO 20
+[JRenum.1] 175: 212200 ZX2SB_BEEP C(0.2) C(2) S(2)
+[JRenum.1] 176: 212300 END FOR m
+[JRenum.1] 177: 213000 GOTO 30000
+[JRenum.1] 178: 600000 REM 
+[JRenum.1] 179: 600100 REM *** Buscar nombres ***
+[JRenum.1] 180: 600200 REM 
+[JRenum.1] 181: 601000 RESTORE 7000
+[JRenum.1] 182: 602000 a=INT(RND*28)+1
+[JRenum.1] 183: 603000 FOR N=1 TO a
+[JRenum.1] 184: 604000 READ c$
+[JRenum.1] 185: 604001 END FOR n
+[JRenum.1] 186: 605000 RESTORE 8000
+[JRenum.1] 187: 606000 a=INT(RND*28)+1
+[JRenum.1] 188: 607000 FOR N=1 TO a
+[JRenum.1] 189: 608000 READ p$
+[JRenum.1] 190: 608001 END FOR n
+[JRenum.1] 191: 609000 RESTORE 9000
+[JRenum.1] 192: 610000 a=INT(RND*28)+1
+[JRenum.1] 193: 611000 FOR N=1 TO a
+[JRenum.1] 194: 612000 READ k$
+[JRenum.1] 195: 612001 END FOR n
+[JRenum.1] 196: 618000 RETURN
+[JRenum.1] 197: 650000 REM 
+[JRenum.1] 198: 650100 REM aqui van los datas
+[JRenum.1] 199: 650200 REM 
+[JRenum.1] 200: 700000 DATA "cuenca"
+[JRenum.1] 201: 800000 DATA "cuenca"
+[JRenum.1] 202: 900000 DATA "cuenca"
+[JRenum.1] 203: 9000 ::
+[JRenum.1] 204: 9010 REM =========================================
+[JRenum.1] 205: 9020 REM ===== FUNCIONES AUXILIARES ZX BASIC =====
+[JRenum.1] 206: 9030 REM =========================================
+[JRenum.1] 207: 9040 ::
+[JRenum.1] 208: 9050 DEFine PROC ZX2SB_INIT
+[JRenum.1] 209: 9060 MODE 8:WINDOW 512,256,0,0:CLS
+[JRenum.1] 210: 9070 PRINT "######  #     #    #####    #####  ###### "
+[JRenum.1] 211: 9080 PRINT "     #   #   #         #   #       #     #"
+[JRenum.1] 212: 9090 PRINT "    #     # #          #   #       #     #"
+[JRenum.1] 213: 9100 PRINT "   #       #       #####    #####  ###### "
+[JRenum.1] 214: 9110 PRINT "  #       # #      #             # #     #"
+[JRenum.1] 215: 9120 PRINT " #       #   #     #             # #     #"
+[JRenum.1] 216: 9130 PRINT "######  #     #    #####    #####  ###### "
+[JRenum.1] 217: 9140 PRINT:PRINT "ZX2SB v0.0α":PRINT "by javu61@hotmail.com"
+[JRenum.1] 218: 9150 PAUSE 75:WINDOW 405,250,52,3:BORDER 5,0,1:PAPER 0:CLS
+[JRenum.1] 219: 9160 End DEFine ZX2SB_INIT
+[JRenum.1] 220: 9180 ::
+[JRenum.1] 221: 9190 ::
+[JRenum.1] 222: 9200 REM =========================================
+[JRenum.1] 223: 9210 REM ===== ZX SCREEN EMULATION (Fase 1) ======
+[JRenum.1] 224: 9220 REM =========================================
+[JRenum.1] 225: 9230 ::
+[JRenum.1] 226: 9240 DEFine PROC ZX_PRINT(a$)
+[JRenum.1] 227: 9250   PRINT a$;
+[JRenum.1] 228: 9260 END DEFine ZX_PRINT
+[JRenum.1] 229: 9270 ::
+[JRenum.1] 230: 9280 DEFine PROC ZX_PuntoyComa
+[JRenum.1] 231: 9290   REM Separador ; - Fase 1: ZX_PRINT ya suprime newline
+[JRenum.1] 232: 9300 END DEFine ZX_PuntoyComa
+[JRenum.1] 233: 9310 ::
+[JRenum.1] 234: 9320 DEFine PROC ZX_Coma
+[JRenum.1] 235: 9330   PRINT ",";
+[JRenum.1] 236: 9340 END DEFine ZX_Coma
+[JRenum.1] 237: 9350 ::
+[JRenum.1] 238: 9360 DEFine PROC ZX_NewLine
+[JRenum.1] 239: 9370   PRINT
+[JRenum.1] 240: 9380 END DEFine ZX_NewLine
+[JRenum.1] 241: 9390 ::
+[JRenum.1] 242: 9400 DEFine PROC ZX_TAB(col)
+[JRenum.1] 243: 9410   PRINT TAB(col);
+[JRenum.1] 244: 9420 END DEFine ZX_TAB
+[JRenum.1] 245: 9430 ::
+[JRenum.1] 246: 9440 DEFine PROC ZX_AT(x,y)
+[JRenum.1] 247: 9450   AT x,y
+[JRenum.1] 248: 9460 END DEFine ZX_AT
+[JRenum.1] 249: 9470 ::
+[JRenum.1] 250: 9480 DEFine PROC ZX_CLS
+[JRenum.1] 251: 9490   CLS
+[JRenum.1] 252: 9500 END DEFine ZX_CLS
+[JRenum.1] 253: 9510 ::
+[JRenum.1] 254: 9520 DEFine PROC ZX_INK(n)
+[JRenum.1] 255: 9530   INK n
+[JRenum.1] 256: 9540 END DEFine ZX_INK
+[JRenum.1] 257: 9550 ::
+[JRenum.1] 258: 9560 DEFine PROC ZX_PAPER(n)
+[JRenum.1] 259: 9570   PAPER n
+[JRenum.1] 260: 9580 END DEFine ZX_PAPER
+[JRenum.1] 261: 9590 ::
+[JRenum.1] 262: 9600 DEFine PROC ZX_BORDER(n)
+[JRenum.1] 263: 9610   BORDER n
+[JRenum.1] 264: 9620 END DEFine ZX_BORDER
+[JRenum.1] 265: 9630 ::
+[JRenum.1] 266: 9640 DEFine PROC ZX_BRIGHT(n)
+[JRenum.1] 267: 9650   REM BRIGHT no soportado en QL - Fase 1
+[JRenum.1] 268: 9660 END DEFine ZX_BRIGHT
+[JRenum.1] 269: 9670 ::
+[JRenum.1] 270: 9680 DEFine PROC ZX_FLASH(n)
+[JRenum.1] 271: 9690   REM FLASH no soportado en QL - Fase 1
+[JRenum.1] 272: 9700 END DEFine ZX_FLASH
+[JRenum.1] 273: 9710 ::
+[JRenum.1] 274: 9720 DEFine PROC ZX_INVERSE(n)
+[JRenum.1] 275: 9730   REM INVERSE no soportado en QL - Fase 1
+[JRenum.1] 276: 9740 END DEFine ZX_INVERSE
+[JRenum.1] 277: 9750 ::
+[JRenum.1] 278: 9760 DEFine PROC ZX_OVER(n)
+[JRenum.1] 279: 9770   REM OVER no soportado en QL - Fase 1
+[JRenum.1] 280: 9780 END DEFine ZX_OVER
+[JRenum.1] 281: 9790 ::
+[JRenum.1] 282: 9810 ::
+[JRenum.1] 283: 9820 DEFine PROC ZX2SB_BEEP
+[JRenum.1] 284: 9830   PRINT "Función ZX_BASIC ZX2SB_BEEP no soportada en el QL"
+[JRenum.1] 285: 9840   Stop
+[JRenum.1] 286: 9850 End DEFine ZX2SB_BEEP
+[JRenum.1] 287: 9870 ::
+[JRenum]  
+[JRenum] Finalizado correctamente
