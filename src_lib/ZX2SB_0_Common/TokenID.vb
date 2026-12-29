@@ -185,7 +185,7 @@ Public Enum TokenID As Integer
 
     '1 argumento
     TK_CHR_S = TokenFamily.TF_GENERAL + TokenTipo.TT_FUNCION + TokenAridad.TA_ST1 + 31
-    TK_INKEY_S = TokenFamily.TF_GENERAL + TokenTipo.TT_FUNCION + TokenAridad.TA_ST1 + 33
+    TK_INKEY_S = TokenFamily.TF_GENERAL + TokenTipo.TT_FUNCION + TokenAridad.TA_ST0 + 33
     TK_STR_S = TokenFamily.TF_GENERAFN + TokenTipo.TT_FUNCION + TokenAridad.TA_ST1 + 51
     TK_VAL_S = TokenFamily.TF_GENERAFN + TokenTipo.TT_FUNCION + TokenAridad.TA_ST1 + 52
 
