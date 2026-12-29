@@ -360,6 +360,7 @@ Public Module QLFnLibrary
         Lineas.Add("PRINT " & Constantes.C_COMILLAS & "######  #     #    #####    #####  ###### " & Constantes.C_COMILLAS)
         Lineas.Add("PRINT:PRINT " & Constantes.C_COMILLAS & "ZX2SB v" & Constantes.VER_PROG & Constantes.C_COMILLAS & ":PRINT " & Constantes.C_COMILLAS & "by javu61@hotmail.com" & Constantes.C_COMILLAS)
         Lineas.Add("PAUSE 75:WINDOW 405,250,52,3:BORDER 5,0,1:PAPER 0:CLS")
+        Lineas.Add("SCALE 250,0,0")
         Return Lineas
     End Function
 
@@ -525,6 +526,40 @@ Public Module QLFnLibrary
         lines.Add($"{ln}   REM OVER no soportado en QL - Fase 1")
         ln += 10
         lines.Add($"{ln} END DEFine ZX_OVER")
+        ln += 10
+        lines.Add($"{ln} ::")
+        ln += 10
+
+        ' ====================================================
+        ' Gráficos ZX → QL (Fase 1)
+        ' ====================================================
+
+        ' ZX_PLOT: Dibuja un punto (mapea a PLOT nativo QL)
+        lines.Add($"{ln} DEFine PROC ZX_PLOT(x,y)")
+        ln += 10
+        lines.Add($"{ln}   PLOT x,y")
+        ln += 10
+        lines.Add($"{ln} END DEFine ZX_PLOT")
+        ln += 10
+        lines.Add($"{ln} ::")
+        ln += 10
+
+        ' ZX_DRAW: Dibuja línea relativa desde posición actual (mapea a LINE_R)
+        lines.Add($"{ln} DEFine PROC ZX_DRAW(dx,dy)")
+        ln += 10
+        lines.Add($"{ln}   LINE_R dx,dy")
+        ln += 10
+        lines.Add($"{ln} END DEFine ZX_DRAW")
+        ln += 10
+        lines.Add($"{ln} ::")
+        ln += 10
+
+        ' ZX_CIRCLE: Dibuja círculo (mapea a ARC con ángulo completo)
+        lines.Add($"{ln} DEFine PROC ZX_CIRCLE(x,y,r)")
+        ln += 10
+        lines.Add($"{ln}   ARC x,y,r,0,360")
+        ln += 10
+        lines.Add($"{ln} END DEFine ZX_CIRCLE")
         ln += 10
         lines.Add($"{ln} ::")
         ln += 10

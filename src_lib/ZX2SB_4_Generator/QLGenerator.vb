@@ -264,6 +264,16 @@ Public Module QLGenerator
                 ' Convertir valores RPN serializados a infix (BORDER, PAUSE, INK, etc.)
                 stmt = ValorAInfixSiRPN(stmt)
 
+                ' Interceptar comandos gráficos ZX → ZX_ (Fase 1)
+                Select Case tk.ID
+                    Case TokenID.TK_PLOT
+                        Return $"ZX_PLOT {stmt}"
+                    Case TokenID.TK_DRAW
+                        Return $"ZX_DRAW {stmt}"
+                    Case TokenID.TK_CIRCLE
+                        Return $"ZX_CIRCLE {stmt}"
+                End Select
+
                 If (tk.ID = TokenID.TK_GOTO) OrElse (tk.ID = TokenID.TK_GOSUB) OrElse (tk.ID = TokenID.TK_RESTORE) Then
                     If IsNumeric(stmt) Then
                         stmt = stmt & "00"

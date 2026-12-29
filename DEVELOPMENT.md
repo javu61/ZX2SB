@@ -83,3 +83,5 @@ Interceptar todos los comandos de pantalla del ZX BASIC y redirigirlos a procedi
 | `src_lib/ZX2SB_4_Generator/QLFnLibrary.vb` | Añadido `Generate_ZX_System()` con todos los procedimientos `ZX_` |
 | `src_lib/ZX2SB_4_Generator/QLGenerator.vb` | `Generar_PRINT`, `EmitirDirectivaPRINT`, `SentenciaSimpleQL`, `EmitirFuncionesAuxiliares` |
 | `DEVELOPMENT.md` | Nuevo fichier de estado |
+
+- [ ] **Caracteres acentuados**: el QL usa su propio juego de caracteres. Mapear acentos ZX (á, é, í, ó, ú, ñ, etc.) a caracteres QL equivalentes en las cadenas generadas.
