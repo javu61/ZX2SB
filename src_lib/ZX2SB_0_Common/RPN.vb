@@ -223,6 +223,13 @@ Public Module RPN
                             .Arity = 0
                         })
 
+                Case GetKindLetter(RPNKind.SENTENCIA)  ' llamada a sentencia/procedimiento
+                    rpn.Add(New RPN_Node With {
+                            .Kind = RPNKind.SENTENCIA,
+                            .Value = content,
+                            .Arity = If(String.IsNullOrWhiteSpace(content), 0, Integer.Parse(content))
+                        })
+
                 Case Else
                     Throw New FormatException($"IR RPN inválido: tipo desconocido '{KindRecibido}'")
 
@@ -322,6 +329,16 @@ Public Module RPN
 
                     ' construir correctamente
                     stack.Push($"{baseVar}({String.Join(",", args)})")
+
+                Case RPNKind.SENTENCIA
+                    ' Pop arity arguments and join with commas
+                    Dim args As New List(Of String)
+                    For i As Integer = 1 To n.Arity
+                        If stack.Count > 0 Then
+                            args.Insert(0, stack.Pop())
+                        End If
+                    Next
+                    stack.Push(String.Join(",", args))
             End Select
 
         Next

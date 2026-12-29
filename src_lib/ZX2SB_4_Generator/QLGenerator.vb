@@ -281,6 +281,9 @@ Public Module QLGenerator
                 ' REGISTRAR SIEMPRE EL USO DE LA FN
                 RegistrarFN(tk)
 
+                ' Convertir valor RPN serializado a infix (ej: BEEP C(0.2) C(0) S(2) → 0.2,0)
+                stmt = ValorAInfixSiRPN(stmt)
+
                 If tk.IsFunction Then
                     ' FUNCIÓN
                     If stmt <> "" Then
