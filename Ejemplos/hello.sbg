@@ -1,0 +1,182 @@
+1 REM **************************************************************
+2 REM * GENERADO POR ZX2SB 0.0α by javu61 (24/05/2026 12:30:02)    *
+3 REM **************************************************************
+4 REM * Si el resultado no es correcto, por favor contacta         *
+5 REM * javu61@hotmail.com, intentaré solucionarlo                 *
+6 REM **************************************************************
+7 ZX2SB_INIT
+81 ::
+1500 REM *******************
+1600 REM * Cesar Hernandez *
+1700 REM *  {7F} MONSER S.A.  *
+1800 REM *   Tragaperras   *
+1900 REM *******************
+2000 REM 
+2100 REM 
+2200 REM **rutina instrucciones***
+2300 REM 
+2500 BORDER C(6)
+2501 PAPER C(2)
+2502 INK C(6)
+2503 CLS
+4000 AT 5,5
+4001 PRINT "I N S T R U C C I O N E S"
+4500 AT 7,0
+4501 PRINT "Tienes 500 pts. inicialmente."
+5000 AT 8,0
+5001 PRINT "Puedes jugar cualquier cantidad."
+5500 AT 9,0
+5501 PRINT "Si coinciden dos 1as. capitales"
+6000 AT 11,3
+6001 PRINT "Multiplicas tu apuesta por 3"
+6500 AT 13,0
+6501 PRINT "Si coinciden tres capitales"
+7000 AT 15,3
+7001 PRINT "Multiplicas apuesta por 10"
+7500 AT 17,0
+7501 PRINT "En otro caso,pierdes lo apostado"
+8000 AT 19,10
+8001 PRINT " ahora... S U E R T E"
+29000 INK C(5)
+30000 PRINT 1
+30001 PRINT " pulsa una tecla para continuar"
+31000 IF "" THEN
+31001 GOTO 50000
+31002 End If
+32000 GOTO 31000
+50000 dinero=500
+50001 CLS
+100000 REM 
+100100 REM ***  apuesta  ***
+100200 REM 
+100500 INK C(5)
+100501 PAPER C(0)
+100502 ZX2SB_BEEP C(0.2) , C(0)
+100503 CLS
+101000 CLS
+101001 AT 15,3
+101002 PRINT "Dispones de: ";
+101003 PRINT dinero;
+101004 PRINT " pesetas."
+101005 ZX2SB_BEEP C(0.3) , C(0)
+101500 INPUT 17001,P,C("Cuanto apuestas esta vez? ")
+101501 INPUT 17000,N,V(apuesta)
+102000 IF apuesta>dinero THEN
+102001 GOTO 101000
+102002 End If
+103000 IF apuesta<1 THEN
+103001 GOTO 101000
+103002 End If
+105000 AT 17,3
+105001 PRINT "Veamos que suerte tienes               "
+105002 ZX2SB_BEEP C(0.2) , C(5)
+105500 PAUSE C(100)
+105700 REM 
+105800 REM * voy a buscar nombre *
+106000 GOSUB 600000
+106500 PLOT C(10) , C(120) ,
+106501 DRAW C(0) , C(20) ,
+106502 DRAW C(60) , C(0) ,
+106503 DRAW C(0) , C(20) U(UNARY_MINUS) ,
+106504 DRAW C(60) B(-) , C(0) ,
+107000 PLOT C(90) , C(120) ,
+107001 DRAW C(0) , C(20) ,
+107002 DRAW C(60) , C(0) ,
+107003 DRAW C(0) , C(20) U(UNARY_MINUS) ,
+107004 DRAW C(60) B(-) , C(0) ,
+107500 PLOT C(170) , C(120) ,
+107501 DRAW C(0) , C(20) ,
+107502 DRAW C(60) , C(0) ,
+107503 DRAW C(0) , C(20) U(UNARY_MINUS) ,
+107504 DRAW C(60) B(-) , C(0) ,
+108000 AT 5,2
+108001 PRINT c$
+108500 AT 5,12
+108501 PRINT p$
+109000 AT 5,22
+109001 PRINT k$
+109200 PAUSE C(50)
+110000 IF c$<>p$ THEN
+110001 GOTO 200000
+110002 End If
+111000 IF p$=k$ THEN
+111001 GOTO 150000
+111002 End If
+112000 AT 17,1
+112001 PRINT "Enhorabuena, solo fallaste una!         "
+112002 ZX2SB_BEEP C(0.2) , C(0)
+112500 PAUSE C(100)
+113000 apuesta=apuesta*3
+114000 dinero=dinero+apuesta
+115000 GOTO 101000
+150000 AT 17,1
+150001 PRINT "Maravilloso, diste en la diana!          "
+150002 ZX2SB_BEEP C(0.2) , C(5)
+150500 PAUSE C(100)
+151000 apuesta=apuesta*10
+151001 GOTO 114000
+200000 AT 17,1
+200001 PRINT "Lo siento,no hubo suerte,repite"
+200002 ZX2SB_BEEP C(0.3) , C(0)
+200500 PAUSE C(150)
+201000 dinero=dinero-apuesta
+202000 IF dinero=0 THEN
+202001 GOTO 210000
+202002 End If
+203000 GOTO 101000
+211000 AT 18,0
+211001 PRINT "Ademas, dejas de jugar"
+212000 AT 19,0
+212001 PRINT "Te quedaste sin nada"
+212100 FOR M=1 TO 20
+212200 ZX2SB_BEEP C(0.2) , C(2)
+212300 END FOR m
+213000 GOTO 30000
+600000 REM 
+600100 REM *** Buscar nombres ***
+600200 REM 
+601000 RESTORE 7000
+602000 a=INT(RND*28)+1
+603000 FOR N=1 TO a
+604000 READ c$
+604001 END FOR n
+605000 RESTORE 8000
+606000 a=INT(RND*28)+1
+607000 FOR N=1 TO a
+608000 READ p$
+608001 END FOR n
+609000 RESTORE 9000
+610000 a=INT(RND*28)+1
+611000 FOR N=1 TO a
+612000 READ k$
+612001 END FOR n
+618000 RETURN
+650000 REM 
+650100 REM aqui van los datas
+650200 REM 
+700000 DATA "cuenca"
+800000 DATA "cuenca"
+900000 DATA "cuenca"
+9000 ::
+9010 REM =========================================
+9020 REM ===== FUNCIONES AUXILIARES ZX BASIC =====
+9030 REM =========================================
+9040 ::
+9050 DEFine PROC ZX2SB_INIT
+9060 MODE 8:WINDOW 512,256,0,0:CLS
+9070 PRINT "######  #     #    #####    #####  ###### "
+9080 PRINT "     #   #   #         #   #       #     #"
+9090 PRINT "    #     # #          #   #       #     #"
+9100 PRINT "   #       #       #####    #####  ###### "
+9110 PRINT "  #       # #      #             # #     #"
+9120 PRINT " #       #   #     #             # #     #"
+9130 PRINT "######  #     #    #####    #####  ###### "
+9140 PRINT:PRINT "ZX2SB v0.0α":PRINT "by javu61@hotmail.com"
+9150 PAUSE 75:WINDOW 405,250,52,3:BORDER 5,0,1:PAPER 0:CLS
+9160 End DEFine ZX2SB_INIT
+9180 ::
+9190 DEFine PROC ZX2SB_BEEP
+9200   PRINT "Función ZX_BASIC ZX2SB_BEEP no soportada en el QL"
+9210   Stop
+9220 End DEFine ZX2SB_BEEP
+9240 ::

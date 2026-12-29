@@ -19,7 +19,8 @@
 '  Agrupaciones: Agrupan contenido para su consumo (variables, cadenas, etc.)
 '  Especiales: Marcadores que no generan código
 
-' A = Aridad. Nro de argumentos que necesita, se usará en funciones y en pseudo funciones de uso interno como TCO_INIT 
+' A = Aridad. Nro de argumentos que necesita, y el tipo que retorna (numérico o cadena) de una función
+'     se usará en funciones y en pseudo funciones de uso interno como TCO_INIT 
 
 ' NN = índice correlativo dentro del grupo
 ' =====================================================
@@ -44,13 +45,18 @@ Public Enum TokenTipo As Integer
 End Enum
 
 Public Enum TokenAridad As Integer
-    TA_NOA = 9 * 100    'Sin aridad
-    TA_NR0 = 0 * 100    '0 Función numérica
-    TA_NR1 = 1 * 100    '1 Función numérica
-    TA_NR2 = 2 * 100    '2 Función numérica
-    TA_ST0 = 3 * 100    '0 Función de Cadena
+    TA_NOA = 0 * 100    'Sin aridad
+
+    TA_NR0 = 1 * 100    '0 Función numérica
+    TA_NR1 = 2 * 100    '1 Función numérica
+    TA_NR2 = 3 * 100    '2 Función numérica
+
     TA_ST1 = 4 * 100    '1 Función de Cadena
-    TA_ST2 = 5 * 100    '2 Función de Cadena
+
+    TA_PR0 = 5 * 100    '0 Procedimiento
+    TA_PR1 = 6 * 100    '1 Procedimiento
+    TA_PR2 = 7 * 100    '2 Procedimiento
+    TA_PR3 = 8 * 100    '3 Procedimiento
 End Enum
 
 
@@ -159,12 +165,12 @@ Public Enum TokenID As Integer
     ' =====================================================
     TK_TAB = TokenFamily.TF_GENERAL + TokenTipo.TT_DIRECTIVA + TokenAridad.TA_NOA + 0
     TK_AT = TokenFamily.TF_GENERAL + TokenTipo.TT_DIRECTIVA + TokenAridad.TA_NOA + 1
-    TK_BRIGHT = TokenFamily.TF_GENERAL + TokenTipo.TT_DIRECTIVA + TokenAridad.TA_NOA + 2
-    TK_FLASH = TokenFamily.TF_GENERAL + TokenTipo.TT_DIRECTIVA + TokenAridad.TA_NOA + 3
-    TK_INK = TokenFamily.TF_GENERAL + TokenTipo.TT_DIRECTIVA + TokenAridad.TA_NOA + 4
-    TK_INVERSE = TokenFamily.TF_GENERAL + TokenTipo.TT_DIRECTIVA + TokenAridad.TA_NOA + 5
-    TK_OVER = TokenFamily.TF_GENERAL + TokenTipo.TT_DIRECTIVA + TokenAridad.TA_NOA + 6
-    TK_PAPER = TokenFamily.TF_GENERAL + TokenTipo.TT_DIRECTIVA + TokenAridad.TA_NOA + 7
+    TK_BRIGHT = TokenFamily.TF_GENERAL + TokenTipo.TT_DIRECTIVA + TokenAridad.TA_PR1 + 2
+    TK_FLASH = TokenFamily.TF_GENERAL + TokenTipo.TT_DIRECTIVA + TokenAridad.TA_PR1 + 3
+    TK_INK = TokenFamily.TF_GENERAL + TokenTipo.TT_DIRECTIVA + TokenAridad.TA_PR1 + 4
+    TK_INVERSE = TokenFamily.TF_GENERAL + TokenTipo.TT_DIRECTIVA + TokenAridad.TA_PR1 + 5
+    TK_OVER = TokenFamily.TF_GENERAL + TokenTipo.TT_DIRECTIVA + TokenAridad.TA_PR1 + 6
+    TK_PAPER = TokenFamily.TF_GENERAL + TokenTipo.TT_DIRECTIVA + TokenAridad.TA_PR1 + 7
 
     ' =====================================================
     ' FUNCIONES ZX BASIC
@@ -210,12 +216,12 @@ Public Enum TokenID As Integer
     TK_CLEAR_RAM = TokenFamily.TF_GENERAFN + TokenTipo.TT_FUNCION + TokenAridad.TA_NR1 + 26
 
     ' =====================================================
-    ' PROCEDIMIENTOS DE MANEJO DE PERIFERICOS
+    ' PROCEDIMIENTOS DE MANEJO DE PANTALLA Y PERIFERICOS
     ' =====================================================
-    TK_BORDER = TokenFamily.TF_GENERAL + TokenTipo.TT_PROCEDIMIENTO + TokenAridad.TA_NOA + 0
-    TK_CIRCLE = TokenFamily.TF_GENERAL + TokenTipo.TT_PROCEDIMIENTO + TokenAridad.TA_NOA + 1
-    TK_DRAW = TokenFamily.TF_GENERAL + TokenTipo.TT_PROCEDIMIENTO + TokenAridad.TA_NOA + 2
-    TK_PLOT = TokenFamily.TF_GENERAL + TokenTipo.TT_PROCEDIMIENTO + TokenAridad.TA_NOA + 3
+    TK_BORDER = TokenFamily.TF_GENERAL + TokenTipo.TT_PROCEDIMIENTO + TokenAridad.TA_PR1 + 0
+    TK_CIRCLE = TokenFamily.TF_GENERAL + TokenTipo.TT_PROCEDIMIENTO + TokenAridad.TA_PR3 + 1
+    TK_DRAW = TokenFamily.TF_GENERAL + TokenTipo.TT_PROCEDIMIENTO + TokenAridad.TA_PR2 + 2
+    TK_PLOT = TokenFamily.TF_GENERAL + TokenTipo.TT_PROCEDIMIENTO + TokenAridad.TA_PR2 + 3
     TK_POINT = TokenFamily.TF_GENERAL + TokenTipo.TT_FUNCION + TokenAridad.TA_NR2 + 8
 
     TK_BEEP = TokenFamily.TF_GENERAFN + TokenTipo.TT_PROCEDIMIENTO + TokenAridad.TA_NOA + 4

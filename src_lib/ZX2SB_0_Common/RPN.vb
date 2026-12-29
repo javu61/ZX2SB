@@ -8,12 +8,13 @@ Public Module RPN
         CTE          ' Constante literal (5, "HELLO")
         UNARY_OP     ' Operador unario (UNARY_MINUS, NOT)
         BINARY_OP    ' Operador binario (+, -, *, AND, =, etc.)
-        FUN_CALL     ' Llamada a función 
         ASSIGN       ' Asignación en un LET, separa L y R
         IDX          ' Acceso a array con indices
         FOR_TO       ' TO del FOR
         FOR_STEP     ' STEP del FOR
         DATA_SEP     ' Separador de DATA (la coma)
+        SENTENCIA    ' Llamada a sentencia
+        CALL_PF      ' Llamada a procedimiento o función
     End Enum
 
     Public Function PrecedenciaFromTxt(op As String) As Integer
@@ -64,12 +65,15 @@ Public Module RPN
             Case RPNKind.CTE : Return "C"c
             Case RPNKind.UNARY_OP : Return "U"c
             Case RPNKind.BINARY_OP : Return "B"c
-            Case RPNKind.FUN_CALL : Return "F"c
+            Case RPNKind.CALL_PF : Return "F"c
             Case RPNKind.ASSIGN : Return "A"c
             Case RPNKind.IDX : Return "I"c
             Case RPNKind.FOR_TO : Return "T"c
-            Case RPNKind.FOR_STEP : Return "S"c
-            Case RPNKind.DATA_SEP : Return "M"c
+            Case RPNKind.FOR_STEP : Return "P"c
+            Case RPNKind.SENTENCIA : Return "S"c
+            Case RPNKind.DATA_SEP : Return "D"c
+            Case Else
+                Throw New FormatException($"Tipo King desconocido {kind}")
         End Select
         Return CChar(Constantes.CADENAVACIA)
     End Function
@@ -103,8 +107,7 @@ Public Module RPN
 
             ' --- esperar '(' ---
             If i >= text.Length OrElse text(i) <> "("c Then
-                Throw New FormatException(
-                $"IR: ParseRPN inválido: esperaba '(' tras '{KindRecibido}'")
+                Throw New FormatException(                $"IR: ParseRPN inválido: esperaba '(' tras '{KindRecibido}'")
             End If
 
             i += 1 ' consumir '('
@@ -167,13 +170,25 @@ Public Module RPN
                         .Value = content
                     })
 
-                Case GetKindLetter(RPNKind.FUN_CALL)
+                Case GetKindLetter(RPNKind.CALL_PF)
                     Dim parts = content.Split(","c)
+
+                    Dim fname As String = parts(0)
+                    Dim arity As Integer = 0
+
+                    If parts.Length > 1 Then
+                        arity = Integer.Parse(parts(1))
+                    Else
+                        arity = 0 ' ✅ sin aridad → asumir 0 (ej: RND)
+                    End If
+
                     rpn.Add(New RPN_Node With {
-                        .Kind = RPNKind.FUN_CALL,
-                        .Value = parts(0),
-                        .Arity = Integer.Parse(parts(1))
+                        .Kind = RPNKind.CALL_PF,
+                        .Value = fname,
+                        .Arity = arity,
+                        .TokenID = Token.GetIDFromTokenName(fname)
                     })
+
 
                 Case GetKindLetter(RPNKind.IDX)
                     Dim parts = SplitTopLevel(content, ","c)
@@ -276,7 +291,7 @@ Public Module RPN
                     If n.Value = UNARY_MINUS Then n.Value = "-"
                     stack.Push($"{n.Value}{a}")
 
-                Case RPNKind.FUN_CALL
+                Case RPNKind.CALL_PF
                     Dim args As New List(Of String)
 
                     For i As Integer = 1 To n.Arity

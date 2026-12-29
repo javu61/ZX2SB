@@ -1,3 +1,118 @@
-IRP 1.0 (Generado 21/05/2026 19:58:10)
--- SRC:  10 LET a=INT(RND*28)+1
-99902 10                                                     ; --  TCO_LINE
+IRP 1.0 (Generado 29/12/2026 10:47:34)
+-- SRC:  15 REM *******************
+99002 15                                                     ; --  TCO_LINE
+21036 *******************                                    ; --  TK_REM
+99001                                                        ; --  TCO_EOL
+-- SRC:  16 REM * Cesar Hernandez *
+99002 16                                                     ; --  TCO_LINE
+21036 * Cesar Hernandez *                                    ; --  TK_REM
+99001                                                        ; --  TCO_EOL
+-- SRC:  17 REM *  {7F} MONSER S.A.  *
+99002 17                                                     ; --  TCO_LINE
+21036 *  {7F} MONSER S.A.  *                                 ; --  TK_REM
+99001                                                        ; --  TCO_EOL
+-- SRC:  18 REM *   Tragaperras   *
+99002 18                                                     ; --  TCO_LINE
+21036 *   Tragaperras   *                                    ; --  TK_REM
+99001                                                        ; --  TCO_EOL
+-- SRC:  19 REM *******************
+99002 19                                                     ; --  TCO_LINE
+21036 *******************                                    ; --  TK_REM
+99001                                                        ; --  TCO_EOL
+-- SRC:  20 REM
+99002 20                                                     ; --  TCO_LINE
+21036                                                        ; --  TK_REM
+99001                                                        ; --  TCO_EOL
+-- SRC:  21 REM
+99002 21                                                     ; --  TCO_LINE
+21036                                                        ; --  TK_REM
+99001                                                        ; --  TCO_EOL
+-- SRC:  22 REM "**rutina instrucciones***"
+99002 22                                                     ; --  TCO_LINE
+21036 "**rutina instrucciones***"                            ; --  TK_REM
+99001                                                        ; --  TCO_EOL
+-- SRC:  23 REM
+99002 23                                                     ; --  TCO_LINE
+21036                                                        ; --  TK_REM
+99001                                                        ; --  TCO_EOL
+-- SRC:  25 BORDER 6: PAPER 2: INK 6: CLS
+99002 25                                                     ; --  TCO_LINE
+13600 C(6)                                                   ; --  TK_BORDER
+16607 C(2)                                                   ; --  TK_PAPER
+16604 C(6)                                                   ; --  TK_INK
+11021                                                        ; --  TK_CLS
+99001                                                        ; --  TCO_EOL
+-- SRC:  40 PRINT AT 5,5;"I N S T R U C C I O N E S"
+99002 40                                                     ; --  TCO_LINE
+21035 16001,P,C(5) D(,) C(5)                                 ; --  TK_PRINT TK_AT
+21035 17001,N,C("I N S T R U C C I O N E S")                 ; --  TK_PRINT TES_NUMBER
+99001                                                        ; --  TCO_EOL
+-- SRC:  45 PRINT AT 7,0;"Tienes 500 pts. inicialmente."
+99002 45                                                     ; --  TCO_LINE
+21035 16001,P,C(7) D(,) C(0)                                 ; --  TK_PRINT TK_AT
+21035 17001,N,C("Tienes 500 pts. inicialmente.")             ; --  TK_PRINT TES_NUMBER
+99001                                                        ; --  TCO_EOL
+-- SRC:  50 PRINT AT 8,0;"Puedes jugar cualquier cantidad."
+99002 50                                                     ; --  TCO_LINE
+21035 16001,P,C(8) D(,) C(0)                                 ; --  TK_PRINT TK_AT
+21035 17001,N,C("Puedes jugar cualquier cantidad.")          ; --  TK_PRINT TES_NUMBER
+99001                                                        ; --  TCO_EOL
+-- SRC:  55 PRINT AT 9,0;"Si coinciden dos 1as. capitales"
+99002 55                                                     ; --  TCO_LINE
+21035 16001,P,C(9) D(,) C(0)                                 ; --  TK_PRINT TK_AT
+21035 17001,N,C("Si coinciden dos 1as. capitales")           ; --  TK_PRINT TES_NUMBER
+99001                                                        ; --  TCO_EOL
+-- SRC:  60 PRINT AT 11,3;"Multiplicas tu apuesta por 3"
+99002 60                                                     ; --  TCO_LINE
+21035 16001,P,C(11) D(,) C(3)                                ; --  TK_PRINT TK_AT
+21035 17001,N,C("Multiplicas tu apuesta por 3")              ; --  TK_PRINT TES_NUMBER
+99001                                                        ; --  TCO_EOL
+-- SRC:  65 PRINT AT 13,0;"Si coinciden tres capitales"
+99002 65                                                     ; --  TCO_LINE
+21035 16001,P,C(13) D(,) C(0)                                ; --  TK_PRINT TK_AT
+21035 17001,N,C("Si coinciden tres capitales")               ; --  TK_PRINT TES_NUMBER
+99001                                                        ; --  TCO_EOL
+-- SRC:  70 PRINT AT 15,3;"Multiplicas apuesta por 10"
+99002 70                                                     ; --  TCO_LINE
+21035 16001,P,C(15) D(,) C(3)                                ; --  TK_PRINT TK_AT
+21035 17001,N,C("Multiplicas apuesta por 10")                ; --  TK_PRINT TES_NUMBER
+99001                                                        ; --  TCO_EOL
+-- SRC:  75 PRINT AT 17,0;"En otro caso,pierdes lo apostado"
+99002 75                                                     ; --  TCO_LINE
+21035 16001,P,C(17) D(,) C(0)                                ; --  TK_PRINT TK_AT
+21035 17001,N,C("En otro caso,pierdes lo apostado")          ; --  TK_PRINT TES_NUMBER
+99001                                                        ; --  TCO_EOL
+-- SRC:  80 PRINT AT 19,10;" ahora... S U E R T E"
+99002 80                                                     ; --  TCO_LINE
+21035 16001,P,C(19) D(,) C(10)                               ; --  TK_PRINT TK_AT
+21035 17001,N,C(" ahora... S U E R T E")                     ; --  TK_PRINT TES_NUMBER
+99001                                                        ; --  TCO_EOL
+-- SRC:  290 INK 5
+99002 290                                                    ; --  TCO_LINE
+16604 C(5)                                                   ; --  TK_INK
+99001                                                        ; --  TCO_EOL
+-- SRC:  300 PRINT #1;" pulsa una tecla para continuar"
+99002 300                                                    ; --  TCO_LINE
+21035 15019,N,C(1)                                           ; --  TK_PRINT TK_CANAL
+21035 17001,N,C(" pulsa una tecla para continuar")           ; --  TK_PRINT TES_NUMBER
+99001                                                        ; --  TCO_EOL
+-- SRC:  310 IF INKEY$<>"" THEN GO TO 500
+99002 310                                                    ; --  TCO_LINE
+21030 B(<>) F(TK_INKEY_S,1) C("")                            ; --  TK_IF
+11029 500                                                    ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  320 GO TO 310
+99002 320                                                    ; --  TCO_LINE
+11029 310                                                    ; --  TK_GOTO
+99001                                                        ; --  TCO_EOL
+-- SRC:  500 LET dinero=500: CLS
+99002 500                                                    ; --  TCO_LINE
+21032 V(dinero) A(=) C(500)                                  ; --  TK_LET
+11021                                                        ; --  TK_CLS
+99001                                                        ; --  TCO_EOL
+-- SRC:  1000 REM
+99002 1000                                                   ; --  TCO_LINE
+21036                                                        ; --  TK_REM
+99001                                                        ; --  TCO_EOL
+-- SRC:  1001 REM ***  apuesta  ***
+99002 1001                   

@@ -120,7 +120,7 @@ Public Module NormalizadorZX
         ' Ajustar los paréntesis de las funciones
         ' -----------------------------------------
         ValidarParentesis(lineaTokens)                         'Valida que los paréntesis esten equilibrados para evitar problemas en el análisis posterior
-        lineaTokens = ProcesarFuncionesRecursivo(lineaTokens)  'Añade [] a las funciones para evitar ambiguedades
+        lineaTokens = ProcesarFuncionesRecursivo(lineaTokens)  'Añade [ ] a las funciones para evitar ambiguedades
 
         ' -----------------------------------------
         ' Emitir resultado
@@ -230,14 +230,12 @@ Public Module NormalizadorZX
             ' -----------------------------------------
             If tk.ID = TokenID.TSP_PAR_ABIERTO Then
 
-                Dim fin As Integer = i
-                Dim subTokens = ExtraerParentesis(tokens, fin)
+                Dim fin As Integer = BuscarFinParentesis(tokens, i)
 
-                Dim procesado = ProcesarFuncionesRecursivo(subTokens)
-
-                resultado.Add(New Token(TokenID.TSP_PAR_ABIERTO, "("))
-                resultado.AddRange(procesado)
-                resultado.Add(New Token(TokenID.TSP_PAR_CERRADO, ")"))
+                ' copiar exactamente lo que hay entre inicio y fin de paréntesis
+                For j = i To fin - 1
+                    resultado.Add(tokens(j))
+                Next
 
                 i = fin
                 Continue While
@@ -264,10 +262,17 @@ Public Module NormalizadorZX
         Dim tk = tokens(pos)
 
         ' -----------------------------------------
-        ' CASO 1: paréntesis
+        ' CASO 1: paréntesis → usar búsqueda de fin
         ' -----------------------------------------
         If tk.ID = TokenID.TSP_PAR_ABIERTO Then
-            Return ExtraerParentesis(tokens, pos)
+
+            Dim inicio As Integer = pos
+            Dim fin As Integer = BuscarFinParentesis(tokens, pos)
+
+            salida.AddRange(tokens.GetRange(inicio, fin - inicio))
+            pos = fin
+
+            Return salida
         End If
 
         ' -----------------------------------------
@@ -275,10 +280,11 @@ Public Module NormalizadorZX
         ' -----------------------------------------
         If tk.IsFunction() Then
 
-            ' la función completa es el operando
             Dim inicio As Integer = pos
-            pos += 1 ' saltar función
 
+            pos += 1 ' avanzar tras la función
+
+            ' 🔥 el operando de la función se resuelve recursivamente
             Dim subl = ExtraerOperando(tokens, pos)
 
             salida.AddRange(tokens.GetRange(inicio, pos - inicio))
@@ -290,12 +296,13 @@ Public Module NormalizadorZX
         ' -----------------------------------------
         If tk.ID = TokenID.TOP_MINUS Then
 
-            salida.Add(tk)
+            Dim inicio As Integer = pos
+
             pos += 1
 
             Dim subl = ExtraerOperando(tokens, pos)
-            salida.AddRange(subl)
 
+            salida.AddRange(tokens.GetRange(inicio, pos - inicio))
             Return salida
         End If
 
@@ -309,30 +316,104 @@ Public Module NormalizadorZX
 
     End Function
 
-    Private Function ExtraerParentesis(tokens As List(Of Token),
-                                   ByRef pos As Integer) As List(Of Token)
+    'Private Function ExtraerOperando(tokens As List(Of Token), ByRef pos As Integer) As List(Of Token)
 
-        Dim salida As New List(Of Token)
+    '    Dim salida As New List(Of Token)
+
+    '    If pos >= tokens.Count Then Return salida
+
+    '    Dim tk = tokens(pos)
+
+    '    ' -----------------------------------------
+    '    ' CASO 1: paréntesis
+    '    ' -----------------------------------------
+    '    If tk.ID = TokenID.TSP_PAR_ABIERTO Then
+    '        Return ExtraerParentesis(tokens, pos)
+    '    End If
+
+    '    ' -----------------------------------------
+    '    ' CASO 2: función (recursivo)
+    '    ' -----------------------------------------
+    '    If tk.IsFunction() Then
+
+    '        ' la función completa es el operando
+    '        Dim inicio As Integer = pos
+    '        pos += 1 ' saltar función
+
+    '        Dim subl = ExtraerOperando(tokens, pos)
+
+    '        salida.AddRange(tokens.GetRange(inicio, pos - inicio))
+    '        Return salida
+    '    End If
+
+    '    ' -----------------------------------------
+    '    ' CASO 3: unario (-)
+    '    ' -----------------------------------------
+    '    If tk.ID = TokenID.TOP_MINUS Then
+
+    '        salida.Add(tk)
+    '        pos += 1
+
+    '        Dim subl = ExtraerOperando(tokens, pos)
+    '        salida.AddRange(subl)
+
+    '        Return salida
+    '    End If
+
+    '    ' -----------------------------------------
+    '    ' CASO 4: operando simple
+    '    ' -----------------------------------------
+    '    salida.Add(tk)
+    '    pos += 1
+
+    '    Return salida
+
+    'End Function
+
+    Private Function BuscarFinParentesis(tokens As List(Of Token), inicio As Integer) As Integer
+
         Dim nivel As Integer = 0
+        Dim pos As Integer = inicio
 
-        Do
+        While pos < tokens.Count
             Dim tk = tokens(pos)
 
             If tk.ID = TokenID.TSP_PAR_ABIERTO Then nivel += 1
             If tk.ID = TokenID.TSP_PAR_CERRADO Then nivel -= 1
 
-            salida.Add(tk)
             pos += 1
+            If nivel = 0 Then Exit While
+        End While
 
-        Loop While pos < tokens.Count AndAlso nivel > 0
-
-        ' quitar los paréntesis externos
-        salida.RemoveAt(0)
-        salida.RemoveAt(salida.Count - 1)
-
-        Return salida
+        ' Si no se cierra devuelve final de lista
+        Return pos
 
     End Function
+
+    'Private Function ExtraerParentesis(tokens As List(Of Token),
+    '                               ByRef pos As Integer) As List(Of Token)
+
+    '    Dim salida As New List(Of Token)
+    '    Dim nivel As Integer = 0
+
+    '    Do
+    '        Dim tk = tokens(pos)
+
+    '        If tk.ID = TokenID.TSP_PAR_ABIERTO Then nivel += 1
+    '        If tk.ID = TokenID.TSP_PAR_CERRADO Then nivel -= 1
+
+    '        salida.Add(tk)
+    '        pos += 1
+
+    '    Loop While pos < tokens.Count AndAlso nivel > 0
+
+    '    ' quitar los paréntesis externos
+    '    salida.RemoveAt(0)
+    '    salida.RemoveAt(salida.Count - 1)
+
+    '    Return salida
+
+    'End Function
 
     ' ============================================================================
     ' === Ajusta GOTO/GOSUB a partir de GO TO, GO SUB, GOTOn, GOSUBn           ===

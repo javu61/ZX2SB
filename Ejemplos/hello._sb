@@ -1,0 +1,182 @@
+1000 REM **************************************************************
+1010 REM * GENERADO POR ZX2SB 0.0α by javu61 (24/05/2026 12:30:02)    *
+1020 REM **************************************************************
+1030 REM * Si el resultado no es correcto, por favor contacta         *
+1040 REM * javu61@hotmail.com, intentaré solucionarlo                 *
+1050 REM **************************************************************
+1060 ZX2SB_INIT
+1070 ::
+1080 REM *******************
+1090 REM * Cesar Hernandez *
+1100 REM *  {7F} MONSER S.A.  *
+1110 REM *   Tragaperras   *
+1120 REM *******************
+1130 REM
+1140 REM
+1150 REM **rutina instrucciones***
+1160 REM
+1170 BORDER C(6)
+1180 PAPER C(2)
+1190 INK C(6)
+1200 CLS
+1210 AT 5,5
+1220 PRINT "I N S T R U C C I O N E S"
+1230 AT 7,0
+1240 PRINT "Tienes 500 pts. inicialmente."
+1250 AT 8,0
+1260 PRINT "Puedes jugar cualquier cantidad."
+1270 AT 9,0
+1280 PRINT "Si coinciden dos 1as. capitales"
+1290 AT 11,3
+1300 PRINT "Multiplicas tu apuesta por 3"
+1310 AT 13,0
+1320 PRINT "Si coinciden tres capitales"
+1330 AT 15,3
+1340 PRINT "Multiplicas apuesta por 10"
+1350 AT 17,0
+1360 PRINT "En otro caso,pierdes lo apostado"
+1370 AT 19,10
+1380 PRINT " ahora... S U E R T E"
+1390 INK C(5)
+1400 PRINT 1
+1410 PRINT " pulsa una tecla para continuar"
+1420 IF "" THEN
+1430   GOTO 1460
+1440 End If
+1450 GOTO 1420
+1460 dinero=500
+1470 CLS
+1480 REM
+1490 REM ***  apuesta  ***
+1500 REM
+1510 INK C(5)
+1520 PAPER C(0)
+1530 ZX2SB_BEEP C(0.2) , C(0)
+1540 CLS
+1550 CLS
+1560 AT 15,3
+1570 PRINT "Dispones de: ";
+1580 PRINT dinero;
+1590 PRINT " pesetas."
+1600 ZX2SB_BEEP C(0.3) , C(0)
+1610 INPUT 17001,P,C("Cuanto apuestas esta vez? ")
+1620 INPUT 17000,N,V(apuesta)
+1630 IF apuesta>dinero THEN
+1640   GOTO 1550
+1650 End If
+1660 IF apuesta<1 THEN
+1670   GOTO 1550
+1680 End If
+1690 AT 17,3
+1700 PRINT "Veamos que suerte tienes               "
+1710 ZX2SB_BEEP C(0.2) , C(5)
+1720 PAUSE C(100)
+1730 REM
+1740 REM * voy a buscar nombre *
+1750 GOSUB 2340
+1760 PLOT C(10) , C(120) ,
+1770 DRAW C(0) , C(20) ,
+1780 DRAW C(60) , C(0) ,
+1790 DRAW C(0) , C(20) U(UNARY_MINUS) ,
+1800 DRAW C(60) B(-) , C(0) ,
+1810 PLOT C(90) , C(120) ,
+1820 DRAW C(0) , C(20) ,
+1830 DRAW C(60) , C(0) ,
+1840 DRAW C(0) , C(20) U(UNARY_MINUS) ,
+1850 DRAW C(60) B(-) , C(0) ,
+1860 PLOT C(170) , C(120) ,
+1870 DRAW C(0) , C(20) ,
+1880 DRAW C(60) , C(0) ,
+1890 DRAW C(0) , C(20) U(UNARY_MINUS) ,
+1900 DRAW C(60) B(-) , C(0) ,
+1910 AT 5,2
+1920 PRINT c$
+1930 AT 5,12
+1940 PRINT p$
+1950 AT 5,22
+1960 PRINT k$
+1970 PAUSE C(50)
+1980 IF c$<>p$ THEN
+1990   GOTO 2170
+2000 End If
+2010 IF p$=k$ THEN
+2020   GOTO 2110
+2030 End If
+2040 AT 17,1
+2050 PRINT "Enhorabuena, solo fallaste una!         "
+2060 ZX2SB_BEEP C(0.2) , C(0)
+2070 PAUSE C(100)
+2080 apuesta=apuesta*3
+2090 dinero=dinero+apuesta
+2100 GOTO 1550
+2110 AT 17,1
+2120 PRINT "Maravilloso, diste en la diana!          "
+2130 ZX2SB_BEEP C(0.2) , C(5)
+2140 PAUSE C(100)
+2150 apuesta=apuesta*10
+2160 GOTO 2090
+2170 AT 17,1
+2180 PRINT "Lo siento,no hubo suerte,repite"
+2190 ZX2SB_BEEP C(0.3) , C(0)
+2200 PAUSE C(150)
+2210 dinero=dinero-apuesta
+2220 IF dinero=0 THEN
+2230   GOTO 2260
+2240 End If
+2250 GOTO 1550
+2260 AT 18,0
+2270 PRINT "Ademas, dejas de jugar"
+2280 AT 19,0
+2290 PRINT "Te quedaste sin nada"
+2300 FOR M=1 TO 20
+2310   ZX2SB_BEEP C(0.2) , C(2)
+2320 END FOR m
+2330 GOTO 1400
+2340 REM
+2350 REM *** Buscar nombres ***
+2360 REM
+2370 RESTORE 1330
+2380 a=INT(RND*28)+1
+2390 FOR N=1 TO a
+2400   READ c$
+2410 END FOR n
+2420 RESTORE 1370
+2430 a=INT(RND*28)+1
+2440 FOR N=1 TO a
+2450   READ p$
+2460 END FOR n
+2470 RESTORE 2590
+2480 a=INT(RND*28)+1
+2490 FOR N=1 TO a
+2500   READ k$
+2510 END FOR n
+2520 RETURN
+2530 REM
+2540 REM aqui van los datas
+2550 REM
+2560 DATA "cuenca"
+2570 DATA "cuenca"
+2580 DATA "cuenca"
+2590 ::
+2600 REM =========================================
+2610 REM ===== FUNCIONES AUXILIARES ZX BASIC =====
+2620 REM =========================================
+2630 ::
+2640 DEFine PROC ZX2SB_INIT
+2650   MODE 8:WINDOW 512,256,0,0:CLS
+2660   PRINT "######  #     #    #####    #####  ###### "
+2670   PRINT "     #   #   #         #   #       #     #"
+2680   PRINT "    #     # #          #   #       #     #"
+2690   PRINT "   #       #       #####    #####  ###### "
+2700   PRINT "  #       # #      #             # #     #"
+2710   PRINT " #       #   #     #             # #     #"
+2720   PRINT "######  #     #    #####    #####  ###### "
+2730   PRINT:PRINT "ZX2SB v0.0α":PRINT "by javu61@hotmail.com"
+2740   PAUSE 75:WINDOW 405,250,52,3:BORDER 5,0,1:PAPER 0:CLS
+2750 End DEFine ZX2SB_INIT
+2760 ::
+2770 DEFine PROC ZX2SB_BEEP
+2780   PRINT "Función ZX_BASIC ZX2SB_BEEP no soportada en el QL"
+2790   Stop
+2800 End DEFine ZX2SB_BEEP
+2810 ::

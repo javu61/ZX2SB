@@ -1,20 +1,10 @@
-10 LET A(sin 4)) = 28*C(
-19 LET a=INT(RND*28)+1 
-11 PRINT INT (B + SIN 4) * 5
-11 PRINT #3," pulsa una tecla para continuar"
-12 LET OP=1 : OPEN #3,"Fichero"
-13 CLOSE #3
-14 PRINT SIN 13
-15 GO TO 20 : GO TO20 : GOTO 20: GOTO20
-16 GO SUB 20 : GO SUB20 : GOSUB 20: GOSUB20
-
-1 REM *******************
-2 REM * Cesar Hernandez *
-3 REM *  {7F} MONSER S.A.  *
-4 REM *   Tragaperras   *
-5 REM *******************
-6 REM
-7 REM
+15 REM *******************
+16 REM * Cesar Hernandez *
+17 REM *  {7F} MONSER S.A.  *
+18 REM *   Tragaperras   *
+19 REM *******************
+20 REM
+21 REM
 22 REM "**rutina instrucciones***"
 23 REM
 25 BORDER 6: PAPER 2: INK 6: CLS

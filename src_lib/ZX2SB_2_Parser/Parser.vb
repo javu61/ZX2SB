@@ -246,10 +246,10 @@ Public Module Parser
                 Case TokenID.TK_INVERSE : Parse_UnaryStmt(tok.ID) : Exit Sub
 
 
-                Case TokenID.TK_CIRCLE : Parse_Graphics(tok.ID) : Exit Sub  'Circulo........: CIRCLE x,y,radio
-                Case TokenID.TK_DRAW : Parse_Graphics(tok.ID) : Exit Sub    'Línea..........: DRAW x,y,radio
-                Case TokenID.TK_PLOT : Parse_Graphics(tok.ID) : Exit Sub    'Punto..........: PLOT x,y
-                Case TokenID.TK_POINT : Parse_Graphics(tok.ID) : Exit Sub   'Color del punto: POINT x,y retorna 0 si es color paper, 1 si es ink
+                Case TokenID.TK_CIRCLE : Parse_Graphics(tok) : Exit Sub  'Circulo........: CIRCLE x,y,radio
+                Case TokenID.TK_DRAW : Parse_Graphics(tok) : Exit Sub    'Línea..........: DRAW x,y,radio
+                Case TokenID.TK_PLOT : Parse_Graphics(tok) : Exit Sub    'Punto..........: PLOT x,y
+                Case TokenID.TK_POINT : Parse_Graphics(tok) : Exit Sub   'Color del punto: POINT x,y retorna 0 si es color paper, 1 si es ink
 
                 Case TokenID.TK_POKE : Parse_BinaryStmt(tok.ID) : Exit Sub
                 Case TokenID.TK_OUT : Parse_BinaryStmt(tok.ID) : Exit Sub
@@ -898,7 +898,7 @@ Public Module Parser
         End If
 
         ' Emitir IR BEEP estructural
-        GuardarIRP_BEEP(exprDuration, exprPitch)
+        GuardarIRP_BEEP(Ttk(), exprDuration, exprPitch)
     End Sub
 
     Private Sub Parse_Run()
@@ -988,19 +988,16 @@ Public Module Parser
         GuardarIRP_FILE(id, expr)
     End Sub
 
-    Private Sub Parse_Graphics(id As TokenID)
+    Private Sub Parse_Graphics(tk As Token)
+        'Circulo........: CIRCLE x,y,radio
+        'Línea..........: DRAW x,y [,radio]
+        'Punto..........: PLOT x,y
+        'Color del punto: POINT (x,y)  FUNCION que retorna 0 si es color paper, 1 si es ink
+
         ' Consumir la palabra clave (PLOT, CIRCLE, etc.)
         NextToken()
 
-        Dim nrArg As Integer = 0
-        Select Case id
-            Case TokenID.TK_CIRCLE : nrArg = 3   'Circulo........: CIRCLE x,y,radio
-            Case TokenID.TK_DRAW : nrArg = -3    'Línea..........: DRAW x,y [,radio]
-            Case TokenID.TK_PLOT : nrArg = 2     'Punto..........: PLOT x,y
-            Case TokenID.TK_POINT : nrArg = 2    'Color del punto: POINT (x,y)  FUNCION que retorna 0 si es color paper, 1 si es ink
-        End Select
-
-        If (id = TokenID.TK_POINT) Then
+        If (tk.ID = TokenID.TK_POINT) Then
             If Tid() <> TokenID.TSP_PAR_ABIERTO Then
                 ErrorSintactico(TokenColumna(), "Point debe tener las coordenadas entre paréntesis")
             End If
@@ -1014,7 +1011,7 @@ Public Module Parser
 
         ' Coma obligatoria
         If Tid() <> TokenID.TSP_COMA Then
-            ErrorSintactico(TokenColumna, $"Se esperaba ',' en {id}")
+            ErrorSintactico(TokenColumna, $"Se esperaba ',' en {tk.ID}")
             Exit Sub
         End If
         NextToken()
@@ -1027,10 +1024,10 @@ Public Module Parser
 
         'Tercer argumento en algunos
         Dim expreTres As List(Of RPN.RPN_Node) = Nothing
-        If nrArg = 3 Then
+        If tk.getAridad = 3 Then
             ' Coma obligatoria
             If Tid() <> TokenID.TSP_COMA Then
-                ErrorSintactico(TokenColumna, $"Se esperaba ',' en {id}")
+                ErrorSintactico(TokenColumna, $"Se esperaba ',' en {tk.ID}")
                 Exit Sub
             End If
             NextToken()
@@ -1041,8 +1038,8 @@ Public Module Parser
             End If
         End If
 
-        If nrArg = -3 Then
-            ' Si hay Coma hay tercer parámetro
+        If tk.ID = TokenID.TK_DRAW Then
+            ' Si hay Coma es el tercer parámetro opcional en DRAW
             If Tid() = TokenID.TSP_COMA Then
                 NextToken()
                 ' Tercer argumento
@@ -1053,15 +1050,14 @@ Public Module Parser
 
         End If
 
-
-        If (id = TokenID.TK_POINT) Then
+        If (tk.ID = TokenID.TK_POINT) Then
             If Tid() <> TokenID.TSP_PAR_CERRADO Then
                 ErrorSintactico(TokenColumna(), "Point debe tener las coordenadas entre paréntesis")
             End If
         End If
 
         ' Emitir IR estructural
-        GuardarIRP_Graphics(id, expreUno, expreDos, expreTres)
+        GuardarIRP_Graphics(tk.ID, expreUno, expreDos, expreTres)
     End Sub
 
     Private Sub Parse_SimpleStmt(id As TokenID)
@@ -1123,7 +1119,6 @@ Public Module Parser
 
         Dim operators As New Stack(Of RPN_Node)
         resultado = New List(Of RPN_Node)
-        Dim ultimoFueOperando As Boolean = False
 
         While idx < tokensLinea.Count AndAlso
           Tid() <> TokenID.TCO_EOL AndAlso
@@ -1149,7 +1144,6 @@ Public Module Parser
                     .Value = ","
                 })
 
-                ultimoFueOperando = False
                 NextToken()
                 Continue While
             End If
@@ -1158,11 +1152,11 @@ Public Module Parser
             ' BLOQUES
             ' -----------------------------------------
             If HandleIdent(resultado) Then Continue While
-            If HandleFunction(resultado, ultimoFueOperando) Then Continue While
+            If HandleFunction(resultado) Then Continue While
             If HandleConstant(resultado) Then Continue While
-            If HandleOpenParen(operators, ultimoFueOperando) Then Continue While
-            If HandleCloseParen(operators, resultado, stopTokens, ultimoFueOperando) Then Continue While
-            If HandleOperator(operators, resultado, ultimoFueOperando) Then Continue While
+            If HandleOpenParen(operators) Then Continue While
+            If HandleCloseParen(operators, resultado, stopTokens) Then Continue While
+            If HandleOperator(operators, resultado) Then Continue While
 
             Return ErrorToken(1)
 
@@ -1173,12 +1167,18 @@ Public Module Parser
     End Function
 
     Private Function FinalizeOperators(operators As Stack(Of RPN_Node), resultado As List(Of RPN_Node)) As Boolean
+
         While operators.Count > 0
+
             If operators.Peek().Value = "(" Then
-                Return ErrorParentesis(3)
+                operators.Pop()   ' ✅ ignorar paréntesis sobrantes
+                Continue While
             End If
+
             resultado.Add(operators.Pop())
+
         End While
+
         Return True
     End Function
 
@@ -1186,6 +1186,9 @@ Public Module Parser
 
         If stopTokens = "" Then Return False
 
+
+
+        If Tid() = TokenID.TES_FIN_PAR AndAlso stopTokens.Contains(")") Then Return True
         If Tid() = TokenID.TSP_PAR_CERRADO AndAlso stopTokens.Contains(")") Then Return True
         If Tid() = TokenID.TSP_COMA AndAlso stopTokens.Contains(",") Then Return True
         If Tid() = TokenID.TSP_PUNTOYCOMA AndAlso stopTokens.Contains(";") Then Return True
@@ -1264,7 +1267,7 @@ Public Module Parser
     End Function
 
 
-    Private Function HandleFunction(ByRef resultado As List(Of RPN_Node), ByRef ultimoFueOperando As Boolean) As Boolean
+    Private Function HandleFunction(ByRef resultado As List(Of RPN_Node)) As Boolean
 
         If Not Ttk().IsFunction() Then Return False
 
@@ -1280,13 +1283,12 @@ Public Module Parser
         If arity = 0 Then
 
             resultado.Add(New RPN_Node With {
-                .Kind = RPNKind.FUN_CALL,
+                .Kind = RPNKind.CALL_PF,
                 .Value = funcName,
                 .TokenID = funcToken,
                 .Arity = 0
             })
 
-            ultimoFueOperando = True
             Return True
         End If
 
@@ -1304,13 +1306,12 @@ Public Module Parser
             resultado.AddRange(exprArg)
 
             resultado.Add(New RPN_Node With {
-                .Kind = RPNKind.FUN_CALL,
+                .Kind = RPNKind.CALL_PF,
                 .Value = funcName,
                 .TokenID = funcToken,
                 .Arity = 1
             })
 
-            ultimoFueOperando = True
             Return True
         End If
 
@@ -1338,13 +1339,12 @@ Public Module Parser
             resultado.AddRange(arg2)
 
             resultado.Add(New RPN_Node With {
-                .Kind = RPNKind.FUN_CALL,
+                .Kind = RPNKind.CALL_PF,
                 .Value = funcName,
                 .TokenID = funcToken,
                 .Arity = 2
             })
 
-            ultimoFueOperando = True
             Return True
         End If
 
@@ -1370,64 +1370,49 @@ Public Module Parser
 
     End Function
 
-    Private Function HandleOpenParen(operators As Stack(Of RPN_Node),
-                                ByRef ultimoFueOperando As Boolean) As Boolean
+    Private Function HandleOpenParen(operators As Stack(Of RPN_Node)) As Boolean
 
-        ' ❗ No aceptar si viene justo después de IDENT o FUNCTION
-        If Tid() <> TokenID.TSP_PAR_ABIERTO Then Return False
+        ' No aceptar si viene justo después de IDENT o FUNCTION
+        If Tid() <> TokenID.TSP_PAR_ABIERTO AndAlso Tid() <> TokenID.TES_INI_PAR Then Return False
 
-        operators.Push(New RPN_Node With {.Value = "("})
+        operators.Push(New RPN_Node With {.Value = "("})  ' Tanto ( como [ se convierten en paréntesis
 
         NextToken()
-        ultimoFueOperando = False
-
         Return True
 
     End Function
 
     Private Function HandleCloseParen(operators As Stack(Of RPN_Node),
                                       resultado As List(Of RPN_Node),
-                                      stopTokens As String,
-                                      ByRef ultimoFueOperando As Boolean) As Boolean
+                                      stopTokens As String) As Boolean
 
-        If Tid() = TokenID.TSP_PAR_CERRADO Then
-
-            ' 🔥 si este ')' es delimitador externo, salir SIN consumir
-            If stopTokens.Contains(")") Then Return False
-
-            While operators.Count > 0 AndAlso operators.Peek().Value <> "("
-                resultado.Add(operators.Pop())
-            End While
-
-            If operators.Count = 0 Then Return ErrorParentesis(1)
-
-            operators.Pop()
-
-            NextToken()
-            ultimoFueOperando = True
-
-            Return True
+        If Tid() <> TokenID.TSP_PAR_CERRADO AndAlso Tid() <> TokenID.TES_FIN_PAR Then
+            Return False
         End If
 
-        If Tid() <> TokenID.TSP_PAR_CERRADO Then Return False
-
+        ' 🔥 vaciar hasta "("
         While operators.Count > 0 AndAlso operators.Peek().Value <> "("
             resultado.Add(operators.Pop())
         End While
 
-        If operators.Count = 0 Then Return ErrorParentesis(2)
 
-        operators.Pop() ' quitar '('
+        If operators.Count = 0 Then
+            ' 🔥 ignorar cierre sobrante estructural
+            NextToken()
+            Return True
+        End If
+
+
+        operators.Pop()
+
         NextToken()
-
-        ultimoFueOperando = True
         Return True
 
     End Function
 
+
     Private Function HandleOperator(operators As Stack(Of RPN_Node),
-                                resultado As List(Of RPN_Node),
-                                ByRef ultimoFueOperando As Boolean) As Boolean
+                                    resultado As List(Of RPN_Node)) As Boolean
 
         If Not Ttk().IsOperator() Then Return False
 
@@ -1437,9 +1422,9 @@ Public Module Parser
         Dim kind As RPNKind
 
         ' ---------------------------------
-        ' 🔥 distinguir unario / binario
+        ' Distinguir menos unario / binario
         ' ---------------------------------
-        If opToken = TokenID.TOP_MINUS AndAlso Not ultimoFueOperando Then
+        If opToken = TokenID.TOP_MINUS AndAlso EsUnario() Then
             kind = RPNKind.UNARY_OP
             opText = RPN.UNARY_MINUS
         Else
@@ -1447,10 +1432,10 @@ Public Module Parser
         End If
 
         Dim node As New RPN_Node With {
-        .Kind = kind,
-        .TokenID = opToken,
-        .Value = opText
-    }
+            .Kind = kind,
+            .TokenID = opToken,
+            .Value = opText
+        }
 
         While operators.Count > 0 AndAlso
           operators.Peek().Value <> "(" AndAlso
@@ -1461,15 +1446,53 @@ Public Module Parser
 
         operators.Push(node)
 
-        ' ---------------------------------
-        ' IMPORTANTE
-        ' ---------------------------------
-        ultimoFueOperando = False
 
         NextToken()
         Return True
 
     End Function
+
+    Function EsUnario() As Boolean
+
+        ' Inicio absoluto
+        If idx = 0 Then Return True
+
+        Dim prev As Token = tokensLinea(idx - 1)
+
+        ' Si el anterior NO puede cerrar expresión → es unario
+        If Not PuedeCerrarExpresion(prev) Then
+            Return True
+        End If
+
+        Return False
+    End Function
+
+
+    Function PuedeCerrarExpresion(tok As Token) As Boolean
+
+        Select Case tok.ID
+
+        ' Literales
+            Case TokenID.TES_NUMBER,
+             TokenID.TES_STRING
+                Return True
+
+        ' Variables
+            Case TokenID.TES_IDENT
+                Return True
+
+        ' Cierre de paréntesis
+            Case TokenID.TSP_PAR_CERRADO
+                Return True
+
+        End Select
+
+        ' Funciones también generan valores
+        If tok.IsFunction() Then Return True
+
+        Return False
+    End Function
+
 
     Private Function ErrorParentesis(n As Integer) As Boolean
         ErrorSintactico(TokenColumna(), $"({n}) Paréntesis desequilibrados")
@@ -1774,7 +1797,7 @@ Public Module Parser
                     Return TokenID.TES_NUMBER
                 End If
 
-            Case RPNKind.FUN_CALL
+            Case RPNKind.CALL_PF
                 Return first.TokenID
 
             Case Else
@@ -1849,18 +1872,6 @@ Public Module Parser
 
     End Sub
 
-    Private Sub GuardarIRP_BEEP(exprDuration As List(Of RPN.RPN_Node), exprPitch As List(Of RPN.RPN_Node))
-
-        Dim sb As New StringBuilder()
-
-        sb.Append(RPN.RPN_ToText(exprDuration))
-        sb.Append(" , ")
-        sb.Append(RPN.RPN_ToText(exprPitch))
-
-        GuardarIRP_Token_Valor(TokenID.TK_BEEP, sb.ToString())
-
-    End Sub
-
     Private Sub GuardarIRP_RUN(expr As List(Of RPN.RPN_Node))
 
         Dim text As String = ""
@@ -1920,19 +1931,59 @@ Public Module Parser
     End Sub
 
     Private Sub GuardarIRP_Graphics(id As TokenID,
-                                    exprUno As List(Of RPN.RPN_Node),
-                                    exprDos As List(Of RPN.RPN_Node),
-                                    exprTres As List(Of RPN.RPN_Node))
+     exprUno As List(Of RPN_Node),
+     exprDos As List(Of RPN_Node),
+     exprTres As List(Of RPN_Node))
+
+        Dim lista As New List(Of RPN_Node)
+
+        ' ---------------------
+        ' Argumentos en orden
+        ' ---------------------
+        If exprUno IsNot Nothing Then lista.AddRange(exprUno)
+        If exprDos IsNot Nothing Then lista.AddRange(exprDos)
+        If exprTres IsNot Nothing Then lista.AddRange(exprTres)
+
+        ' ---------------------
+        ' Calcular aridad real
+        ' ---------------------
+        Dim arity As Integer = 0
+        If exprTres IsNot Nothing Then
+            arity = 3
+        ElseIf exprDos IsNot Nothing Then
+            arity = 2
+        ElseIf exprUno IsNot Nothing Then
+            arity = 1
+        End If
+
+        ' Nodo CALL
+        lista.Add(New RPN_Node With {
+                .Kind = RPNKind.SENTENCIA,
+                .TokenID = id,
+                .Arity = arity
+            })
+
+        ' ---------------------
+        ' Emitir
+        ' ---------------------
+        GuardarIRP_Token_Valor(id, RPN.RPN_ToText(lista))
+    End Sub
+
+    Private Sub GuardarIRP_BEEP(tk As Token, exprDuration As List(Of RPN.RPN_Node), exprPitch As List(Of RPN.RPN_Node))
+        Dim lista As New List(Of RPN_Node)
         Dim sb As New StringBuilder()
 
-        sb.Append(RPN.RPN_ToText(exprUno))
-        sb.Append(" , ")
-        sb.Append(RPN.RPN_ToText(exprDos))
-        sb.Append(" , ")
-        sb.Append(RPN.RPN_ToText(exprTres))
+        lista.AddRange(exprDuration)
+        lista.AddRange(exprPitch)
 
-        GuardarIRP_Token_Valor(id, sb.ToString())
+        ' Nodo CALL
+        lista.Add(New RPN_Node With {
+                .Kind = RPNKind.SENTENCIA,
+                .TokenID = TokenID.TK_BEEP,
+                .Arity = 2
+            })
 
+        GuardarIRP_Token_Valor(TokenID.TK_BEEP, RPN.RPN_ToText(lista))
     End Sub
 
 End Module

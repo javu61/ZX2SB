@@ -66,8 +66,15 @@ Public Structure Token
 
     Public ReadOnly Property getAridad As Integer
         Get
-            'Cuantos argumentos necesita la función, o cero si no es función
+            'Cuantos argumentos necesita la función o procedimiento, o cero si no tiene
             Return pGetAridad(Me.ID)
+        End Get
+    End Property
+
+    Public ReadOnly Property getExpresionType As VarType
+        Get
+            'Tipo de función
+            Return pGetExpresionType(Me.ID)
         End Get
     End Property
 
@@ -98,8 +105,6 @@ Public Structure Token
             End Select
         End Get
     End Property
-
-
 
     Public ReadOnly Property RPN As List(Of RPN_Node)
         Get
@@ -170,11 +175,18 @@ Public Structure Token
 
         'El ID es siempre lo primero
         pos = linea.IndexOf(" "c)
+
         If pos >= 0 Then
             Me.ID = CType(linea.Substring(0, pos), TokenID)
             resto = linea.Substring(pos + 1).TrimStart()
+            linea = linea.Substring(pos).Trim
+        Else
+            ' ✅ SOLO ID (sin valor)
+            Me.ID = CType(linea.Trim(), TokenID)
+            resto = ""
+            linea = ""
         End If
-        linea = linea.Substring(pos).Trim
+
 
         'Si lleva [l,c]
         If linea.StartsWith("[") Then
@@ -206,10 +218,10 @@ Public Structure Token
     '  NO afecta al fichero .tok ni al IR
     ' ---------------------------------------------------
     Public Overrides Function ToString() As String
-        If String.IsNullOrEmpty(Value) Then
-            Return TokenName(ID)
+        If String.IsNullOrEmpty(Me.Value) Then
+            Return TokenName()
         Else
-            Return TokenName(ID) & "(" & Value & ")"
+            Return TokenName() & "(" & Me.Value & ")"
         End If
     End Function
 
@@ -241,18 +253,27 @@ Public Structure Token
 
     ' Obtener la Aridad
     Private Function pGetAridad(id As TokenID) As Integer
-        If IsFunction() Then
-            Dim aux As TokenAridad = CType(((CInt(id) \ 100) Mod 10) * 100, TokenAridad)
-            Select Case aux
-                Case TokenAridad.TA_NR1 : Return 1
-                Case TokenAridad.TA_NR2 : Return 2
-                Case TokenAridad.TA_ST1 : Return 1
-                Case TokenAridad.TA_ST2 : Return 2
-            End Select
-        End If
+        Dim aux As TokenAridad = CType(((CInt(id) \ 100) Mod 10) * 100, TokenAridad)
+        Select Case aux
+            Case TokenAridad.TA_NR1, TokenAridad.TA_ST1, TokenAridad.TA_PR1 : Return 1
+            Case TokenAridad.TA_NR2, TokenAridad.TA_PR2 : Return 2
+            Case TokenAridad.TA_PR3 : Return 3
+        End Select
         Return 0
     End Function
 
+    ' Obtener el tipo de función
+    Private Function pGetExpresionType(id As TokenID) As VarType
+        If IsFunction() Then
+            Dim aux As TokenAridad = CType(((CInt(id) \ 100) Mod 10) * 100, TokenAridad)
+            If aux = TokenAridad.TA_ST1 Then
+                Return VarType.StringType
+            Else
+                Return VarType.Numeric
+            End If
+        End If
+        Return VarType.Unknown
+    End Function
 
     'Obtener el índice (NN)
     Private Function pGetIndex(id As TokenID) As Integer
@@ -378,10 +399,24 @@ Public Structure Token
 
     Public Shared Function GetTokenID(lexema As String, ByRef id As TokenID) As Boolean
         InitMapa()
+
+        'El identificador no puede tener el $, lo cambio por _S para poder localizarlo
+        If lexema.EndsWith("$") Then
+            lexema = lexema.Substring(0, lexema.Length - 1) & "_S"
+        End If
+
         If mapaTokens.TryGetValue(lexema, id) Then
             Return True
         End If
         Return False
+    End Function
+
+    Public Shared Function GetIDFromTokenName(name As String) As TokenID
+        Try
+            Return CType([Enum].Parse(GetType(TokenID), name, True), TokenID)
+        Catch
+            Return TokenID.TCO_UNKNOWN
+        End Try
     End Function
 
     Private Function GetNombreSentencia() As String

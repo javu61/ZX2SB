@@ -80,10 +80,14 @@ Public Structure PrintItem
         item.prSeparator = CType([Enum].Parse(GetType(PrintSeparator), parts(1)), PrintSeparator)
 
 
+
         Dim rpnText As String = parts(2)
 
+        ' ✅ parsear primero la RPN
+        item.prExpr1 = ParseRPN_Texto(rpnText)
 
         Dim partes = SepararPorSeparador(item.prExpr1)
+
         If item.prID = TokenID.TK_AT Then
             'Si es AT tiene dos partes, el resto una
             If partes.Count <> 2 Then
@@ -189,9 +193,9 @@ Public Structure PrintItem
                     nodo.Kind = RPNKind.CTE
                     nodo.Value = contenido.ToString()
 
-                Case GetKindLetter(RPNKind.FUN_CALL)
+                Case GetKindLetter(RPNKind.CALL_PF)
                     Dim parts = contenido.ToString().Split(","c)
-                    nodo.Kind = RPNKind.FUN_CALL
+                    nodo.Kind = RPNKind.CALL_PF
                     nodo.Value = parts(0)
                     nodo.Arity = Integer.Parse(parts(1))
 

@@ -414,7 +414,7 @@ Public Module QLGenerator
 
     Private Sub Generar_NEXT(tk As Token)
 
-        Dim varName As String = tk.Value.ToUpperInvariant()
+        Dim varName As String = tk.Value.ToLowerInvariant()
 
         If ForStack.Count = 0 Then
             EmitirWarning($"NEXT {varName} sin FOR previo")

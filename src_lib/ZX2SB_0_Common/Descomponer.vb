@@ -3,8 +3,8 @@
     ' Separar el LET en izquierda y derecha LET var = Expresion
     ' --------------------------------------------------------------
     Public Function dLET(rpn As List(Of RPN_Node),
-                     ByRef lhs As List(Of RPN_Node),
-                     ByRef rhs As List(Of RPN_Node)) As Boolean
+                         ByRef lhs As List(Of RPN_Node),
+                         ByRef rhs As List(Of RPN_Node)) As Boolean
 
         lhs = Nothing
         rhs = Nothing

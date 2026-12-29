@@ -129,9 +129,6 @@ Public Module SemanticAnalyzer
             ' ----------------------------------------------------------------------------
             ' Línea del IR, montar Token auxliar para descomponer la línea correctamente
             ' ----------------------------------------------------------------------------
-            If LineaLeida.StartsWith("2154") Then
-                Console.WriteLine($"::0:{LineaLeida}")
-            End If
             Dim auxTok As New Token(LineaLeida)
 
             Select Case auxTok.ID
@@ -262,7 +259,7 @@ Public Module SemanticAnalyzer
         ' Marcar uso de variables
         ' -----------------------------
         ' Registrar variable
-        AddVariable(varName, True)
+        AddVariableForNext(varName, True)
 
         ' Registrar variable en la pila del FOR/NEXT
         ctx.ListaFOR.Add(New ForNextInfo With {
@@ -292,6 +289,8 @@ Public Module SemanticAnalyzer
             .VarName = tk.Value,
             .Tipo = TipoForNext.tpNext
         })
+
+        AddVariableForNext(tk.Value, False)
 
     End Sub
 
@@ -455,9 +454,9 @@ Public Module SemanticAnalyzer
         ' Avisos antes de generar
         Select Case tk.GetFamily()
             Case TokenFamily.TF_NOSOPORTADO   ' No soportadas
-                WarningSemantico($"Sentencia no soportada: {tk}")
+                WarningSemantico($"Sentencia no soportada: {tk.ToString}")
             Case TokenFamily.TF_ESPECIALES   ' La especiales no se tratan
-                ErrorSemantico($"Token especial no soportado: {tk}")
+                ErrorSemantico($"Token especial no soportado: {tk.ToString}")
         End Select
 
         Try
@@ -551,6 +550,17 @@ Public Module SemanticAnalyzer
 
     End Sub
 
+    Private Sub AddVariableForNext(pName As String, inFor As Boolean, Optional pNrDims As Integer = 0)
+        AddVariable(pName, inFor, pNrDims)
+        Dim vi As VariableInfo = ctx.Variables(pName)
+        If (inFor) Then
+            vi.UsadaEnFor = True
+        Else
+            vi.UsadaEnNext = True
+        End If
+        ctx.Variables(pName) = vi
+    End Sub
+
     Private Sub AddVariable(pName As String, pWasAssigned As Boolean, Optional pNrDims As Integer = 0)
         Dim wa As Boolean
         Dim wu As Boolean
@@ -577,6 +587,8 @@ Public Module SemanticAnalyzer
             Dim vi As VariableInfo = ctx.Variables(pName)
             vi.WasAssigned = vi.WasAssigned Or wa
             vi.WasUsed = vi.WasUsed Or wu
+            vi.UsadaEnFor = vi.UsadaEnFor
+            vi.UsadaEnNext = vi.UsadaEnNext
             If (pNrDims <> 0) Then
                 vi.NrDim = pNrDims
             End If
@@ -610,7 +622,14 @@ Public Module SemanticAnalyzer
                 Dim v = kv.Value
 
                 Dim nomb As String = $"{v.Name} "
-                Dim flag As String = $"[{If(v.IsString, "S", "N")}{If(v.WasAssigned, "A", " ")}{If(v.WasUsed, "U", " ")}{If(v.NrDim = 0, "  ", $"D{ v.NrDim}")}] "
+                Dim flag As String = $"[" &
+                                     $"{If(v.IsString, "S", "N")}" &
+                                     $"{If(v.WasAssigned, "A", " ")}" &
+                                     $"{If(v.WasUsed, "U", " ")}" &
+                                     $"{If(v.UsadaEnFor, "F", " ")}" &
+                                     $"{If(v.UsadaEnNext, "N", " ")}" &
+                                     $"{If(v.NrDim = 0, "  ", $"D{ v.NrDim}")}" &
+                                     $"]"
                 GuardarIRS_VAR(flag & nomb)
 
             Next
@@ -711,7 +730,7 @@ Public Module SemanticAnalyzer
             Dim lhsExpr As String = RPNToInfix(lhs)
             Dim rhsExpr As String = RPNToInfix(rhs)
 
-            WarningSemantico($"Asignación incompatible {tipoL}={tipoR} ({lhsExpr}={rhsExpr})")
+            WarningSemantico($"Asignación incompatible {tipoL}={tipoR} ({lhsExpr} = {rhsExpr})")
 
         End If
 
@@ -825,44 +844,85 @@ Public Module SemanticAnalyzer
     ' Helpers de expresiones
     ' ============================================================
 
+
     Private Function GetExprType(rpn As List(Of RPN_Node)) As VarType
 
-        If rpn Is Nothing OrElse rpn.Count = 0 Then
-            Return VarType.Unknown
+        Dim pila As New Stack(Of VarType)
+
+        For Each n In rpn
+
+            Select Case n.Kind
+
+                Case RPNKind.CTE
+                    If n.Value.StartsWith(Constantes.C_COMILLAS) Then
+                        pila.Push(VarType.StringType)
+                    Else
+                        pila.Push(VarType.Numeric)
+                    End If
+
+                Case RPNKind.VAR
+                    If n.Value.EndsWith(Constantes.C_DOLAR) Then
+                        pila.Push(VarType.StringType)
+                    Else
+                        pila.Push(VarType.Numeric)
+                    End If
+
+                Case RPNKind.CALL_PF
+                    ' consumir argumentos según aridad
+                    For i = 1 To n.Arity
+                        If pila.Count = 0 Then Return VarType.Unknown
+                        pila.Pop()
+                    Next
+
+                    ' empujar tipo de retorno
+                    Dim tok As New Token(n.TokenID, n.Value)
+                    pila.Push(tok.getExpresionType())
+
+                    ' Aquí habría que validar los argumentos de la función para ver si son numéricos o de cadena
+
+                Case RPNKind.IDX  'Como representa que la variable tiene n ídices, estos no afectan y se sacan de la pìla
+                    ' consumir índices
+                    For i = 1 To n.Arity
+                        If pila.Count = 0 Then Return VarType.Unknown
+                        pila.Pop() ' índice → numérico
+                    Next
+
+                Case RPNKind.BINARY_OP
+                    If pila.Count < 2 Then Return VarType.Unknown
+
+                    Dim b = pila.Pop()
+                    Dim a = pila.Pop()
+
+                    If a <> VarType.Numeric OrElse b <> VarType.Numeric Then
+                        ErrorSemantico($"Operador {n.Value} requiere números")
+                        Return VarType.Unknown
+                    End If
+
+                    pila.Push(VarType.Numeric)
+
+                Case RPNKind.UNARY_OP
+                    If pila.Count < 1 Then Return VarType.Unknown
+
+                    Dim a = pila.Pop()
+
+                    If a <> VarType.Numeric Then
+                        ErrorSemantico($"Operador unario {n.Value} requiere número")
+                        Return VarType.Unknown
+                    End If
+
+                    pila.Push(VarType.Numeric)
+
+            End Select
+
+        Next
+
+        If pila.Count = 1 Then
+            Return pila.Pop()
         End If
 
-        Dim last = rpn(rpn.Count - 1)
-
-        Select Case last.Kind
-
-            Case RPNKind.VAR
-                If last.Value.EndsWith(Constantes.C_DOLAR) Then
-                    Return VarType.StringType
-                Else
-                    Return VarType.Numeric
-                End If
-
-            Case RPNKind.CTE
-                If last.Value.StartsWith("""") Then
-                    Return VarType.StringType
-                Else
-                    Return VarType.Numeric
-                End If
-
-            Case RPNKind.FUN_CALL
-                ' asume funciones numéricas (o ajusta si quieres)
-                Return VarType.Numeric
-
-            Case RPNKind.BINARY_OP, RPNKind.UNARY_OP
-                ' operadores → resultado numérico
-                Return VarType.Numeric
-
-        End Select
-
-        Return VarType.Numeric
+        Return VarType.Unknown
 
     End Function
-
 
     ' ============================================================
     ' GESTIÓN DE ERRORES / AVISOS

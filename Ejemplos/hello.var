@@ -1,0 +1,12 @@
+VAR 1.0 (Generado 25/05/2026 11:41:49)
+
+VAR [NAU    ]a 
+VAR [NAU    ]apuesta 
+VAR [SAU    ]c$ 
+VAR [NAU    ]dinero 
+VAR [SAU    ]k$ 
+VAR [NAUFN  ]m 
+VAR [NAUFN  ]n 
+VAR [SAU    ]p$ 
+
+VAR ENDVARS
