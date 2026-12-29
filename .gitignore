@@ -6,3 +6,16 @@
 bin/
 obj/
 
+# Ficheros intermedios del transpilador (generados en cada ejecución)
+*.tok
+*.tkz
+*.irp
+*.irs
+*.dat
+*.var
+*.for
+*.sbg
+*._sb
+*_sb
+*.log
+
