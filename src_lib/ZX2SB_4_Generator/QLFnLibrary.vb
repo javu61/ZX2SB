@@ -33,12 +33,17 @@ Public Module QLFnLibrary
         ' Lista de parámetros
         Dim paramList As String = ""
 
-        Select Case tk.getAridad
-            Case TokenAridad.TA_NR1 : paramList = "(a)"                     ' Funciones con UN parámetro NUMÉRICO
-            Case TokenAridad.TA_ST1 : paramList = "(a$)"                    ' Funciones con UN parámetro CADENA
-            Case TokenAridad.TA_NR2 : paramList = "(a,b)"                   ' Funciones con DOS parámetros NUMÉRICOS
-            Case Else : paramList = ""                                      ' Sin parámetros en el resto de casos
-        End Select
+        ' BEEP es un procedimiento con 2 parámetros numéricos (duración, tono)
+        If tk.ID = TokenID.TK_BEEP Then
+            paramList = "(d,p)"
+        Else
+            Select Case tk.getAridad
+                Case TokenAridad.TA_NR1 : paramList = "(a)"                     ' Funciones con UN parámetro NUMÉRICO
+                Case TokenAridad.TA_ST1 : paramList = "(a$)"                    ' Funciones con UN parámetro CADENA
+                Case TokenAridad.TA_NR2 : paramList = "(a,b)"                   ' Funciones con DOS parámetros NUMÉRICOS
+                Case Else : paramList = ""                                      ' Sin parámetros en el resto de casos
+            End Select
+        End If
 
         ' Cabecera
         If tk.ID = TokenID.TCO_INIT Then
@@ -128,6 +133,12 @@ Public Module QLFnLibrary
                 Return New List(Of String) From {
                     "  CLEAR"
                     }
+
+            ' ====================================================
+            ' BEEP — Convierte parámetros ZX a QL
+            ' ====================================================
+            Case TokenID.TK_BEEP
+                Return Generate_BEEP()
 
                 ' ====================================================
                 ' FUNCIONES NO IMPLEMENTADAS (stub con ERROR)
@@ -287,6 +298,27 @@ Public Module QLFnLibrary
         Lineas.Add("   END REPeat loop")
         Lineas.Add("   :")
         Lineas.Add("   RETurn dec")
+
+        Return Lineas
+    End Function
+
+    ' ============================================================
+    ' BEEP — Convierte duración y tono ZX a formato QL
+    ' Parámetros: (d,p) donde d=duración ZX en segundos, p=tono ZX
+    ' ============================================================
+    Private Function Generate_BEEP() As List(Of String)
+        Dim Lineas As New List(Of String)
+
+        Lineas.Add("  LOCal f, d_ql, p_ql")
+        Lineas.Add("  f = 261.63 * (2 ^ (p / 12))")
+        Lineas.Add("  p_ql = INT((11447 / f) - 10.6 + 0.5)")
+        Lineas.Add("  IF p_ql < 0 THEN p_ql = 0")
+        Lineas.Add("  IF p_ql > 255 THEN p_ql = 255")
+        Lineas.Add("  d_ql = INT((d * 1000000 / 72) + 0.5)")
+        Lineas.Add("  BEEP d_ql, p_ql")
+        Lineas.Add("  REPeat espera")
+        Lineas.Add("    IF NOT BEEPING THEN EXIT espera")
+        Lineas.Add("  END REPeat espera")
 
         Return Lineas
     End Function
