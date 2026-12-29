@@ -264,7 +264,7 @@ Public Module QLGenerator
                 ' Convertir valores RPN serializados a infix (BORDER, PAUSE, INK, etc.)
                 stmt = ValorAInfixSiRPN(stmt)
 
-                If (tk.ID = TokenID.TK_GOTO) OrElse (tk.ID = TokenID.TK_GOSUB) Then
+                If (tk.ID = TokenID.TK_GOTO) OrElse (tk.ID = TokenID.TK_GOSUB) OrElse (tk.ID = TokenID.TK_RESTORE) Then
                     If IsNumeric(stmt) Then
                         stmt = stmt & "00"
                     End If

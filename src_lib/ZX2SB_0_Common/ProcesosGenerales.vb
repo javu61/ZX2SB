@@ -448,8 +448,10 @@ Public Module ProcesosGenerales
         opts.FSalidaFor = Path.ChangeExtension(opts.FEntrada, Constantes.FOR_EXTENSION)
         opts.FSalidaGSB = Path.ChangeExtension(opts.FEntrada, Constantes.GQL_EXTENSION)
         If (opts.FSalida = "") Then
-            opts.FSalidaRen = Path.ChangeExtension(opts.FEntrada, "")
-            opts.FSalidaRen = opts.FSalidaRen & Constantes.REN_EXTENSION
+            opts.FSalidaRen = Path.Combine(
+                Path.GetDirectoryName(opts.FEntrada),
+                Path.GetFileNameWithoutExtension(opts.FEntrada) & Constantes.REN_EXTENSION
+            )
         Else
             opts.FSalidaRen = opts.FSalida
         End If
