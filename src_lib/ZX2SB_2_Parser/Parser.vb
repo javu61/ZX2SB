@@ -1861,14 +1861,20 @@ Public Module Parser
     Private Sub GuardarIRP_DATA(items As List(Of List(Of RPN.RPN_Node)))
 
 
-        Dim sb As New StringBuilder()
+        Dim lista As New List(Of RPN_Node)
 
         For i = 0 To items.Count - 1
-            If i > 0 Then sb.Append(" , ")
-            sb.Append(RPN.RPN_ToText(items(i)))
+            If i > 0 Then
+                lista.Add(New RPN_Node With {
+                    .Kind = RPNKind.DATA_SEP,
+                    .Value = ",",
+                    .Arity = 0
+                })
+            End If
+            lista.AddRange(items(i))
         Next
 
-        GuardarIRP_Token_Valor(TokenID.TK_DATA, sb.ToString())
+        GuardarIRP_Token_Valor(TokenID.TK_DATA, RPN.RPN_ToText(lista))
 
     End Sub
 
